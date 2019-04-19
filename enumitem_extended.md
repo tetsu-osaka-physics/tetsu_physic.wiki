@@ -120,3 +120,13 @@ By the way ...
 \end{description}
 ```
 のようにします．
+
+# ラベル付けと参照
+```
+\begin{enumerate}[label=\roman*]
+  \item a\label{foo}
+  \item b
+  \item c\label{fuga}
+\end{enumerate}
+```
+とすれば，`\ref{foo}`と打てば，iが出力されます．校内模試のように，何人かで集める場合は，問題文の中で参照する時にこれを使ってください．`\ref{fuga}`と打てば，iiiが出力されます．
