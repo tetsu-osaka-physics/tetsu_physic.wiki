@@ -1,6 +1,6 @@
 # 使い方
 使い方は，普通のalign環境と同じです．
-```
+```LaTeX
 \begin{align}
   a &= b\label{eq1A.1}\\
     &= c\tag{(*)}\\
@@ -8,7 +8,7 @@
 \end{align}
 ```
 のように打てば，
-```
+```LaTeX
 a = b  ・・・①
   = c  ・・・(*)
   = d  ・・・②
