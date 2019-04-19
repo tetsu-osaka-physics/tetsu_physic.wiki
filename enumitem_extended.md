@@ -1,5 +1,5 @@
-# 詳しい使い方
-enumitem_extendedについては，enumerate環境の延長であるenumitemを使います．普通，enumerate環境は
+# labelの設定
+enumitem_extendedについては，enumerate環境の延長であるenumitemを使います．enumerate環境は
 ```
 \begin{enumerate}
   \item a
@@ -28,4 +28,95 @@ enumitem_extendedについては，enumerate環境の延長であるenumitemを�
   \item c
 \end{enumerate}
 ```
-だとローマ数字になります．要はこの種類を増やしたのが，enumitem_extendedです（主にotf.styで供給される外字）．
+だとローマ数字になります．要はこの種類を増やしたのが，enumitem_extendedです（主にotf.styで供給される外字）．バックスラッシュとアスタリスクつけるのを忘れないでください．
+
+|label値|出力|
+|:--:|:--:|
+|arabic*|半角数字|
+|Alph*|アルファベット大文字|
+|alph*|アルファベット小文字|
+|Roman*|ローマ数字大文字|
+|roman*|ローマ数字大文字|
+|Kakko*|括弧附数字|
+|KAlpha*|括弧附アルファベット大文字|
+|Kalpha*|括弧附アルファベット小文字|
+|KRoman*|括弧附ローマ数字大文字|
+|Kroman*|括弧附ローマ数字小文字|
+|Maru*|丸数字|
+|KHira|括弧附50音順ひらがな|
+|KKata|括弧附50音順カタカナ|
+|ksuji*|漢数字|
+|Combarabic*|全角半角数字（９以下は全角）|
+|iHira*|伊呂波ひらがな|
+|iKata*|伊呂波カタカナ|
+|Hira*|50音順ひらがな|
+|Kata*|50音順カタカナ|
+|KHiroha*|括弧附伊呂波ひらがな|
+|KKiroha*|括弧附伊呂波カタカナ|
+
+また，
+```
+\begin{enumerate}[label=問\Combarabic*]
+  \item a
+  \item b
+  \item c
+\end{enumerate}
+```
+のようにすれば，問１，問２，問３，...のようなリストアップができます．
+
+# その他のkeyval
+## 再開（resume*）
+```
+\begin{enumerate}[label=問\Combarabic*]
+  \item a
+  \item b
+  \item c
+\end{enumerate}
+By the way ...
+\begin{enumerate}[label=問\Combarabic*,resume*]
+  \item a
+  \item b
+  \item c
+\end{enumerate}
+```
+のように，resume*をつければ，直前のenumerate環境の番号を引き継ぐことができます．ただし，labelの値はきちんと設定する必要があります．
+
+## ラベル配置
+```
+\begin{enumerate}[label=\roman*,align=left]
+  \item a
+  \item b
+  \item c
+\end{enumerate}
+```
+のように，alignの値をleftに設定すれば，ラベルが左寄せになります．
+
+## 行間
+```
+\begin{enumerate}[label=問\Combarabic*, parsep=1zw]
+  \item a
+  \item b
+  \item c
+\end{enumerate}
+```
+のように，parsep値を設定すれば，行間を調節できます．
+
+# 選択肢の作成について
+選択肢を作る場合は，
+```
+\begin{description}
+  \item[\f{7}の選択肢]
+  \begin{enumerate*}[label=\Maru*,itemjoin=quad]
+    \item a
+    \item b
+    \item c
+  \end{enumerate*}
+  \item[\f{11}の選択肢]
+  \begin{enumerate*}[label=\Maru*,itemjoin=quad]
+    \item a
+    \item b
+    \item c
+  \end{enumerate*}
+\end{description}
+```
+のようにします．
