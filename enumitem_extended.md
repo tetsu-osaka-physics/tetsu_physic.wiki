@@ -36,7 +36,7 @@ enumitem_extendedについては，enumerate環境の延長であるenumitemを�
 |Alph*|アルファベット大文字|
 |alph*|アルファベット小文字|
 |Roman*|ローマ数字大文字|
-|roman*|ローマ数字大文字|
+|roman*|ローマ数字小文字|
 |Kakko*|括弧附数字|
 |KAlpha*|括弧附アルファベット大文字|
 |Kalpha*|括弧附アルファベット小文字|
