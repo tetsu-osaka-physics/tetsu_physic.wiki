@@ -1,5 +1,5 @@
 # labelの設定
-enumitem_extendedについては，enumerate環境の延長であるenumitemを使います．enumerate環境は
+enumitem_extendedは，enumerate環境の延長であるenumitemを使います．enumerate環境は
 ```
 \begin{enumerate}
   \item a
