@@ -1,6 +1,6 @@
 # labelの設定
 enumitem_extendedは，enumerate環境の延長であるenumitemを使います．enumerate環境は
-```
+```LaTeX
 \begin{enumerate}
   \item a
   \item b
@@ -13,7 +13,7 @@ enumitem_extendedは，enumerate環境の延長であるenumitemを使います�
 3. c
 
 のようになるでしょう．これを変えるのが，enumitemです．例えば，
-```
+```LaTeX
 \begin{enumerate}[label=\arabic*]
   \item a
   \item b
@@ -21,7 +21,7 @@ enumitem_extendedは，enumerate環境の延長であるenumitemを使います�
 \end{enumerate}
 ```
 のようにすれば，半角のアラビア数字でリストが作られます．さらに，
-```
+```LaTeX
 \begin{enumerate}[label=\Roman*]
   \item a
   \item b
@@ -55,7 +55,7 @@ enumitem_extendedは，enumerate環境の延長であるenumitemを使います�
 |KKiroha*|括弧附伊呂波カタカナ|
 
 また，
-```
+```LaTeX
 \begin{enumerate}[label=問\Combarabic*]
   \item a
   \item b
@@ -66,7 +66,7 @@ enumitem_extendedは，enumerate環境の延長であるenumitemを使います�
 
 # その他のkeyval
 ## 再開（resume*）
-```
+```LaTeX
 \begin{enumerate}[label=問\Combarabic*]
   \item a
   \item b
@@ -82,7 +82,7 @@ By the way ...
 のように，resume*をつければ，直前のenumerate環境の番号を引き継ぐことができます．ただし，labelの値はきちんと設定する必要があります．
 
 ## ラベル配置（align）
-```
+```LaTeX
 \begin{enumerate}[label=\roman*,align=left]
   \item a
   \item b
@@ -92,7 +92,7 @@ By the way ...
 のように，alignの値をleftに設定すれば，ラベルが左寄せになります．
 
 ## 行間（parsep）
-```
+```LaTeX
 \begin{enumerate}[label=問\Combarabic*, parsep=1zw]
   \item a
   \item b
@@ -103,7 +103,7 @@ By the way ...
 
 # 選択肢の作成について
 選択肢を作る場合は，
-```
+```LaTeX
 \begin{description}
   \item[\f{7}の選択肢]
   \begin{enumerate*}[label=\Maru*,itemjoin=quad]
@@ -122,7 +122,7 @@ By the way ...
 のようにします．
 
 # ラベル付けと参照
-```
+```LaTeX
 \begin{enumerate}[label=\roman*]
   \item a\label{foo}
   \item b
