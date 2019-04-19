@@ -81,7 +81,7 @@ By the way ...
 ```
 のように，resume*をつければ，直前のenumerate環境の番号を引き継ぐことができます．ただし，labelの値はきちんと設定する必要があります．
 
-## ラベル配置
+## ラベル配置（align）
 ```
 \begin{enumerate}[label=\roman*,align=left]
   \item a
@@ -91,7 +91,7 @@ By the way ...
 ```
 のように，alignの値をleftに設定すれば，ラベルが左寄せになります．
 
-## 行間
+## 行間（parsep）
 ```
 \begin{enumerate}[label=問\Combarabic*, parsep=1zw]
   \item a
