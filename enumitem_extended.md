@@ -1,6 +1,4 @@
-Welcome to the tetsu_physic wiki!
 # 詳しい使い方
-# enumitem_extended.sty
 enumitem_extendedについては，enumerate環境の延長であるenumitemを使います．普通，enumerate環境は
 ```
 \begin{enumerate}
