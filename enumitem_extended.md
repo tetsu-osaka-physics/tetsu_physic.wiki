@@ -122,11 +122,12 @@ By the way ...
 のようにします．
 
 # ラベル付けと参照
+第１問[A]などであれば，
 ```LaTeX
 \begin{enumerate}[label=\roman*]
-  \item a\label{foo}
+  \item a\label{q2A.1}
   \item b
-  \item c\label{fuga}
+  \item c\label{q2A.3}
 \end{enumerate}
 ```
-とすれば，`\ref{foo}`と打てば，iが出力されます．校内模試のように，何人かで集める場合は，問題文の中で参照する時にこれを使ってください．`\ref{fuga}`と打てば，iiiが出力されます．
+とし，`\ref{q2A.1}`と打てば，iが出力されます．**校内模試のように，何人かで集める場合は問題文の中で参照する時にこれを使ってください．大問ごとに区別できるようにも心がけてください．**`\ref{q2A.2}`と打てば，iiiが出力されます．
