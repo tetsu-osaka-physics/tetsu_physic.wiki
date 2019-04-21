@@ -106,13 +106,13 @@ By the way ...
 ```LaTeX
 \begin{description}
   \item[\f{7}の選択肢]
-  \begin{enumerate*}[label=\Maru*,itemjoin=quad]
+  \begin{enumerate*}[label=\Maru*,itemjoin=\quad]
     \item a
     \item b
     \item c
   \end{enumerate*}
   \item[\f{11}の選択肢]
-  \begin{enumerate*}[label=\Maru*,itemjoin=quad]
+  \begin{enumerate*}[label=\Maru*,itemjoin=\quad]
     \item a
     \item b
     \item c
