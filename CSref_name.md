@@ -37,13 +37,6 @@ TeXとLaTeXのコントロールシークエンスのリファレンス．メモ
 \def\@ifundefined#1{%
   \ifcsname#1\endcsname\@ifundefin@d@i\else\@ifundefin@d@ii\fi{#1}}
 ```
-* '\@iiparbox'
-```LaTeX
-\def\@iiparbox#1[#2]{%
-  \@ifnextchar[%]
-    {\@iiiparbox{#1}{#2}}%
-    {\@iiiparbox{#1}{#2}[#1]}}
-```
 
 * `\@iiiparbox`
 ```LaTeX
@@ -67,6 +60,13 @@ TeXとLaTeXのコントロールシークエンスのリファレンス．メモ
   \@end@tempboxa}
 ```
 
+* `\@iiparbox`
+```LaTeX
+\def\@iiparbox#1[#2]{%
+  \@ifnextchar[%]
+  {\@iiiparbox{#1}{#2}}%
+  {\@iiiparbox{#1}{#2}[#1]}}
+  ```
 
 * `\@iparbox`
 ```LaTeX
@@ -122,10 +122,10 @@ TeXとLaTeXのコントロールシークエンスのリファレンス．メモ
 
 # H
 * `\hbox<box specification>{<horizontal material>}`
-  * `\hbox {material}`：特に何もない．
-  * '\hbox to <dimen> {material}'：箱を<dime>の長さに設定する．
-  * `\hbox spread <dimen> {meterila}`：箱の長さを，自然な長さより<dimen>の分だけ長くする    
-  箱の高さは，中にある箱の高さと同じになる．水平モードで使えば段落に，垂直モードで使えば現在のページに追加される．２行にまたがることは出来ない．
+`\hbox`の高さは，中にある箱の高さと同じになる．水平モードで使えば段落に，垂直モードで使えば現在のページに追加される．２行にまたがることは出来ない．
+  * `\hbox {material}`：特に何もない．ただ行を跨ぐことができなくなる．
+  * `\hbox to <dimen> {material}`：箱を`<dimen>`の長さに設定する．
+  * `\hbox spread <dimen> {meterila}`：箱の長さを，自然な長さより`<dimen>`の分だけ長くする    
 
   eg:
 ```LaTeX
