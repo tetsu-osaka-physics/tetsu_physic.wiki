@@ -251,7 +251,8 @@ Example: the following command produces a horizontal glue of 3cm which can be st
   ```
   `\@bsphack`で，`\label`の直前の`\lastskip`（`\label`の前にあるglueの長さを取得．ない場合は0）を`\@savsk`に保存．`\spacefactor`を'\@savsf'に保存．
   `\lablel{<foo>}`とすれば，`hoge.aux`に保護付きで，`\newlabel{<foo>}{{<currentlabel>}{<thepage>}}`を書き出す．
-  `\@esphack`で，
+  `\@esphack`で，`\spacefactor`を`\@savsf`（`\@bsphack`で保存した`\spacefactor`）に設定．
+
   eg:
   ```LaTeX
   \makeatletter
@@ -267,6 +268,94 @@ Example: the following command produces a horizontal glue of 3cm which can be st
   A \label{A}\label{B} B \the\@savsk, \the\@savsf\par
   A \label{A} \label{B} B \the\@savsk, \the\@savsf\par
   \makeatother
+  ```
+
+  Older verison:
+  ```LaTeX
+  % \begin{macro}{\@esphack}
+  %   Companion to |\@bsphack|.  If this command is not properly paired
+  %   with |\@bsphack| one might end up with a low-level \TeX{} error:
+  %   BAD spacefactor. One possible cause is calling |\@bsphack| in
+  %   vertical mode, then doing something that gets you (sometimes) into
+  %   horizontal mode and finally calling |\@esphack|. Even if no error
+  %   is generated that is wrong, because |\@esphack| will then use the
+  %   saved values for |\@savsk| and |\@savsf| from some earlier
+  %   invocation of |\@bsphack| which will have nothing to do with the
+  %   current situation.
+  % \changes{v1.3d}{2015/01/11}{Allow hyphenation (Donald Arseneau pr/3498) (latexrelease)}
+  %    \begin{macrocode}
+  %</2ekernel>
+  %<latexrelease>\IncludeInRelease{2018/10/10}%
+  %<latexrelease>                 {\@esphack}{hyphenation and nobreak after space hack}%
+  %<* 2ekernel|latexrelease>
+  \def\@esphack{%
+    \relax
+    \ifhmode
+      \spacefactor\@savsf
+      \ifdim\@savsk>\z@
+  %    \end{macrocode}
+  % \changes{v1.3f}{2015/11/07}
+  %         {Only space if there is no space at the end of the hlist latex/4443}
+  %    \begin{macrocode}
+        \ifdim\lastskip=\z@
+          \nobreak \hskip\z@skip
+        \fi
+        \ignorespaces
+      \fi
+  %    \end{macrocode}
+  % \changes{v1.3i}{2018/10/10}
+  %         {Don't introduce breakpoints if @nobreak is true and after sections}
+  %    \begin{macrocode}
+    \else
+      \ifvmode
+        \if@nobreak\nobreak\else\if@noskipsec\nobreak\fi\fi
+      \fi
+  %    \end{macrocode}
+  %
+  %    \begin{macrocode}
+    \fi}%
+  %</2ekernel|latexrelease>
+  %<latexrelease>\EndIncludeInRelease
+  %<latexrelease>\IncludeInRelease{2015/10/01}%
+  %<latexrelease>                 {\@esphack}{hyphenation and nobreak after space hack}%
+  %<latexrelease>\def\@esphack{%
+  %<latexrelease>  \relax
+  %<latexrelease>  \ifhmode
+  %<latexrelease>    \spacefactor\@savsf
+  %<latexrelease>    \ifdim\@savsk>\z@
+  %<latexrelease>      \ifdim\lastskip=\z@
+  %<latexrelease>        \nobreak \hskip\z@skip
+  %<latexrelease>      \fi
+  %<latexrelease>      \ignorespaces
+  %<latexrelease>    \fi
+  %<latexrelease>  \fi}%
+  %<latexrelease>\EndIncludeInRelease
+  %<latexrelease>\IncludeInRelease{2015/01/01}%
+  %<latexrelease>                 {\@esphack}{hyphenation and nobreak after space hack}%
+  %<latexrelease>\def\@esphack{%
+  %<latexrelease>  \relax
+  %<latexrelease>  \ifhmode
+  %<latexrelease>    \spacefactor\@savsf
+  %<latexrelease>    \ifdim\@savsk>\z@
+  %<latexrelease>      \nobreak \hskip\z@skip
+  %<latexrelease>      \ignorespaces
+  %<latexrelease>    \fi
+  %<latexrelease>  \fi}%
+  %<latexrelease>\EndIncludeInRelease
+  %<latexrelease>\IncludeInRelease{0000/00/00}%
+  %<latexrelease>                 {\@esphack}{hyphenation and nobreak after space hack}%
+  %<latexrelease>\def\@esphack{%
+  %<latexrelease>  \relax
+  %<latexrelease>  \ifhmode
+  %<latexrelease>    \spacefactor\@savsf
+  %<latexrelease>    \ifdim\@savsk>\z@
+  %<latexrelease>      \ignorespaces
+  %<latexrelease>    \fi
+  %<latexrelease>  \fi}%
+  %<latexrelease>\EndIncludeInRelease
+  %<* 2ekernel>
+  %    \end{macrocode}
+  % \end{macro}
   ```
 
 * `\lastskip`
