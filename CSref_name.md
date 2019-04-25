@@ -133,26 +133,30 @@ TeXとLaTeXのコントロールシークエンスのリファレンス．メモ
 # A
 # B
 # C
-* `\csname`   
+* `\csname`
+
   `\endcsname`との間に囲まれたトークンを制御綴にする．展開して文字トークンとなる制御綴も入れることができる．ただし，展開の結果がTeXのプリミティブだとエラーになる．もし新しく作られた制御綴が未定義なら，`\relax`のように定義される．
 
 # D
 # E
-* `\endcsname`    
+* `\endcsname`
+
   `\csname`との間に囲まれたトークンを制御綴にする．展開して文字トークンとなる制御綴も入れることができる．ただし，展開の結果がTeXのプリミティブだとエラーになる．もし新しく作られた制御綴が未定義なら，`\relax`のように定義される．
 
 # F
 # G
-* `\gedf<control sequence><parameter text>{<replacement text>}`
+* `\gdef<control sequence><parameter text>{<replacement text>}`
   ```LaTeX
   \global\def
   ```
 
-* `\global<assignment>`   
+* `\global<assignment>`
+
   `<assignment>`はマクロアサインメントでも，非マクロアサインメントでも可能．全てのグループ（`{`と`}`もしくは，`\bgroup`と`\egroup`で囲まれたもの）に対し，アサインメントが適用される．
 
 # H
 * `\hbox<box specification>{<horizontal material>}`
+
   `\hbox`の高さは，中にある箱の高さと同じになる．水平モードで使えば段落に，垂直モードで使えば現在のページに追加される．２行にまたがることは出来ない．
     * `\hbox {material}`：特に何もない．ただ行を跨ぐことができなくなる．
     * `\hbox to <dimen> {material}`：箱を`<dimen>`の長さに設定する．
@@ -165,9 +169,24 @@ TeXとLaTeXのコントロールシークエンスのリファレンス．メモ
   \hbox to 3in{\vrule\hfil This is a centered line.\hfil\vrule}\par
   ```
 
+* `\hfil`
+  ```LaTeX
+  \hskip 0pt plus 1fil
+  ```
+  無限に伸びることが可能なglue．
+
+* `\hfill`
+```LaTeX
+\hskip 0pt plus 1fill
+```
+'\hfill'は`\hfil`に勝つ．
+
+
 # I
 * `\ignorespaces<optional spaces>`
-後続の空白トークンを無視する．展開不可能な空白以外のトークンが現れるまでトークンを展開し続ける．    
+
+  後続の空白トークンを無視する．展開不可能な空白以外のトークンが現れるまでトークンを展開し続ける．
+
   eg:
   ```LaTeX
   \def\test#1{(#1)\ignorespaces}
@@ -182,203 +201,220 @@ TeXとLaTeXのコントロールシークエンスのリファレンス．メモ
   \test{ a } b
   ```
 
-
 # J
 # K
 * `\kern<dimen>`
-THIS command adds a kern item with the specified dimension to the current list [280]. A \kern specifies vertical spacing in vertical mode and horizontal spacing in horizontal [87] or math [168] mode. Also, a kern is similar to glue except it cannot stretch or shrink. TeX will not break a line at a kern, unless the kern is immediately followed by glue [75]. The hyphenation algorithm distinguishes between implicit kern items (i.e., kerns inserted by TeX because of information stored with the current font) [454] and explicit kern items (i.e., ones added with \kern) [306].
-```LaTeX
-1. A kern may be used \kern0.25in anywhere.\par
-2. \kern0.25in However, the results may be unexpected if the mode is wrong.\par
-3. \noindent\kern0.25in See what I mean?
-```
+
+  THIS command adds a kern item with the specified dimension to the current list [280]. A \kern specifies vertical spacing in vertical mode and horizontal spacing in horizontal [87] or math [168] mode. Also, a kern is similar to glue except it cannot stretch or shrink. TeX will not break a line at a kern, unless the kern is immediately followed by glue [75]. The hyphenation algorithm distinguishes between implicit kern items (i.e., kerns inserted by TeX because of information stored with the current font) [454] and explicit kern items (i.e., ones added with \kern) [306].
+
+  eg:
+  ```LaTeX
+  A kern may be used \kern0.25in anywhere.\par
+  \kern0.25in However, the results may be unexpected if the mode is wrong.\par
+  \noindent\kern0.25in See what I mean?
+  ```
 
 # L
 * `\label<tokens>`
-```LaTeX
-\def\label#1{\@bsphack
-  \protected@write\@auxout{}%
-         {\string\newlabel{#1}{{\@currentlabel}{\thepage}}}%
-  \@esphack}
-```
-`\lablel{<foo>}`とすれば，`hoge.aux`に保護付きで，`\newlabel{<foo>}{{<currentlabel>}{<thepage>}}`を書き出す．
+  ```LaTeX
+  \def\label#1{\@bsphack
+    \protected@write\@auxout{}%
+           {\string\newlabel{#1}{{\@currentlabel}{\thepage}}}%
+    \@esphack}
+  ```
+  `\lablel{<foo>}`とすれば，`hoge.aux`に保護付きで，`\newlabel{<foo>}{{<currentlabel>}{<thepage>}}`を書き出す．
 
 * `\lastskip`
-現在のリストの最後のアイテムがglueかmuglueなら，`\lastskip`はglueの値になる．それ以外の場合は0.0ptになる．glue自体は，`\lastskip`によって取り除かれることはない（`\unskip`コマンドを使うとそうなる）．
-`\if`によってglueの長さを比較することは出来ない．
+
+  現在のリストの最後のアイテムがglueかmuglueなら，`\lastskip`はglueの値になる．それ以外の場合は0.0ptになる．glue自体は，`\lastskip`によって取り除かれることはない（`\unskip`コマンドを使うとそうなる）．
+  `\if`によってglueの長さを比較することは出来ない．
 
   eg:
-```LaTeX
-\def\skipbreakup
-{%
-     \skip0=\lastskip
-     \ifdim\skip0=0pt
-          WHOOPS: lastskip is: \the\skip0
-     \else
-          lastskip is: \the\skip0
-     \fi
-}
-\def\mkbox#1%
-{%
-     \setbox0=\vbox{\kern 6pt\hbox{Hello}\vskip #1}%
-     \setbox1=\vbox{\unvcopy0\skipbreakup}%
-     \box1
-}
-\mkbox{4pt plus 3pt minus 2pt}
-\mkbox{0pt plus 3pt minus 2pt}
-```
+  ```LaTeX
+  \def\skipbreakup
+  {%
+       \skip0=\lastskip
+       \ifdim\skip0=0pt
+            WHOOPS: lastskip is: \the\skip0
+       \else
+            lastskip is: \the\skip0
+       \fi
+  }
+  \def\mkbox#1%
+  {%
+       \setbox0=\vbox{\kern 6pt\hbox{Hello}\vskip #1}%
+       \setbox1=\vbox{\unvcopy0\skipbreakup}%
+       \box1
+  }
+  \mkbox{4pt plus 3pt minus 2pt}
+  \mkbox{0pt plus 3pt minus 2pt}
+  ```
 
 * `\leavevmode`
-```LaTeX
-\def\leavevmode{\unhbox\voidb@x}
-```
+  ```LaTeX
+  \def\leavevmode{\unhbox\voidb@x}
+  ```
 
+* `\long<macro-definition assignment>`
 
-* `\long<macro-definition assignment>`    
-`\long`を使えば，マクロの引数に`\par`を含むことができる．`\global`や`\outer`とどの順使っても良い．
-もし，`\ifx`によって比較されるトークンがマクロなら，`\long`を含めて，二つのマクロが同一かどうか判断される．
+  `\long`を使えば，マクロの引数に`\par`を含むことができる．`\global`や`\outer`とどの順使っても良い．
+  もし，`\ifx`によって比較されるトークンがマクロなら，`\long`を含めて，二つのマクロが同一かどうか判断される．
 
 # M
 # N
 * `\newlabel`
-```LaTeX
-\def\newlabel{\@newl@bel r}
-```
-`\label{<foo>}`は，`hoge.aux`上で`\@newl@bel r{<foo>}{{<currentlabel>}{<thepage>}}`となる．
+  ```LaTeX
+  \def\newlabel{\@newl@bel r}
+  ```
+  `\label{<foo>}`は，`hoge.aux`上で`\@newl@bel r{<foo>}{{<currentlabel>}{<thepage>}}`となる．
 
 * `\nobreak`
-```
-\def\nobreak{\penalty \@M}
-```
+  ```
+  \def\nobreak{\penalty \@M}
+  ```
 
 # O
-* `\outer<macro-definition assignment>`   
-もし，マクロの前に`\outer`がつけられれば，別マクロの引数としての使用（など）が禁止される．`\global`や`\outer`とどの順使っても良い．
-eg:
-```LaTeX
-\def\macro#1{#1 is true.}
-\outer\def\outerMacro#1{'#1 is arugument'}
-\def\Macro#1{'#1 is arugument'}
-```
-とすれば，`\macro{\outerMacro{hoge}}`はエラー，`\macro{\Macro{hoge}}`はエラー出ない．
-もし，`\ifx`によって比較されるトークンがマクロなら，`\outer`を含めて，二つのマクロが同一かどうか判断される．
+* `\outer<macro-definition assignment>`
 
+  もし，マクロの前に`\outer`がつけられれば，別マクロの引数としての使用（など）が禁止される．`\global`や`\outer`とどの順使っても良い．
+
+  eg:
+  ```LaTeX
+  \def\macro#1{#1 is true.}
+  \outer\def\outerMacro#1{'#1 is arugument'}
+  \def\Macro#1{'#1 is arugument'}
+  ```
+  とすれば，`\macro{\outerMacro{hoge}}`はエラー，`\macro{\Macro{hoge}}`はエラー出ない．
+  もし，`\ifx`によって比較されるトークンがマクロなら，`\outer`を含めて，二つのマクロが同一かどうか判断される．
 
 # P
 * `\par`    
-改行．
+  改行．
 
 * '\parbox'
-```LaTeX
-\DeclareRobustCommand\parbox{%
-  \@ifnextchar[%]
-    \@iparbox
-    {\@iiiparbox c\relax[s]}}%
-```
+  ```LaTeX
+  \DeclareRobustCommand\parbox{%
+    \@ifnextchar[%]
+      \@iparbox
+      {\@iiiparbox c\relax[s]}}%
+  ```
 
 * `\penalty<number>`
-THIS command adds a penalty item to the current list. In vertical mode TeX exercises the page builder after the item is added [280]. A penalty is one of five places where a line break can occur in a horizontal list [96] and one of three places where a page break can occur in a vertical list [110]. Penalties in both places may be made automatically by TeX or added by the \penalty command. If <number> is 10,000 or larger, TeX will never break a line or a page there. Also, if <number> is -10,000 or less, it will always break a line or a page there [97 and 110]. Any other penalty value is used in the calculation of: a potential line's demerits (in horizontal mode) [98] or a potential page's cost (in vertical mode) [111]. Plain TeX has \break and \nobreak macros which are defined to be: \penalty-10000 and \penalty10000. The macros may be used in any mode [353]. In horizontal mode, the \vadjust command may be used to add a penalty that will show up in the enclosing vertical list [105].
-eg:
-```LaTeX
-\setbox1=\vbox{\hsize=2.25in 1. Hello World. How are you?}
-    \setbox2=\vbox{\hsize=2.25in 2. Hello World. How\penalty-10000\ are you?}
-    \hbox to 4.75in{\box1\hfil\box2}
-```
+
+  THIS command adds a penalty item to the current list. In vertical mode TeX exercises the page builder after the item is added [280]. A penalty is one of five places where a line break can occur in a horizontal list [96] and one of three places where a page break can occur in a vertical list [110]. Penalties in both places may be made automatically by TeX or added by the \penalty command. If <number> is 10,000 or larger, TeX will never break a line or a page there. Also, if <number> is -10,000 or less, it will always break a line or a page there [97 and 110]. Any other penalty value is used in the calculation of: a potential line's demerits (in horizontal mode) [98] or a potential page's cost (in vertical mode) [111]. Plain TeX has \break and \nobreak macros which are defined to be: \penalty-10000 and \penalty10000. The macros may be used in any mode [353]. In horizontal mode, the \vadjust command may be used to add a penalty that will show up in the enclosing vertical list [105].
+
+  eg:
+  ```LaTeX
+  \setbox1=\vbox{\hsize=2.25in 1. Hello World. How are you?}
+      \setbox2=\vbox{\hsize=2.25in 2. Hello World. How\penalty-10000\ are you?}
+      \hbox to 4.75in{\box1\hfil\box2}
+  ```
 
 # Q
 # R
 * `\r@<foo>`
-```
-\global\def\r@<foo>{{<currentlabel>}{<thepage>}}
-```
-`\label<foo>`毎に定義される．`hoge.aux`から`{<currentlabel>}{<thepage>}`を抽出する．
+  ```
+  \global\def\r@<foo>{{<currentlabel>}{<thepage>}}
+  ```
+  `\label<foo>`毎に定義される．`hoge.aux`から`{<currentlabel>}{<thepage>}`を抽出する．
 
 * `\ref<tokens>`  
-```LaTeX
-\def\ref#1{\expandafter\@setref\csname r@#1\endcsname\@firstoftwo{#1}}
-```
-`\r@#1`つまり`{<currentlabel>}{<thepage>}`から，`<currentlabel>`を取り出す．
+  ```LaTeX
+  \def\ref#1{\expandafter\@setref\csname r@#1\endcsname\@firstoftwo{#1}}
+  ```
+  `\r@#1`つまり`{<currentlabel>}{<thepage>}`から，`<currentlabel>`を取り出す．
 
 # S
 * `\skip<8-bit register number>=<glue>`
-THERE are 256 skip registers: \skip0 to \skip255. Each may hold <glue>. The commands \advance, \multiply, and \divide allow limited arithemetic with the registers. A skip register may be placed in a dimen register. TeX converts glue to a dimension by dropping the stretch and shrink components of the glue [118]. The skip registers obey TeX's grouping structure. So, changes to a register inside a group will not affect the value of the register outside the group unless \global is used with the register [119]. The command `\showthe\skipn' writes the value for \skipn to the terminal and to the log file [121]. The register \skip255 is available for temporary storage [122].
-```LaTeX
-1. \skip1=0.75\baselineskip plus 10pt minus 6pt
-  2. \skip2=1.5\skip1
-  3. \skip3=-\skip2
-  4. \skip4=0.66667\skip3
-  5. The skips are: \the\skip1; \the\skip2; \the\skip3; \the\skip4.\par
-  6. \skip5=6pt plus-4pt minus2pt
-  7. \advance\skip5 by \skip1
-  8. \skip6=\skip1
-  9. Skip5 = \the\skip5; skip6 = \the\skip6.\par
- 10. \dimen1=\skip1
- 11. \count1=\dimen1
- 12. \count4=\skip4
- 13. Dimen1 = \the\dimen1; count1 = \the\count1; count4 = \the\count4.\par
- ```
+
+  THERE are 256 skip registers: \skip0 to \skip255. Each may hold <glue>. The commands \advance, \multiply, and \divide allow limited arithemetic with the registers. A skip register may be placed in a dimen register. TeX converts glue to a dimension by dropping the stretch and shrink components of the glue [118]. The skip registers obey TeX's grouping structure. So, changes to a register inside a group will not affect the value of the register outside the group unless \global is used with the register [119]. The command `\showthe\skipn` writes the value for \skipn to the terminal and to the log file [121]. The register \skip255 is available for temporary storage [122].
+
+  eg:
+  ```LaTeX
+  \skip1=0.75\baselineskip plus 10pt minus 6pt
+  \skip2=1.5\skip1
+  \skip3=-\skip2
+  \skip4=0.66667\skip3
+  The skips are: \the\skip1; \the\skip2; \the\skip3; \the\skip4.\par
+  \skip5=6pt plus-4pt minus2pt
+  \advance\skip5 by \skip1
+  \skip6=\skip1
+  Skip5 = \the\skip5; skip6 = \the\skip6.\par
+  \dimen1=\skip1
+  \count1=\dimen1
+  \count4=\skip4
+  Dimen1 = \the\dimen1; count1 = \the\count1; count4 = \the\count4.\par
+  ```
 
 * `\spacefactor=<number>`
-THERE are two ways to control interword spacing. The normal way uses \spacefactor; the alternate way uses \spaceskip and \xspaceskip. The normal way is used unless \spaceskip and/or \xspaceskip is nonzero. Each of the 256 characters in a font has a space factor code which is an integer from 0 to 32767. Initially, the uppercase letters `A' to `Z' are assigned 999 and all other characters are assigned 1000. TeX maintains \spacefactor, but its value f may be changed at any time. At the start of a new horizontal list it is set to 1000. Each time a character with a space factor code g is added to the current list, f is set to g unless: a) g is zero (f is not changed); or b) f < 1000 < g (f is set to 1000). Each font has a number of special <dimen> parameters (see \fontdimen). Four of them are used to determine interword glue: normal space, normal stretch, normal shrink, and extra space. When f is 1000, the interword glue is glue consisting of the three normal dimensions. Otherwise, the stretch component is multiplied by f/1000 and the shrink component is multiplied by 1000/f. Finally, if f >= 2000, the extra space dimension is added to the normal space component of the interword glue [76].
-eg:
-```LaTeX
-{\sfcode`\.3000\sfcode`\?3000\sfcode`\!3000%
-\sfcode`\:2000\sfcode`\;1500\sfcode`\,1250
-\tstory\par}% The \adjdemerits reference page holds the definition of \tstory
-\vskip6pt
-{\frenchspacing
-\tstory\par}% This book uses \frenchspacing.
-```
+
+  THERE are two ways to control interword spacing. The normal way uses \spacefactor; the alternate way uses \spaceskip and \xspaceskip. The normal way is used unless \spaceskip and/or \xspaceskip is nonzero. Each of the 256 characters in a font has a space factor code which is an integer from 0 to 32767. Initially, the uppercase letters 'A' to 'Z' are assigned 999 and all other characters are assigned 1000. TeX maintains \spacefactor, but its value f may be changed at any time. At the start of a new horizontal list it is set to 1000. Each time a character with a space factor code g is added to the current list, f is set to g unless: a) g is zero (f is not changed); or b) f < 1000 < g (f is set to 1000). Each font has a number of special <dimen> parameters (see \fontdimen). Four of them are used to determine interword glue: normal space, normal stretch, normal shrink, and extra space. When f is 1000, the interword glue is glue consisting of the three normal dimensions. Otherwise, the stretch component is multiplied by f/1000 and the shrink component is multiplied by 1000/f. Finally, if f >= 2000, the extra space dimension is added to the normal space component of the interword glue [76].
+
+  eg:
+  ```LaTeX
+  {\sfcode`\.3000\sfcode`\?3000\sfcode`\!3000%
+  \sfcode`\:2000\sfcode`\;1500\sfcode`\,1250
+  \tstory\par}% The \adjdemerits reference page holds the definition of \tstory
+  \vskip6pt
+  {\frenchspacing
+  \tstory\par}% This book uses \frenchspacing.
+  ```
 
 
 # T
 * `\the<internal quantity>`
-THIS command is used in 3 ways: a) it typesets the value of one of the parameters (integer, dimen, glue, or muglue) or one of the internal quantities (except \font) [214]; b) \the\font returns a control sequence for the current font; and c) \the<token parameter> produces a copy of the token list for the token parameter [215]. The internal quantites are listed on page 271 of The TeXbook, and the parameters are listed on pages 272-275. Each of the reference pages in this book includes the primitive's type near the top of the page. This was done in part so it would be clear if \the could be used with the primitive or not.
-```LaTeX
-1. \def\tprim#1{#1 = \the\csname #1\endcsname}
-2. Here are some internal quantities: \tprim{inputlineno}; \tprim{spacefactor}\par
-3. Here are some integer parameters: \tprim{widowpenalty}; \tprim{showboxdepth}\par
-4. Here are some dimen parameters: \tprim{hsize}; \tprim{vsize}\par
-5. Here are some glue parameters: \tprim{baselineskip}; \tprim{topskip}\par
-6. Here are some muglue parameters: \tprim{thinmuskip}\par
-7. Here are some internal quantities: \tprim{inputlineno}; count0 = \the\count0\par
-```
+
+  THIS command is used in 3 ways: a) it typesets the value of one of the parameters (integer, dimen, glue, or muglue) or one of the internal quantities (except \font) [214]; b) \the\font returns a control sequence for the current font; and c) \the<token parameter> produces a copy of the token list for the token parameter [215]. The internal quantites are listed on page 271 of The TeXbook, and the parameters are listed on pages 272-275. Each of the reference pages in this book includes the primitive's type near the top of the page. This was done in part so it would be clear if \the could be used with the primitive or not.
+
+  eg:
+  ```LaTeX
+  1. \def\tprim#1{#1 = \the\csname #1\endcsname}
+  2. Here are some internal quantities: \tprim{inputlineno}; \tprim{spacefactor}\par
+  3. Here are some integer parameters: \tprim{widowpenalty}; \tprim{showboxdepth}\par
+  4. Here are some dimen parameters: \tprim{hsize}; \tprim{vsize}\par
+  5. Here are some glue parameters: \tprim{baselineskip}; \tprim{topskip}\par
+  6. Here are some muglue parameters: \tprim{thinmuskip}\par
+  7. Here are some internal quantities: \tprim{inputlineno}; count0 = \the\count0\par
+  ```
 
 * `\toks<8-bit register number>={<replacement text>}`
-THERE are 256 toks registers: \toks0 to \toks255. Each may hold a token list [212]. The toks registers obey TeX's grouping structure. So, changes to a register inside a group will not affect the value of the register outside the group unless \global was used with the register [nr]. The command `\showthe\toksn' writes the contents of \toksn to the terminal and to the log file. Also, the command `\the\toksn' typesets the contents of \toksn [215].
+
+  THERE are 256 toks registers: \toks0 to \toks255. Each may hold a token list [212]. The toks registers obey TeX's grouping structure. So, changes to a register inside a group will not affect the value of the register outside the group unless \global was used with the register [nr]. The command `\showthe\toksn' writes the contents of \toksn to the terminal and to the log file. Also, the command `\the\toksn' typesets the contents of \toksn [215].
 
 # U
 * `\unhbox<8-bit register number>`
-THIS command is similar to \box except it unsets glue at the box's outermost level [120]. Also, the box register must either contain an \hbox or be empty [285]. In horizontal mode nothing happens if the register is empty, and the horizontal list in the register is added without change to the current list if it is not [285]. In vertical mode a new paragraph is begun; the \indent command is performed; the tokens in \everypar are added to the new horizontal list; and the contents of the \hbox are added to that list [283]. In math mode the register must be empty [293]. After an \unhbox command the box register is empty [285].
 
-eg:
-```LaTeX
-\parindent=0pt
-\setbox0=\hbox{Watch this}
-\setbox1=\hbox{line closely.}
-\setbox2=\hbox{\copy0\ \copy1}
-\setbox3=\hbox spread 2em{\copy0\ \copy1}
-\setbox4=\hbox spread 2em{\unhcopy0\ \unhcopy1}
-\setbox5=\hbox{\copy4}
-c2. \copy2\par
-u2. \unhbox2\par
-c3. \copy3\par
-u3. \unhbox3\par
-c4. \copy4\par
-u4. \unhbox4\par
-u5. \unhbox5\par
-```
+  THIS command is similar to \box except it unsets glue at the box's outermost level [120]. Also, the box register must either contain an \hbox or be empty [285]. In horizontal mode nothing happens if the register is empty, and the horizontal list in the register is added without change to the current list if it is not [285]. In vertical mode a new paragraph is begun; the \indent command is performed; the tokens in \everypar are added to the new horizontal list; and the contents of the \hbox are added to that list [283]. In math mode the register must be empty [293]. After an \unhbox command the box register is empty [285].
+
+  eg:
+  ```LaTeX
+  \parindent=0pt
+  \setbox0=\hbox{Watch this}
+  \setbox1=\hbox{line closely.}
+  \setbox2=\hbox{\copy0\ \copy1}
+  \setbox3=\hbox spread 2em{\copy0\ \copy1}
+  \setbox4=\hbox spread 2em{\unhcopy0\ \unhcopy1}
+  \setbox5=\hbox{\copy4}
+  c2. \copy2\par
+  u2. \unhbox2\par
+  c3. \copy3\par
+  u3. \unhbox3\par
+  c4. \copy4\par
+  u4. \unhbox4\par
+  u5. \unhbox5\par
+  ```
 
 # V
 * `\vbox<box specification>{<vertical material>}`
-THERE are three forms of \vbox: '\vbox {material}', '\vbox to <dimen> {material}', and '\vbox spread <dimen> {material}' [80]. The material inside a vbox is actually a vertical list make up of boxes, kerns, glue, and other dimensionless items (e.g., marks, penalties, and whatsits\mkindex{whatsit}). The depth of the vbox is zero, unless the last item on the vertical list is a box. If that box has depth d, then the depth of the vbox is min(d,\boxmaxdepth). The natural height h of a vbox is the sum of the heights and depths of all the boxes in the vertical list plus the sum of all the kern items in the list plus the sum of the rigid component of all glue items in the list minus d. For a \vbox without a to or spread component, the height of the box is just h. But, for a to vbox the height is the <dimen>, and for a spread vbox the height is h plus the <dimen>. The last two cases result in overfull or underfull boxes unless the glue in the box can shrink or expand to the actual height of the box. Only the boxes in the vertical list enter into the calculation of the width of a vbox. For each box in the list, which ends to the right of the vbox reference point, compute the distance from the reference point to the box's end. Take into account all \moveright and \moveleft commands that apply to the box. The width of the vbox is the maximum of the distances just computed (assuming the list contains at least one box meeting the restrictions) or it is zero [80-81]. Vboxes tend to have large heights and small depths in contrast to vtops which tend to have small heights and large depths [82]. A \vbox is indecomposable. TeX will not split it between two pages [93].
-```LaTeX
-1. \setbox0=\hbox{Here are }
- 2. \setbox1=\hbox{two lines of text}
- 3. \setbox2=\hbox{made by a vbox.}
- 4. \setbox3=\vbox{\box1\box2}
- 5. \hbox{\box0\box3}
-```
+
+  THERE are three forms of \vbox: '\vbox {material}', '\vbox to <dimen> {material}', and '\vbox spread <dimen> {material}' [80]. The material inside a vbox is actually a vertical list make up of boxes, kerns, glue, and other dimensionless items (e.g., marks, penalties, and whatsits\mkindex{whatsit}). The depth of the vbox is zero, unless the last item on the vertical list is a box. If that box has depth d, then the depth of the vbox is min(d,\boxmaxdepth). The natural height h of a vbox is the sum of the heights and depths of all the boxes in the vertical list plus the sum of all the kern items in the list plus the sum of the rigid component of all glue items in the list minus d. For a \vbox without a to or spread component, the height of the box is just h. But, for a to vbox the height is the <dimen>, and for a spread vbox the height is h plus the <dimen>. The last two cases result in overfull or underfull boxes unless the glue in the box can shrink or expand to the actual height of the box. Only the boxes in the vertical list enter into the calculation of the width of a vbox. For each box in the list, which ends to the right of the vbox reference point, compute the distance from the reference point to the box's end. Take into account all \moveright and \moveleft commands that apply to the box. The width of the vbox is the maximum of the distances just computed (assuming the list contains at least one box meeting the restrictions) or it is zero [80-81]. Vboxes tend to have large heights and small depths in contrast to vtops which tend to have small heights and large depths [82]. A \vbox is indecomposable. TeX will not split it between two pages [93].
+  ```LaTeX
+  \setbox0=\hbox{Here are }
+  \setbox1=\hbox{two lines of text}
+  \setbox2=\hbox{made by a vbox.}
+  \setbox3=\vbox{\box1\box2}
+  \hbox{\box0\box3}
+  ```
 
 
 
@@ -388,14 +424,13 @@ THERE are three forms of \vbox: '\vbox {material}', '\vbox to <dimen> {material}
 # Z
 # Others
 * `texdef`
-コマンドラインから，
-```
-texdef -t tex -s <control sequence>
-```
-で`\<control sequence>`を調べることができる．
+  コマンドラインから，
+  ```
+  texdef -t tex -s <control sequence>
+  ```
+  で`\<control sequence>`を調べることができる．
 
 * `glue`    
-glueは，TeX上の文字（箱）の間に作る，伸縮可能な空白こと．glueは，
-`<fixed part> plus <stretchable part> minus <shrinkable part>`で構成される．
-もし，箱の中にいくつかの伸縮可能なglueがあれば，それぞれが均等に伸びる．もし，全てのglueを伸ばしても箱の長さに足らなければ，"Underfull box"エラーがでる．    
-`\hfil`は`\hskip 0pt plus 1fil`と同じ．`\hfill`は`\hskip 0pt plus 1fill`と同じ．'\hfil'は`\hfill`に負ける．
+  glueは，TeX上の文字（箱）の間に作る，伸縮可能な空白こと．glueは，
+  `<fixed part> plus <stretchable part> minus <shrinkable part>`で構成される．
+  もし，箱の中にいくつかの伸縮可能なglueがあれば，それぞれが均等に伸びる．もし，全てのglueを伸ばしても箱の長さに足らなければ，"Underfull box"エラーがでる．    
