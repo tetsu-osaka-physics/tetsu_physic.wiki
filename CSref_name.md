@@ -39,7 +39,7 @@ TeXとLaTeXのコントロールシークエンスのリファレンス．メモ
       \fi
     \fi}%
   ```
-  水平モードなら`\spacefactor`を`\@savsk`に（つまり，`\@bsphack`の場所での`\lastskip`）設定する．
+  水平モードなら`\spacefactor`を`\@savsk`（つまり，`\@bsphack`の場所での`\lastskip`）に設定する．
   もし，`\@savsk`が0より大きく，`\lastskip`が0なら，改ページ禁止で間隔0．`\@savsk`が0より大きいなら，後ろの空白を無視．
   もし，垂直モードで`\@nobreak`がtrueなら改ページ禁止．falseで，`\@noskipsec`がtrueなら改ページ禁止．
 
@@ -249,8 +249,25 @@ Example: the following command produces a horizontal glue of 3cm which can be st
            {\string\newlabel{#1}{{\@currentlabel}{\thepage}}}%
     \@esphack}
   ```
+  `\@bsphack`で，`\label`の直前の`\lastskip`（`\label`の前にあるglueの長さを取得．ない場合は0）を`\@savsk`に保存．`\spacefactor`を'\@savsf'に保存．
   `\lablel{<foo>}`とすれば，`hoge.aux`に保護付きで，`\newlabel{<foo>}{{<currentlabel>}{<thepage>}}`を書き出す．
-  `\@bsphack`で，`\lastskip`（`\label{#1}`の前にあるglueの長さを取得．ないの場合は0）を保存．
+  `\@esphack`で，
+  eg:
+  ```LaTeX
+  \makeatletter
+  A\label{A}B \the\@savsk, \the\@savsf\par
+  A \label{A}B \the\@savsk, \the\@savsf\par
+  A\label{A} B \the\@savsk, \the\@savsf\par
+  A \label{A} B \the\@savsk, \the\@savsf\par
+  A\label{A}\label{B}B \the\@savsk, \the\@savsf\par
+  A \label{A}\label{B}B \the\@savsk, \the\@savsf\par
+  A\label{A} \label{B}B \the\@savsk, \the\@savsf\par
+  A\label{A}\label{B} B \the\@savsk, \the\@savsf\par
+  A\label{A} \label{B} B \the\@savsk, \the\@savsf\par
+  A \label{A}\label{B} B \the\@savsk, \the\@savsf\par
+  A \label{A} \label{B} B \the\@savsk, \the\@savsf\par
+  \makeatother
+  ```
 
 * `\lastskip`
 
