@@ -117,6 +117,7 @@ TeXとLaTeXのコントロールシークエンスのリファレンス．メモ
 ```
 展開の結果，`\label{<foo>}`は，`hoge.aux`に`\global\def\r@<foo>{{<currentlabel>}{<thepage>}}`を書き出すことになる．
 
+
 ## @O
 ## @P
 ## @Q
@@ -165,6 +166,23 @@ This is \hbox spread 1em{also an interrupted} line.\par
 ```
 
 # I
+* `\ignorespaces<optional spaces>`
+後続の空白トークンを無視する．展開不可能な空白以外のトークンが現れるまでトークンを展開し続ける．    
+  eg:
+```LaTeX
+\def\test#1{(#1)\ignorespaces}
+\test{a} b\par
+\test{a} b a\par
+\test{a} \par      b a\par
+\def\test{ a}
+(\ignorespaces     \test)b\par
+(\ignorespaces  f g\test)b\par
+\def\test#1{(\ignorespaces #1)}\par
+\test{ a}b\par
+\test{ a } b
+```
+
+
 # J
 # K
 * `\kern<dimen>`
@@ -228,6 +246,10 @@ THIS command adds a kern item with the specified dimension to the current list [
 ```
 `\label{<foo>}`は，`hoge.aux`上で`\@newl@bel r{<foo>}{{<currentlabel>}{<thepage>}}`となる．
 
+* `\nobreak`
+```
+\def\nobreak{\penalty \@M}
+```
 
 # O
 * `\outer<macro-definition assignment>`   
@@ -252,6 +274,15 @@ eg:
   \@ifnextchar[%]
     \@iparbox
     {\@iiiparbox c\relax[s]}}%
+```
+
+* `\penalty<number>`
+THIS command adds a penalty item to the current list. In vertical mode TeX exercises the page builder after the item is added [280]. A penalty is one of five places where a line break can occur in a horizontal list [96] and one of three places where a page break can occur in a vertical list [110]. Penalties in both places may be made automatically by TeX or added by the \penalty command. If <number> is 10,000 or larger, TeX will never break a line or a page there. Also, if <number> is -10,000 or less, it will always break a line or a page there [97 and 110]. Any other penalty value is used in the calculation of: a potential line's demerits (in horizontal mode) [98] or a potential page's cost (in vertical mode) [111]. Plain TeX has \break and \nobreak macros which are defined to be: \penalty-10000 and \penalty10000. The macros may be used in any mode [353]. In horizontal mode, the \vadjust command may be used to add a penalty that will show up in the enclosing vertical list [105].
+eg:
+```LaTeX
+\setbox1=\vbox{\hsize=2.25in 1. Hello World. How are you?}
+    \setbox2=\vbox{\hsize=2.25in 2. Hello World. How\penalty-10000\ are you?}
+    \hbox to 4.75in{\box1\hfil\box2}
 ```
 
 # Q
