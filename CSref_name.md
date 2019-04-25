@@ -4,17 +4,17 @@ TeXとLaTeXのコントロールシークエンスのリファレンス．メモ
 
 ## @B
 * `\@bsphack`
-```LaTeX
-\newdimen\@savsk
-\newcount\@savsf
-\def\@bsphack{%
-  \relax
-  \ifhmode
-  \@savsk\lastskip
-  \@savsf\spacefactor
-  \fi}
-  ```
-水平モードなら，`\lastskip`を長さレジスタ`\@savsk`に，`\spacefactor`を`\@savsf`に保存．
+  ```LaTeX
+  \newdimen\@savsk
+  \newcount\@savsf
+  \def\@bsphack{%
+    \relax
+    \ifhmode
+    \@savsk\lastskip
+    \@savsf\spacefactor
+    \fi}
+    ```
+  水平モードなら，`\lastskip`を長さレジスタ`\@savsk`に，`\spacefactor`を`\@savsf`に保存．
 
 ## @C
 
@@ -22,71 +22,71 @@ TeXとLaTeXのコントロールシークエンスのリファレンス．メモ
 
 ## @E
 * `\@esphack`
-```LaTeX
-\def\@esphack{%
-  \relax
-  \ifhmode
-    \spacefactor\@savsf
-    \ifdim\@savsk>\z@
-      \ifdim\lastskip=\z@
-        \nobreak \hskip\z@skip
+  ```LaTeX
+  \def\@esphack{%
+    \relax
+    \ifhmode
+      \spacefactor\@savsf
+      \ifdim\@savsk>\z@
+        \ifdim\lastskip=\z@
+          \nobreak \hskip\z@skip
+        \fi
+        \ignorespaces
       \fi
-      \ignorespaces
-    \fi
-  \else
-    \ifvmode
-      \if@nobreak\nobreak\else\if@noskipsec\nobreak\fi\fi
-    \fi
-  \fi}%
-```
+    \else
+      \ifvmode
+        \if@nobreak\nobreak\else\if@noskipsec\nobreak\fi\fi
+      \fi
+    \fi}%
+  ```
 
 ## @F
 ## @G
 ## @H
 ## @I
 * `\@ifundefined<tokens>`
-```LaTeX
-\def\@ifundefined#1{%
-  \ifcsname#1\endcsname\@ifundefin@d@i\else\@ifundefin@d@ii\fi{#1}}
-```
+  ```LaTeX
+  \def\@ifundefined#1{%
+    \ifcsname#1\endcsname\@ifundefin@d@i\else\@ifundefin@d@ii\fi{#1}}
+  ```
 
 * `\@iiiparbox`
-```LaTeX
-\long\def\@iiiparbox#1#2[#3]#4#5{%
-  \leavevmode
-  \@pboxswfalse
-  \setlength\@tempdima{#4}%
-  \@begin@tempboxa\vbox{\hsize\@tempdima\@parboxrestore#5\@@par}%
-    \ifx\relax#2\else
-      \setlength\@tempdimb{#2}%
-      \edef\@parboxto{to\the\@tempdimb}%
-    \fi
-    \if#1b\vbox
-    \else\if #1t\vtop
-    \else\ifmmode\vcenter
-    \else\@pboxswtrue $\vcenter
-    \fi\fi\fi
-    \@parboxto{\let\hss\vss\let\unhbox\unvbox
-       \csname bm@#3\endcsname}%
-    \if@pboxsw \m@th$\fi
-  \@end@tempboxa}
-```
+  ```LaTeX
+  \long\def\@iiiparbox#1#2[#3]#4#5{%
+    \leavevmode
+    \@pboxswfalse
+    \setlength\@tempdima{#4}%
+    \@begin@tempboxa\vbox{\hsize\@tempdima\@parboxrestore#5\@@par}%
+      \ifx\relax#2\else
+        \setlength\@tempdimb{#2}%
+        \edef\@parboxto{to\the\@tempdimb}%
+      \fi
+      \if#1b\vbox
+      \else\if #1t\vtop
+      \else\ifmmode\vcenter
+      \else\@pboxswtrue $\vcenter
+      \fi\fi\fi
+      \@parboxto{\let\hss\vss\let\unhbox\unvbox
+         \csname bm@#3\endcsname}%
+      \if@pboxsw \m@th$\fi
+    \@end@tempboxa}
+  ```
 
 * `\@iiparbox`
-```LaTeX
-\def\@iiparbox#1[#2]{%
-  \@ifnextchar[%]
-  {\@iiiparbox{#1}{#2}}%
-  {\@iiiparbox{#1}{#2}[#1]}}
+  ```LaTeX
+  \def\@iiparbox#1[#2]{%
+    \@ifnextchar[%]
+    {\@iiiparbox{#1}{#2}}%
+    {\@iiiparbox{#1}{#2}[#1]}}
   ```
 
 * `\@iparbox`
-```LaTeX
-\def\@iparbox[#1]{%
-  \@ifnextchar[%]
-    {\@iiparbox{#1}}%
-    {\@iiiparbox{#1}\relax[s]}}
-```
+  ```LaTeX
+  \def\@iparbox[#1]{%
+    \@ifnextchar[%]
+      {\@iiparbox{#1}}%
+      {\@iiiparbox{#1}\relax[s]}}
+  ```
 
 ## @J
 ## @K
@@ -94,29 +94,28 @@ TeXとLaTeXのコントロールシークエンスのリファレンス．メモ
 ## @M
 ## @N
 * `\@namedef<tokens>`
-```LaTeX
-\def\@namedef#1{\expandafter\def\csname #1\endcsname}
-```
-文字列`#1`を`\def\#1`とする．#1は展開されるので，文字トークンを出力する制御綴トークンも入れることが可能．
+  ```LaTeX
+  \def\@namedef#1{\expandafter\def\csname #1\endcsname}
+  ```
+  文字列`#1`を`\def\#1`とする．#1は展開されるので，文字トークンを出力する制御綴トークンも入れることが可能．
 
 * `\@nameuse<tokens>`
-```LaTeX
-\def\@nameuse#1{\csname #1\endcsname}
-```
-トークン`#1`を`\#1`なる制御綴とする．#1は展開されるので，文字トークンを出力する制御綴トークンも入れることが可能．
+  ```LaTeX
+  \def\@nameuse#1{\csname #1\endcsname}
+  ```
+  トークン`#1`を`\#1`なる制御綴とする．#1は展開されるので，文字トークンを出力する制御綴トークンも入れることが可能．
 
 * `\@newl@bael<tokens><tokens><tokens>`
-```LaTeX
-\def\@newl@bel#1#2#3{{%
-  \@ifundefined{#1@#2}%
-    \relax
-    {\gdef \@multiplelabels {%
-       \@latex@warning@no@line{There were multiply-defined labels}}%
-     \@latex@warning@no@line{Label `#2' multiply defined}}%
-  \global\@namedef{#1@#2}{#3}}}
-```
-展開の結果，`\label{<foo>}`は，`hoge.aux`に`\global\def\r@<foo>{{<currentlabel>}{<thepage>}}`を書き出すことになる．
-
+  ```LaTeX
+  \def\@newl@bel#1#2#3{{%
+    \@ifundefined{#1@#2}%
+      \relax
+      {\gdef \@multiplelabels {%
+         \@latex@warning@no@line{There were multiply-defined labels}}%
+       \@latex@warning@no@line{Label `#2' multiply defined}}%
+    \global\@namedef{#1@#2}{#3}}}
+  ```
+  展開の結果，`\label{<foo>}`は，`hoge.aux`に`\global\def\r@<foo>{{<currentlabel>}{<thepage>}}`を書き出すことになる．
 
 ## @O
 ## @P
@@ -135,35 +134,36 @@ TeXとLaTeXのコントロールシークエンスのリファレンス．メモ
 # B
 # C
 * `\csname`   
-`\endcsname`との間に囲まれたトークンを制御綴にする．展開して文字トークンとなる制御綴も入れることができる．ただし，展開の結果がTeXのプリミティブだとエラーになる．もし新しく作られた制御綴が未定義なら，`\relax`のように定義される．
+  `\endcsname`との間に囲まれたトークンを制御綴にする．展開して文字トークンとなる制御綴も入れることができる．ただし，展開の結果がTeXのプリミティブだとエラーになる．もし新しく作られた制御綴が未定義なら，`\relax`のように定義される．
 
 # D
 # E
 * `\endcsname`    
-`\csname`との間に囲まれたトークンを制御綴にする．展開して文字トークンとなる制御綴も入れることができる．ただし，展開の結果がTeXのプリミティブだとエラーになる．もし新しく作られた制御綴が未定義なら，`\relax`のように定義される．
+  `\csname`との間に囲まれたトークンを制御綴にする．展開して文字トークンとなる制御綴も入れることができる．ただし，展開の結果がTeXのプリミティブだとエラーになる．もし新しく作られた制御綴が未定義なら，`\relax`のように定義される．
 
 # F
 # G
 * `\gedf<control sequence><parameter text>{<replacement text>}`
-```LaTeX
-\global\def
-```
+  ```LaTeX
+  \global\def
+  ```
+
 * `\global<assignment>`   
-`<assignment>`はマクロアサインメントでも，非マクロアサインメントでも可能．全てのグループ（`{`と`}`もしくは，`\bgroup`と`\egroup`で囲まれたもの）に対し，アサインメントが適用される．
+  `<assignment>`はマクロアサインメントでも，非マクロアサインメントでも可能．全てのグループ（`{`と`}`もしくは，`\bgroup`と`\egroup`で囲まれたもの）に対し，アサインメントが適用される．
 
 # H
 * `\hbox<box specification>{<horizontal material>}`
-`\hbox`の高さは，中にある箱の高さと同じになる．水平モードで使えば段落に，垂直モードで使えば現在のページに追加される．２行にまたがることは出来ない．
-  * `\hbox {material}`：特に何もない．ただ行を跨ぐことができなくなる．
-  * `\hbox to <dimen> {material}`：箱を`<dimen>`の長さに設定する．
-  * `\hbox spread <dimen> {meterila}`：箱の長さを，自然な長さより`<dimen>`の分だけ長くする    
+  `\hbox`の高さは，中にある箱の高さと同じになる．水平モードで使えば段落に，垂直モードで使えば現在のページに追加される．２行にまたがることは出来ない．
+    * `\hbox {material}`：特に何もない．ただ行を跨ぐことができなくなる．
+    * `\hbox to <dimen> {material}`：箱を`<dimen>`の長さに設定する．
+    * `\hbox spread <dimen> {meterila}`：箱の長さを，自然な長さより`<dimen>`の分だけ長くする
 
   eg:
-```LaTeX
-This is \hbox{an interrupted} line.\par
-This is \hbox spread 1em{also an interrupted} line.\par
-\hbox to 3in{\vrule\hfil This is a centered line.\hfil\vrule}\par
-```
+  ```LaTeX
+  This is \hbox{an interrupted} line.\par
+  This is \hbox spread 1em{also an interrupted} line.\par
+  \hbox to 3in{\vrule\hfil This is a centered line.\hfil\vrule}\par
+  ```
 
 # I
 * `\ignorespaces<optional spaces>`
