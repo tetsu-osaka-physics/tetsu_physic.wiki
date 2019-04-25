@@ -342,22 +342,37 @@ Example: the following command produces a horizontal glue of 3cm which can be st
   `\@esphack`で，`\spacefactor`を`\@savsf`（`\@bsphack`で保存した`\spacefactor`）に設定．
 
   eg:
+
+  `A\label{<foo>}`とすれば，`\@savsk`は0pt，`\lastskip`は0ptになる．この場合，`\@esphack`で`\ignorespaces`が入らない．よって，
   ```LaTeX
-  \makeatletter
-  A\label{A}B \the\@savsk, \the\@savsf\par
-  A \label{A}B \the\@savsk, \the\@savsf\par
-  A\label{A} B \the\@savsk, \the\@savsf\par
-  A \label{A} B \the\@savsk, \the\@savsf\par
-  A\label{A}\label{B}B \the\@savsk, \the\@savsf\par
-  A \label{A}\label{B}B \the\@savsk, \the\@savsf\par
-  A\label{A} \label{B}B \the\@savsk, \the\@savsf\par
-  A\label{A}\label{B} B \the\@savsk, \the\@savsf\par
-  A\label{A} \label{B} B \the\@savsk, \the\@savsf\par
-  A \label{A}\label{B} B \the\@savsk, \the\@savsf\par
-  A \label{A} \label{B} B \the\@savsk, \the\@savsf\par
-  \makeatother
+  A\label{<foo>}B -> AB
+  A\label{<foo>} B -> A B
   ```
-  
+  `A \label{<foo>}`とすれば`\@savsk`は3.3pt，`\lastskip`は0ptになる．この場合，`\@esphack`で`\ignorespaces`が入る．よって，
+  ```LaTeX
+  A \label{<foo>}B -> A B
+  A \label{<foo>} B -> A B
+  ```
+  `A\label{<foo>} \label{hoge}`とすれば，hoge側の`\@savsk`は3.3pt，`\lastskip`は0ptになる．この場合，`\@esphack`で`\label{hoge}`の後ろには`\ignorespaces`が入る．ただし，fooでは`\ignorespaces`が入らない．よって，
+  ```LaTeX
+  A\label{<foo>} \label{hoge}B -> A B
+  A\label{<foo>} \label{hoge} B -> A B
+  ```
+  `A \label{<foo>}\label{hoge}`とすれば，hoge側の`\@savsk`は0pt，`\lastskip`は0ptになる．この場合，`\@esphack`で`\label{hoge}`の後ろには`\ignorespaces`が入らない．ただし，`\label{<foo>}`の後ろには`\ignorespaces`が入る．よって，
+  ```LaTeX
+  A \label{<foo>}\label{hoge}B -> A B
+  A \label{<foo>}\label{hoge} B -> A  B
+  ```
+  `A\label{<foo>}\label{hoge}`とすれば，hoge側の`\@savsk`は0pt，`\lastskip`は0ptになる．この場合，`\@esphack`で`\label{hoge}`の後ろには`\ignorespaces`が入らない．ただし，`\label{<foo>}`の後ろには`\ignorespaces`が入る．よって，
+  ```LaTeX
+  A\label{<foo>}\label{hoge}B -> AB
+  A\label{<foo>}\label{hoge} B -> A B
+  ```
+  `A \label{<foo>} \label{hoge}`とすれば，hoge側の`\@savsk`は0pt，`\lastskip`は0ptになる．この場合，`\@esphack`で`\label{hoge}`の後ろには`\ignorespaces`が入らない．ただし，`\label{<foo>}`の後ろには`\ignorespaces`が入る．よって，
+  ```LaTeX
+  A \label{<foo>} \label{hoge}B -> A B
+  A \label{<foo>} \label{hoge} B -> A  B
+  ```  
 
 * `\lastskip`
 
