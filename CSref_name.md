@@ -291,9 +291,9 @@ Example: the following command produces a horizontal glue of 3cm which can be st
 # M
 * `\mathchardef<control sequence>=<15-bit number>`
 
-THE command `\mathchardef\cs=<15-bit number>` is an efficient alternate to `\def \cs{\mathchar<15-bit number>}` [155]. Control sequences defined by \mathchardef may be used with '\the'. That combination returns <number> in decimal notation [214]. Expansion is suppressed when TeX is reading the <control sequence> [215]. TeX uses hexadecimal notation when it expands `\meaning<control sequence>` [336].
+  THE command `\mathchardef\cs=<15-bit number>` is an efficient alternate to `\def \cs{\mathchar<15-bit number>}` [155]. Control sequences defined by \mathchardef may be used with '\the'. That combination returns <number> in decimal notation [214]. Expansion is suppressed when TeX is reading the <control sequence> [215]. TeX uses hexadecimal notation when it expands `\meaning<control sequence>` [336].
 
-eg:
+  eg:
   ```LaTeX
   \mathcode`\'= "8000 % Force ' (right quote) to be active in math mode.
   {\catcode`\'=\active \gdef'{^\bgroup\primeA}}% Global change to Plain Tex.
@@ -410,16 +410,28 @@ eg:
 
 * `\spacefactor=<number>`
 
-  THERE are two ways to control interword spacing. The normal way uses \spacefactor; the alternate way uses \spaceskip and \xspaceskip. The normal way is used unless \spaceskip and/or \xspaceskip is nonzero. Each of the 256 characters in a font has a space factor code which is an integer from 0 to 32767. Initially, the uppercase letters 'A' to 'Z' are assigned 999 and all other characters are assigned 1000. TeX maintains \spacefactor, but its value f may be changed at any time. At the start of a new horizontal list it is set to 1000. Each time a character with a space factor code g is added to the current list, f is set to g unless: a) g is zero (f is not changed); or b) f < 1000 < g (f is set to 1000). Each font has a number of special <dimen> parameters (see \fontdimen). Four of them are used to determine interword glue: normal space, normal stretch, normal shrink, and extra space. When f is 1000, the interword glue is glue consisting of the three normal dimensions. Otherwise, the stretch component is multiplied by f/1000 and the shrink component is multiplied by 1000/f. Finally, if f >= 2000, the extra space dimension is added to the normal space component of the interword glue [76].
+  （`\spaceskip`，`\xspaceskip`が非零でない限り，普通は）言葉間のglue（interword glue）は`\spacefactor`で調節する．全ての文字には0から32767の整数値のファクターコードが割り当てられている．大文字のAからZは999でそれ以外の文字は1000がデフォルト．ピリオド，感嘆符，疑問符の後ろでは3000；コロンの後ろで2000；セミコロンの後ろで1500；コンマの後ろで1250，右括弧，終わりの１重・２重引用符で0．
+  新しく定義したスペースファクターコードgについて，gが0の場合はfの値は変化しない，f<1000<gならfは1000になり，それ以外の場合はfはgに設定される．
+  各フォントは４つの`<dimen>`パラメーター（`\fontdimen`参照）：`normal space`, `normal stretch`, `normal shrink`, `extra space`がある．
+  もし，fが1000なら，言葉間のglueは`normal space`になる（例えばComputer Modern Roman 10 ptで3.3333 pt）．それ以外の場合は，`normal stretch`がf/1000倍になり，`normal shrink`が1000/f倍される（先程の例では1.66666 ptと1.11111 pt）．そして，fが2000より大きければ`extra space`が`normal space`に追加される（先程の例では1.11111 pt）．
+  `\spacefactor`は段落モードかLRモードでのみ使える．`\the\spacefactor`で表示できる．
 
-  eg:
+  eg: . と, のspacefactorを10倍にする
   ```LaTeX
-  {\sfcode`\.3000\sfcode`\?3000\sfcode`\!3000%
-  \sfcode`\:2000\sfcode`\;1500\sfcode`\,1250
-  \tstory\par}% The \adjdemerits reference page holds the definition of \tstory
-  \vskip6pt
-  {\frenchspacing
-  \tstory\par}% This book uses \frenchspacing.
+  \gdef\tstory{There are cries, sobs, confusion among the people, and
+  at that moment the cardinal himself, the Grand Inquisitor, passes by the
+  cathedral. He is an old man, almost ninety, tall and erect, with a
+  withered face and sunken eyes, in which there is still a gleam of light.
+  He is not dressed in his brilliant cardinal's robes, as he was the day
+  before, when he was burning the enemies of the Roman Church~\char144
+  \kern2em\hfill Fyodor Dostoyevsky, {\it The Brothers Karamazov}}
+  {
+  \hsize=2.5in
+  \hbox{\box0\kern0.25in\box1}
+  {\sfcode`\.30000\sfcode`\?3000\sfcode`\!3000%
+  \sfcode`\:2000\sfcode`\;1500\sfcode`\,12500
+  \tstory\par}
+  }
   ```
 
 
@@ -520,4 +532,10 @@ eg:
 * `glue`    
   glueは，TeX上の文字（箱）の間に作る，伸縮可能な空白こと．glueは，
   `<fixed part> plus <stretchable part> minus <shrinkable part>`で構成される．
-  もし，箱の中にいくつかの伸縮可能なglueがあれば，それぞれが均等に伸びる．もし，全てのglueを伸ばしても箱の長さに足らなければ，"Underfull box"エラーがでる．    
+  もし，箱の中にいくつかの伸縮可能なglueがあれば，それぞれが均等に伸びる．もし，全てのglueを伸ばしても箱の長さに足らなければ，"Underfull box"エラーがでる．
+
+* モード
+  TeXの６モードの話．
+
+* 箱
+  箱の話．
