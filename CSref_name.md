@@ -169,18 +169,18 @@ This is \hbox spread 1em{also an interrupted} line.\par
 * `\ignorespaces<optional spaces>`
 後続の空白トークンを無視する．展開不可能な空白以外のトークンが現れるまでトークンを展開し続ける．    
   eg:
-```LaTeX
-\def\test#1{(#1)\ignorespaces}
-\test{a} b\par
-\test{a} b a\par
-\test{a} \par      b a\par
-\def\test{ a}
-(\ignorespaces     \test)b\par
-(\ignorespaces  f g\test)b\par
-\def\test#1{(\ignorespaces #1)}\par
-\test{ a}b\par
-\test{ a } b
-```
+  ```LaTeX
+  \def\test#1{(#1)\ignorespaces}
+  \test{a} b\par
+  \test{a} b a\par
+  \test{a} \par      b a\par
+  \def\test{ a}
+  (\ignorespaces     \test)b\par
+  (\ignorespaces  f g\test)b\par
+  \def\test#1{(\ignorespaces #1)}\par
+  \test{ a}b\par
+  \test{ a } b
+  ```
 
 
 # J
