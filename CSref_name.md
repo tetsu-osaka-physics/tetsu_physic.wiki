@@ -1,5 +1,8 @@
 TeXとLaTeXのコントロールシークエンスのリファレンス．メモ程度なので実用には堪えない．
 # @
+## @A
+
+## @B
 * `\@bsphack`
 ```LaTeX
 \newdimen\@savsk
@@ -7,12 +10,17 @@ TeXとLaTeXのコントロールシークエンスのリファレンス．メモ
 \def\@bsphack{%
   \relax
   \ifhmode
-    \@savsk\lastskip
-    \@savsf\spacefactor
+  \@savsk\lastskip
+  \@savsf\spacefactor
   \fi}
-```
+  ```
 水平モードなら，`\lastskip`を長さレジスタ`\@savsk`に，`\spacefactor`を`\@savsf`に保存．
 
+## @C
+
+## @D
+
+## @E
 * `\@esphack`
 ```LaTeX
 \def\@esphack{%
@@ -32,6 +40,10 @@ TeXとLaTeXのコントロールシークエンスのリファレンス．メモ
   \fi}%
 ```
 
+## @F
+## @G
+## @H
+## @I
 * `\@ifundefined<tokens>`
 ```LaTeX
 \def\@ifundefined#1{%
@@ -76,6 +88,11 @@ TeXとLaTeXのコントロールシークエンスのリファレンス．メモ
     {\@iiiparbox{#1}\relax[s]}}
 ```
 
+## @J
+## @K
+## @L
+## @M
+## @N
 * `\@namedef<tokens>`
 ```LaTeX
 \def\@namedef#1{\expandafter\def\csname #1\endcsname}
@@ -99,6 +116,19 @@ TeXとLaTeXのコントロールシークエンスのリファレンス．メモ
   \global\@namedef{#1@#2}{#3}}}
 ```
 展開の結果，`\label{<foo>}`は，`hoge.aux`に`\global\def\r@<foo>{{<currentlabel>}{<thepage>}}`を書き出すことになる．
+
+## @O
+## @P
+## @Q
+## @R
+## @S
+## @T
+## @U
+## @V
+## @W
+## @X
+## @Y
+## @Z
 
 # A
 # B
@@ -148,8 +178,10 @@ This is \hbox spread 1em{also an interrupted} line.\par
 `\lablel{<foo>}`とすれば，`hoge.aux`に保護付きで，`\newlabel{<foo>}{{<currentlabel>}{<thepage>}}`を書き出す．
 
 * `\lastskip`
-IF the last item on the current list is glue or muglue, \lastskip is the amount of that glue; otherwise \lastskip is 0.0pt. The glue item itself is not removed from the list by \lastskip [214]. The \unskip command does that [280]. Unfortunately, there is not an 'if...' test which compares two glue values. That makes it difficult to breakup boxes containing glue with stretchable or shrinkable compontents [nr].
-eg:
+現在のリストの最後のアイテムがglueかmuglueなら，`\lastskip`はglueの値になる．それ以外の場合は0.0ptになる．glue自体は，`\lastskip`によって取り除かれることはない（`\unskip`コマンドを使うとそうなる）．
+`\if`によってglueの長さを比較することは出来ない．
+
+  eg:
 ```LaTeX
 \def\skipbreakup
 {%
@@ -229,6 +261,24 @@ eg:
 `\r@#1`つまり`{<currentlabel>}{<thepage>}`から，`<currentlabel>`を取り出す．
 
 # S
+* `\skip<8-bit register number>=<glue>`
+THERE are 256 skip registers: \skip0 to \skip255. Each may hold <glue>. The commands \advance, \multiply, and \divide allow limited arithemetic with the registers. A skip register may be placed in a dimen register. TeX converts glue to a dimension by dropping the stretch and shrink components of the glue [118]. The skip registers obey TeX's grouping structure. So, changes to a register inside a group will not affect the value of the register outside the group unless \global is used with the register [119]. The command `\showthe\skipn' writes the value for \skipn to the terminal and to the log file [121]. The register \skip255 is available for temporary storage [122].
+```LaTeX
+1. \skip1=0.75\baselineskip plus 10pt minus 6pt
+  2. \skip2=1.5\skip1
+  3. \skip3=-\skip2
+  4. \skip4=0.66667\skip3
+  5. The skips are: \the\skip1; \the\skip2; \the\skip3; \the\skip4.\par
+  6. \skip5=6pt plus-4pt minus2pt
+  7. \advance\skip5 by \skip1
+  8. \skip6=\skip1
+  9. Skip5 = \the\skip5; skip6 = \the\skip6.\par
+ 10. \dimen1=\skip1
+ 11. \count1=\dimen1
+ 12. \count4=\skip4
+ 13. Dimen1 = \the\dimen1; count1 = \the\count1; count4 = \the\count4.\par
+ ```
+
 * `\spacefactor=<number>`
 THERE are two ways to control interword spacing. The normal way uses \spacefactor; the alternate way uses \spaceskip and \xspaceskip. The normal way is used unless \spaceskip and/or \xspaceskip is nonzero. Each of the 256 characters in a font has a space factor code which is an integer from 0 to 32767. Initially, the uppercase letters `A' to `Z' are assigned 999 and all other characters are assigned 1000. TeX maintains \spacefactor, but its value f may be changed at any time. At the start of a new horizontal list it is set to 1000. Each time a character with a space factor code g is added to the current list, f is set to g unless: a) g is zero (f is not changed); or b) f < 1000 < g (f is set to 1000). Each font has a number of special <dimen> parameters (see \fontdimen). Four of them are used to determine interword glue: normal space, normal stretch, normal shrink, and extra space. When f is 1000, the interword glue is glue consisting of the three normal dimensions. Otherwise, the stretch component is multiplied by f/1000 and the shrink component is multiplied by 1000/f. Finally, if f >= 2000, the extra space dimension is added to the normal space component of the interword glue [76].
 eg:
@@ -243,9 +293,32 @@ eg:
 
 
 # T
+* `\toks<8-bit register number>={<replacement text>}`
+THERE are 256 toks registers: \toks0 to \toks255. Each may hold a token list [212]. The toks registers obey TeX's grouping structure. So, changes to a register inside a group will not affect the value of the register outside the group unless \global was used with the register [nr]. The command `\showthe\toksn' writes the contents of \toksn to the terminal and to the log file. Also, the command `\the\toksn' typesets the contents of \toksn [215].
+
+
+
 # U
 * `\unhbox<8-bit register number>`
 THIS command is similar to \box except it unsets glue at the box's outermost level [120]. Also, the box register must either contain an \hbox or be empty [285]. In horizontal mode nothing happens if the register is empty, and the horizontal list in the register is added without change to the current list if it is not [285]. In vertical mode a new paragraph is begun; the \indent command is performed; the tokens in \everypar are added to the new horizontal list; and the contents of the \hbox are added to that list [283]. In math mode the register must be empty [293]. After an \unhbox command the box register is empty [285].
+
+eg:
+```LaTeX
+\parindent=0pt
+\setbox0=\hbox{Watch this}
+\setbox1=\hbox{line closely.}
+\setbox2=\hbox{\copy0\ \copy1}
+\setbox3=\hbox spread 2em{\copy0\ \copy1}
+\setbox4=\hbox spread 2em{\unhcopy0\ \unhcopy1}
+\setbox5=\hbox{\copy4}
+c2. \copy2\par
+u2. \unhbox2\par
+c3. \copy3\par
+u3. \unhbox3\par
+c4. \copy4\par
+u4. \unhbox4\par
+u5. \unhbox5\par
+```
 
 # V
 # W
