@@ -228,6 +228,16 @@ TeXとLaTeXのコントロールシークエンスのリファレンス．メモ
 
 # A
 # B
+* `\box<8-bit register number>`
+
+  THERE are 256 box registers: \box0 to \box255. A \box command adds the contents of the box to the current list, and it empties the box. It often is better to use \unhbox or \unvbox since they remove the outermost layer of glue in the box. That allows the box's contents to mesh with the other items in the current list. The \copy command is similar to \box except \copy does not empty the box [120]. Plain TeX has a \newbox command which reserves a box for a special purpose [121]. Each insertion class (\insert) reserves a box for its use [122]. Also, \box255\mkindexA{box255} holds the current page which is used by the \output routine [253].
+  ```LaTeX
+  \setbox0=\hbox{\selffamily AB ''Hello, World.''}
+  \box0\par
+  \setbox1=\hbox{''You were in a box, but now you are not!''}
+  \box1\box0
+  ```
+
 # C
 * `\csname`
 
@@ -509,6 +519,31 @@ Example: the following command produces a horizontal glue of 3cm which can be st
   `\r@#1`つまり`{<currentlabel>}{<thepage>}`から，`<currentlabel>`を取り出す．
 
 # S
+* `\setbox<8-bit register number>=<hbox or vbox>`
+
+  THE \setbox command puts material in a box register (\box0 to \box255). Box registers are local to a group. A box register is either void or it contains an \hbox, \vbox, or \vtop. Once material is placed in a box, it may be typeset or moved by \box, \copy, \vsplit, or one of the unbox commands [120].
+
+  ```LaTeX
+  \setbox0=\hbox{Box 0, level 1.}
+  \setbox1=\hbox{Box 1, level 1.}
+  \bgroup
+      \setbox0=\hbox{Box 0, level 2.}
+      \setbox1=\hbox{Box 1, level 2.}
+      \bgroup
+          \setbox0=\hbox{Box 0, level 3.}
+          \global\setbox1=\hbox{Box 1, level 3, global.}
+          \bgroup
+              \setbox0=\hbox{Box 0, level 4.}
+              \setbox1=\hbox{Box 1, level 4.}
+              \unhbox0\quad\unhbox1\par
+          \egroup
+          \unhbox0\quad\unhbox1\par%\box1 is now empty in all levels!
+      \egroup
+      \unhbox0\quad\unhbox1\par
+  \egroup
+  \unhbox0\quad\unhbox1\par
+ ```
+
 * `\skip<8-bit register number>=<glue>`
 
   THERE are 256 skip registers: \skip0 to \skip255. Each may hold <glue>. The commands \advance, \multiply, and \divide allow limited arithemetic with the registers. A skip register may be placed in a dimen register. TeX converts glue to a dimension by dropping the stretch and shrink components of the glue [118]. The skip registers obey TeX's grouping structure. So, changes to a register inside a group will not affect the value of the register outside the group unless \global is used with the register [119]. The command `\showthe\skipn` writes the value for \skipn to the terminal and to the log file [121]. The register \skip255 is available for temporary storage [122].
