@@ -337,7 +337,7 @@ Example: the following command produces a horizontal glue of 3cm which can be st
            {\string\newlabel{#1}{{\@currentlabel}{\thepage}}}%
     \@esphack}
   ```
-  `\@bsphack`で，`\label`の直前の`\lastskip`（`\label`の前にあるglueの長さを取得．ない場合は0）を`\@savsk`に保存．`\spacefactor`を'\@savsf'に保存．
+  `\@bsphack`で，`\label`の直前の`\lastskip`（`\label`の前にあるglueの長さを取得．ない場合は0）を`\@savsk`に保存．`\spacefactor`を`\@savsf`に保存．
   `\lablel{<foo>}`とすれば，`hoge.aux`に保護付きで，`\newlabel{<foo>}{{<currentlabel>}{<thepage>}}`を書き出す．
   `\@esphack`で，`\spacefactor`を`\@savsf`（`\@bsphack`で保存した`\spacefactor`）に設定．
 
