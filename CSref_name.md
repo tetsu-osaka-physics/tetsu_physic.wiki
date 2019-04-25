@@ -39,6 +39,9 @@ TeXとLaTeXのコントロールシークエンスのリファレンス．メモ
       \fi
     \fi}%
   ```
+  水平モードなら`\spacefactor`を`\@savsk`に（つまり，`\@bsphack`の場所での`\lastskip`）設定する．
+  もし，`\@savsk`が0より大きく，`\lastskip`が0なら，改ページ禁止で間隔0．`\@savsk`が0より大きいなら，後ろの空白を無視．
+  もし，垂直モードで`\@nobreak`がtrueなら改ページ禁止．falseで，`\@noskipsec`がtrueなら改ページ禁止．
 
 ## @F
 ## @G
@@ -92,6 +95,11 @@ TeXとLaTeXのコントロールシークエンスのリファレンス．メモ
 ## @K
 ## @L
 ## @M
+* `\@M`
+  ```LaTeX
+  \mathchardef\@M=10000
+  ```
+
 ## @N
 * `\@namedef<tokens>`
   ```LaTeX
@@ -181,6 +189,25 @@ TeXとLaTeXのコントロールシークエンスのリファレンス．メモ
 ```
 '\hfill'は`\hfil`に勝つ．
 
+* `\hskip<glue>`
+
+  THIS command inserts glue in horizontal [285] or math [290] mode. It is used with fil and fill to make \hfil and \hfill. It should not be used with math glue [168]. If \hskip appears in vertical mode, a new paragraph is started [283]. Although filll exists, \hfilll is not a primitive [72].
+
+  eg:
+  ```LaTeX
+  Here is a line of text\par
+  \hskip0.25in Here is a second line of text.\par
+  \kern0.25in Here is a third line of text.\par
+  \noindent\kern0.25in Here is a final line of text.\par
+  ```
+
+  The commands \hskip and \vskip produce horizontal and vertical glue respectively, while \mskip produces horizontal glue in math mode. These commands skip over a distance of <dimen1>, which can be stretched by <dimen2> or shrunk by <dimen3>. Either the plus <dimen2>, the minus <dimen3>, or both can be omitted (the omitted values are taken to be zero). Any of <dimen1>, <dimen2> and <dimen3> is a TeX dimension and can be negative.
+
+Should a line break occur immediately before or after one of these commands, then the intended distance/glue will not be inserted!
+
+Example: the following command produces a horizontal glue of 3cm which can be stretched by 5mm:
+
+ \hskip 3cm plus 5mm
 
 # I
 * `\ignorespaces<optional spaces>`
@@ -223,6 +250,7 @@ TeXとLaTeXのコントロールシークエンスのリファレンス．メモ
     \@esphack}
   ```
   `\lablel{<foo>}`とすれば，`hoge.aux`に保護付きで，`\newlabel{<foo>}{{<currentlabel>}{<thepage>}}`を書き出す．
+  `\@bsphack`で，`\lastskip`（`\label{#1}`の前にあるglueの長さを取得．ないの場合は0）を保存．
 
 * `\lastskip`
 
@@ -261,6 +289,40 @@ TeXとLaTeXのコントロールシークエンスのリファレンス．メモ
   もし，`\ifx`によって比較されるトークンがマクロなら，`\long`を含めて，二つのマクロが同一かどうか判断される．
 
 # M
+* `\mathchardef<control sequence>=<15-bit number>`
+
+THE command `\mathchardef\cs=<15-bit number>` is an efficient alternate to `\def \cs{\mathchar<15-bit number>}` [155]. Control sequences defined by \mathchardef may be used with '\the'. That combination returns <number> in decimal notation [214]. Expansion is suppressed when TeX is reading the <control sequence> [215]. TeX uses hexadecimal notation when it expands `\meaning<control sequence>` [336].
+
+eg:
+  ```LaTeX
+  \mathcode`\'= "8000 % Force ' (right quote) to be active in math mode.
+  {\catcode`\'=\active \gdef'{^\bgroup\primeA}}% Global change to Plain Tex.
+  \def\primeA{\prime\futurelet\next\primeB}
+  \mathchardef\prime="0230 % Page 431 of The TeXBook shows a prime in position
+  \def\primeB%               "30 of font 2.
+  {%
+  \ifx'\next
+    \let\nxt=\primeC
+    \else
+    \ifx^\next
+      \let\nxt=\primeD
+      \else
+      \let\nxt=\egroup
+    \fi
+  \fi
+  \nxt
+  }
+  `'
+  \def\primeC#1{\primeA}
+  \def\primeD#1#2{#2\egroup}
+  If $f(x) = 2x^3-4x^2+5x-6$, $f'(x)=6x^2-8x+5$, $f''(x)=12x-8$, $f'''(x)=12$,
+  and $f''''(x) = f^{(4)}(x) = 0$.\par
+  Also, $x'\cdot x' = x'^2$. But what is $x'^{y^2}$?\par
+  Compare f'(x) with $f'(x)$.\par
+  `' $``$ ``
+  {\catcode`\'=\active \gdef'{^\bgroup\prim@s}}%reset Plain TeX value.
+  ```
+
 # N
 * `\newlabel`
   ```LaTeX
@@ -416,12 +478,37 @@ TeXとLaTeXのコントロールシークエンスのリファレンス．メモ
   \hbox{\box0\box3}
   ```
 
+  * '\vskip<glue>'
 
+  THIS command inserts glue in vertical mode. It is used with fil and fill to make \vfil and \vfill. Although filll exists, \vfilll is not a primitive [72]. If \vskip appears in unrestricted horizontal mode, the current paragraph ends. It is not allowed in restricted horizontal mode [286].
+
+  eg:
+  ```LaTeX
+  \hsize=2in
+    \def\tcenterline#1{\hbox to \hsize{\hfil #1\hfil}}
+    \moveright1.5in\vbox to 1in
+    {%
+         \hrule
+         \vskip 6pt plus 6pt minus 3pt
+         \tcenterline{The Name of the Game}
+         \vskip 6pt plus 6pt minus 3pt
+         \tcenterline{is}
+         \vskip 6pt plus 6pt minus 3pt
+         \tcenterline{\it A Good Question}
+         \vskip 6pt plus 6pt minus 3pt
+         \hrule
+    }
+  ```
 
 # W
 # X
 # Y
 # Z
+* `z@skip`
+  ```LaTeX
+  \newskip\z@skip \z@skip=0pt plus0pt minus0pt
+  ```
+
 # Others
 * `texdef`
   コマンドラインから，
