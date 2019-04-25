@@ -167,6 +167,14 @@ This is \hbox spread 1em{also an interrupted} line.\par
 # I
 # J
 # K
+* `\kern<dimen>`
+THIS command adds a kern item with the specified dimension to the current list [280]. A \kern specifies vertical spacing in vertical mode and horizontal spacing in horizontal [87] or math [168] mode. Also, a kern is similar to glue except it cannot stretch or shrink. TeX will not break a line at a kern, unless the kern is immediately followed by glue [75]. The hyphenation algorithm distinguishes between implicit kern items (i.e., kerns inserted by TeX because of information stored with the current font) [454] and explicit kern items (i.e., ones added with \kern) [306].
+```LaTeX
+1. A kern may be used \kern0.25in anywhere.\par
+2. \kern0.25in However, the results may be unexpected if the mode is wrong.\par
+3. \noindent\kern0.25in See what I mean?
+```
+
 # L
 * `\label<tokens>`
 ```LaTeX
@@ -293,10 +301,20 @@ eg:
 
 
 # T
+* `\the<internal quantity>`
+THIS command is used in 3 ways: a) it typesets the value of one of the parameters (integer, dimen, glue, or muglue) or one of the internal quantities (except \font) [214]; b) \the\font returns a control sequence for the current font; and c) \the<token parameter> produces a copy of the token list for the token parameter [215]. The internal quantites are listed on page 271 of The TeXbook, and the parameters are listed on pages 272-275. Each of the reference pages in this book includes the primitive's type near the top of the page. This was done in part so it would be clear if \the could be used with the primitive or not.
+```LaTeX
+1. \def\tprim#1{#1 = \the\csname #1\endcsname}
+2. Here are some internal quantities: \tprim{inputlineno}; \tprim{spacefactor}\par
+3. Here are some integer parameters: \tprim{widowpenalty}; \tprim{showboxdepth}\par
+4. Here are some dimen parameters: \tprim{hsize}; \tprim{vsize}\par
+5. Here are some glue parameters: \tprim{baselineskip}; \tprim{topskip}\par
+6. Here are some muglue parameters: \tprim{thinmuskip}\par
+7. Here are some internal quantities: \tprim{inputlineno}; count0 = \the\count0\par
+```
+
 * `\toks<8-bit register number>={<replacement text>}`
 THERE are 256 toks registers: \toks0 to \toks255. Each may hold a token list [212]. The toks registers obey TeX's grouping structure. So, changes to a register inside a group will not affect the value of the register outside the group unless \global was used with the register [nr]. The command `\showthe\toksn' writes the contents of \toksn to the terminal and to the log file. Also, the command `\the\toksn' typesets the contents of \toksn [215].
-
-
 
 # U
 * `\unhbox<8-bit register number>`
@@ -321,6 +339,18 @@ u5. \unhbox5\par
 ```
 
 # V
+* `\vbox<box specification>{<vertical material>}`
+THERE are three forms of \vbox: '\vbox {material}', '\vbox to <dimen> {material}', and '\vbox spread <dimen> {material}' [80]. The material inside a vbox is actually a vertical list make up of boxes, kerns, glue, and other dimensionless items (e.g., marks, penalties, and whatsits\mkindex{whatsit}). The depth of the vbox is zero, unless the last item on the vertical list is a box. If that box has depth d, then the depth of the vbox is min(d,\boxmaxdepth). The natural height h of a vbox is the sum of the heights and depths of all the boxes in the vertical list plus the sum of all the kern items in the list plus the sum of the rigid component of all glue items in the list minus d. For a \vbox without a to or spread component, the height of the box is just h. But, for a to vbox the height is the <dimen>, and for a spread vbox the height is h plus the <dimen>. The last two cases result in overfull or underfull boxes unless the glue in the box can shrink or expand to the actual height of the box. Only the boxes in the vertical list enter into the calculation of the width of a vbox. For each box in the list, which ends to the right of the vbox reference point, compute the distance from the reference point to the box's end. Take into account all \moveright and \moveleft commands that apply to the box. The width of the vbox is the maximum of the distances just computed (assuming the list contains at least one box meeting the restrictions) or it is zero [80-81]. Vboxes tend to have large heights and small depths in contrast to vtops which tend to have small heights and large depths [82]. A \vbox is indecomposable. TeX will not split it between two pages [93].
+```LaTeX
+1. \setbox0=\hbox{Here are }
+ 2. \setbox1=\hbox{two lines of text}
+ 3. \setbox2=\hbox{made by a vbox.}
+ 4. \setbox3=\vbox{\box1\box2}
+ 5. \hbox{\box0\box3}
+```
+
+
+
 # W
 # X
 # Y
