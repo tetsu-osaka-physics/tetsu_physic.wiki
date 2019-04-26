@@ -281,13 +281,13 @@ TeXには，`\box0`から`\box255`までの256個の箱レジスタが存在す�
   ```LaTeX
   \hskip 0pt plus 1fil
   ```
-  無限に伸びることが可能なglue．
+  無限に伸びることが可能なグルー．
 
 * `\hfill`
 ```LaTeX
 \hskip 0pt plus 1fill
 ```
-'\hfill'は`\hfil`に勝つ．
+無限に延びることが可能なグルー．`\hfill`は`\hfil`に「勝つ」．
 
 * `\hskip<glue>`
 水平・数式モードで，glueを挿入する．`\hfil`と`\hfill`を作るために，filとfillと併用する．数式glueとは併用できない．垂直モードで使われると，新規の段落が追加される．
@@ -540,7 +540,7 @@ glueの３つの長さ`<dimen1>`, `<dimen2>`, `<dimen3>`に対し，`<dimen1>`�
 
 * `\skip<8-bit register number>=<glue>`
 
-  THERE are 256 skip registers: \skip0 to \skip255. Each may hold <glue>. The commands \advance, \multiply, and \divide allow limited arithemetic with the registers. A skip register may be placed in a dimen register. TeX converts glue to a dimension by dropping the stretch and shrink components of the glue [118]. The skip registers obey TeX's grouping structure. So, changes to a register inside a group will not affect the value of the register outside the group unless \global is used with the register [119]. The command `\showthe\skipn` writes the value for \skipn to the terminal and to the log file [121]. The register \skip255 is available for temporary storage [122].
+TeXには`\skip0`から`\skip255`の256個のスキップレジスタがある．それぞれにグルーが設定されている．`\advance`, `\multiply`, `\divide`での算術演算が可能．TeXはグルーの伸縮部を消して，スキップレジスタを長さレジスタに置き換えることができる．スキップレジスタはTeXのグルーピング構造に従うので，グループ内でのスキップレジスタの変更はグループ外でのレジスタの値に影響を及ぼさない（`\global`コマンドを使えばグループを越えて影響を与える）．`\showthe\skip[unm]`で，`hoge.log`にスキップレジスタの値を出力できる．一時的に，`\skip255`に格納できる．
 
   eg:
   ```LaTeX
