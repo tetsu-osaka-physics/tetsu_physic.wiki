@@ -187,7 +187,7 @@ TeXとLaTeXのコントロールシークエンスのリファレンス．メモ
   ```LaTeX
   \mathchardef\@M=10000
   ```
-10000．
+  10000．
 
 ## @N
 * `\@namedef<tokens>`
@@ -231,8 +231,9 @@ TeXとLaTeXのコントロールシークエンスのリファレンス．メモ
 # B
 * `\box<8-bit register number>`
 
-TeXには，`\box0`から`\box255`までの256個の箱レジスタが存在する．`\box`は，箱の中身を現在のリストに加え，箱を空にする．箱の中の最外層のグルーを取り除く`\unhbox`, `\unvbox`の方が望ましいかも．現在のリストのもうひとつのアイテムとボックスの中身を一致させることができる．`\copy`は`\box`と似ているが，`\copy`はボックスを空にしない．LaTeXでは`\newbox`によって，新しいボックスレジスタを割り当てるできる（この方がobsoleteで良い）．`\insert`系のコマンドはボックスの用途を戻す．また，`\box255\mkindexA{box255}`は，`\output`ルーチンによって使われる現在のページのこと．
+  TeXには，`\box0`から`\box255`までの256個の箱レジスタが存在する．`\box`は，箱の中身を現在のリストに加え，箱を空にする．箱の中の最外層のグルーを取り除く`\unhbox`, `\unvbox`の方が望ましいかも．現在のリストのもうひとつのアイテムとボックスの中身を一致させることができる．`\copy`は`\box`と似ているが，`\copy`はボックスを空にしない．LaTeXでは`\newbox`によって，新しいボックスレジスタを割り当てるできる（この方がobsoleteで良い）．`\insert`系のコマンドはボックスの用途を戻す．また，`\box255\mkindexA{box255}`は，`\output`ルーチンによって使われる現在のページのこと．
 
+  eg:
   ```LaTeX
   \setbox0=\hbox{\selffamily AB ''Hello, World.''}
   \box0\par
@@ -284,15 +285,15 @@ TeXには，`\box0`から`\box255`までの256個の箱レジスタが存在す�
   無限に伸びることが可能なグルー．
 
 * `\hfill`
-```LaTeX
-\hskip 0pt plus 1fill
-```
-無限に延びることが可能なグルー．`\hfill`は`\hfil`に「勝つ」．
+  ```LaTeX
+  \hskip 0pt plus 1fill
+  ```
+  無限に延びることが可能なグルー．`\hfill`は`\hfil`に「勝つ」．
 
 * `\hskip<glue>`
-水平・数式モードで，glueを挿入する．`\hfil`と`\hfill`を作るために，filとfillと併用する．数式glueとは併用できない．垂直モードで使われると，新規の段落が追加される．
+  水平・数式モードで，glueを挿入する．`\hfil`と`\hfill`を作るために，filとfillと併用する．数式glueとは併用できない．垂直モードで使われると，新規の段落が追加される．
 
-glueの３つの長さ`<dimen1>`, `<dimen2>`, `<dimen3>`に対し，`<dimen1>`の分だけスキップする．スキップは`<dimen2>`の分だけ伸長可能，`<dimen3>`の分だけ短縮可能．`<dimen2>`に正の値を設定しても`<dimen3>`に負の値を設定しても良い．省略した場合は0になる．
+  glueの３つの長さ`<dimen1>`, `<dimen2>`, `<dimen3>`に対し，`<dimen1>`の分だけスキップする．スキップは`<dimen2>`の分だけ伸長可能，`<dimen3>`の分だけ短縮可能．`<dimen2>`に正の値を設定しても`<dimen3>`に負の値を設定しても良い．省略した場合は0になる．
 
   eg:
   ```LaTeX
@@ -302,7 +303,7 @@ glueの３つの長さ`<dimen1>`, `<dimen2>`, `<dimen3>`に対し，`<dimen1>`�
   \noindent\kern0.25in Here is a final line of text.\par
   ```
 
-* `\ignorespaces`
+* `\ignorespaces<optional spaces>`
 
   後続の空白トークンを無視する．展開不可能な空白以外のトークンが現れるまでトークンを展開し続ける．
 
@@ -324,7 +325,7 @@ glueの３つの長さ`<dimen1>`, `<dimen2>`, `<dimen3>`に対し，`<dimen1>`�
 # K
 * `\kern<dimen>`
 
-現在のリストに特定長のカーニングを追加する．水平モードなら水平の空白，垂直モードなら垂直の空白を追加する．ある意味，伸縮不可なglueと同じ．kernの直後にglueがない限り，改行しない．ハイフネーションアルゴリズム（文末で単語をハイフンで分けて改行するやつ）は暗示的なカーニング（フォントに含まれた情報に基づいてTeXが挿入するもの等）と明示的なカーニング（`\kern`で追加したもの）を分類する．
+  現在のリストに特定長のカーニングを追加する．水平モードなら水平の空白，垂直モードなら垂直の空白を追加する．ある意味，伸縮不可なglueと同じ．kernの直後にglueがない限り，改行しない．ハイフネーションアルゴリズム（文末で単語をハイフンで分けて改行するやつ）は暗示的なカーニング（フォントに含まれた情報に基づいてTeXが挿入するもの等）と明示的なカーニング（`\kern`で追加したもの）を分類する．
 
   eg:
   ```LaTeX
@@ -415,9 +416,18 @@ glueの３つの長さ`<dimen1>`, `<dimen2>`, `<dimen3>`に対し，`<dimen1>`�
   もし，`\ifx`によって比較されるトークンがマクロなら，`\long`を含めて，二つのマクロが同一かどうか判断される．
 
 # M
-* `\mathchardef<control sequence>=<15-bit number>`
+* `\mathchar<15-bit number>`
+  必要な数式フォントとフォントファミリーが設定されれば，`\mathchar`によって，数式コード（mathcode）に制御綴と数式文字への参照を割り当てることができる．15ビットの数は16進法（４桁）とする．１番目の位は文字のクラスを0から7で指定，２番目の位は文字のファミリーを指定，そして最後の２つの位はファミリーナンバーが２桁のファミリーでの文字の場所を指定する．`\mathchar"`の`"`で16進法を宣言する．
 
-  THE command `\mathchardef\cs=<15-bit number>` is an efficient alternate to `\def \cs{\mathchar<15-bit number>}` [155]. Control sequences defined by \mathchardef may be used with '\the'. That combination returns <number> in decimal notation [214]. Expansion is suppressed when TeX is reading the <control sequence> [215]. TeX uses hexadecimal notation when it expands `\meaning<control sequence>` [336].
+  ```LaTeX
+  $\mathchar"7046\mathchar"0016\mathchar"2026$
+  ```
+
+* `\mathchardef<control sequence>=<15-bit number>`
+  ```LaTeX
+  \def \cs{\mathchar<15-bit number>}
+  ```
+  `\mathchardef`で定義された制御綴に`\the`をつければ，10進数で`<number>`を返す．`\meaning<control sequence>`の場合も10進法で返す．
 
   eg:
   ```LaTeX
@@ -445,7 +455,6 @@ glueの３つの長さ`<dimen1>`, `<dimen2>`, `<dimen3>`に対し，`<dimen1>`�
   and $f''''(x) = f^{(4)}(x) = 0$.\par
   Also, $x'\cdot x' = x'^2$. But what is $x'^{y^2}$?\par
   Compare f'(x) with $f'(x)$.\par
-  `' $``$ ``
   {\catcode`\'=\active \gdef'{^\bgroup\prim@s}}%reset Plain TeX value.
   ```
 
@@ -489,7 +498,7 @@ glueの３つの長さ`<dimen1>`, `<dimen2>`, `<dimen3>`に対し，`<dimen1>`�
 
 * `\penalty<number>`
 
-現在のリストにペナルティアイテムを追加する．垂直モードでは，TeXはアイテムが追加された後にページビルダーを実行する．ペナルティは，水平リストで改行が起こる場所５個のうちの１つでと垂直リストで改ページが起こる３個のうちの１つ．どちらの場合でも，ペナルティはTeXによって自動で追加することも，`\penalty`コマンドで意図的に追加することもできる．もし`<number>`が10000(`\@M`)以上なら，絶対に改行もしくは改ページしない．もし`<number>`が-10000以下なら，常に改行もしくは改ページする．その他のペナルティ値は，水平モードでの行のデメリット，垂直モードでのページのコストによって計算される．`\break`コマンドは`\penalty-10000`で強制改行・改ページを行い，`\nobreak`コマンドは`penalty10000`で改行・改ページを禁止する．水平モードであれば，`\vadjust`コマンドによって垂直リストを囲む時にペナルティを発生させることができる．
+  現在のリストにペナルティアイテムを追加する．垂直モードでは，TeXはアイテムが追加された後にページビルダーを実行する．ペナルティは，水平リストで改行が起こる場所５個のうちの１つでと垂直リストで改ページが起こる３個のうちの１つ．どちらの場合でも，ペナルティはTeXによって自動で追加することも，`\penalty`コマンドで意図的に追加することもできる．もし`<number>`が10000(`\@M`)以上なら，絶対に改行もしくは改ページしない．もし`<number>`が-10000以下なら，常に改行もしくは改ページする．その他のペナルティ値は，水平モードでの行のデメリット，垂直モードでのページのコストによって計算される．`\break`コマンドは`\penalty-10000`で強制改行・改ページを行い，`\nobreak`コマンドは`penalty10000`で改行・改ページを禁止する．水平モードであれば，`\vadjust`コマンドによって垂直リストを囲む時にペナルティを発生させることができる．
 
   eg:
   ```LaTeX
@@ -540,7 +549,7 @@ glueの３つの長さ`<dimen1>`, `<dimen2>`, `<dimen3>`に対し，`<dimen1>`�
 
 * `\skip<8-bit register number>=<glue>`
 
-TeXには`\skip0`から`\skip255`の256個のスキップレジスタがある．それぞれにグルーが設定されている．`\advance`, `\multiply`, `\divide`での算術演算が可能．TeXはグルーの伸縮部を消して，スキップレジスタを長さレジスタに置き換えることができる．スキップレジスタはTeXのグルーピング構造に従うので，グループ内でのスキップレジスタの変更はグループ外でのレジスタの値に影響を及ぼさない（`\global`コマンドを使えばグループを越えて影響を与える）．`\showthe\skip[unm]`で，`hoge.log`にスキップレジスタの値を出力できる．一時的に，`\skip255`に格納できる．
+  TeXには`\skip0`から`\skip255`の256個のスキップレジスタがある．それぞれにグルーが設定されている．`\advance`, `\multiply`, `\divide`での算術演算が可能．TeXはグルーの伸縮部を消して，スキップレジスタを長さレジスタに置き換えることができる．スキップレジスタはTeXのグルーピング構造に従うので，グループ内でのスキップレジスタの変更はグループ外でのレジスタの値に影響を及ぼさない（`\global`コマンドを使えばグループを越えて影響を与える）．`\showthe\skip[unm]`で，`hoge.log`にスキップレジスタの値を出力できる．一時的に，`\skip255`に格納できる．
 
   eg:
   ```LaTeX
