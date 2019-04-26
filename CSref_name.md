@@ -187,6 +187,7 @@ TeXとLaTeXのコントロールシークエンスのリファレンス．メモ
   ```LaTeX
   \mathchardef\@M=10000
   ```
+10000．
 
 ## @N
 * `\@namedef<tokens>`
@@ -230,7 +231,8 @@ TeXとLaTeXのコントロールシークエンスのリファレンス．メモ
 # B
 * `\box<8-bit register number>`
 
-  THERE are 256 box registers: \box0 to \box255. A \box command adds the contents of the box to the current list, and it empties the box. It often is better to use \unhbox or \unvbox since they remove the outermost layer of glue in the box. That allows the box's contents to mesh with the other items in the current list. The \copy command is similar to \box except \copy does not empty the box [120]. Plain TeX has a \newbox command which reserves a box for a special purpose [121]. Each insertion class (\insert) reserves a box for its use [122]. Also, \box255\mkindexA{box255} holds the current page which is used by the \output routine [253].
+TeXには，`\box0`から`\box255`までの256個の箱レジスタが存在する．`\box`は，箱の中身を現在のリストに加え，箱を空にする．箱の中の最外層のグルーを取り除く`\unhbox`, `\unvbox`の方が望ましいかも．現在のリストのもうひとつのアイテムとボックスの中身を一致させることができる．`\copy`は`\box`と似ているが，`\copy`はボックスを空にしない．LaTeXでは`\newbox`によって，新しいボックスレジスタを割り当てるできる（この方がobsoleteで良い）．`\insert`系のコマンドはボックスの用途を戻す．また，`\box255\mkindexA{box255}`は，`\output`ルーチンによって使われる現在のページのこと．
+
   ```LaTeX
   \setbox0=\hbox{\selffamily AB ''Hello, World.''}
   \box0\par
