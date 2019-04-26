@@ -322,7 +322,7 @@ glueの３つの長さ`<dimen1>`, `<dimen2>`, `<dimen3>`に対し，`<dimen1>`�
 # K
 * `\kern<dimen>`
 
-  THIS command adds a kern item with the specified dimension to the current list [280]. A \kern specifies vertical spacing in vertical mode and horizontal spacing in horizontal [87] or math [168] mode. Also, a kern is similar to glue except it cannot stretch or shrink. TeX will not break a line at a kern, unless the kern is immediately followed by glue [75]. The hyphenation algorithm distinguishes between implicit kern items (i.e., kerns inserted by TeX because of information stored with the current font) [454] and explicit kern items (i.e., ones added with \kern) [306].
+現在のリストに特定長のカーニングを追加する．水平モードなら水平の空白，垂直モードなら垂直の空白を追加する．ある意味，伸縮不可なglueと同じ．kernの直後にglueがない限り，改行しない．ハイフネーションアルゴリズム（文末で単語をハイフンで分けて改行するやつ）は暗示的なカーニング（フォントに含まれた情報に基づいてTeXが挿入するもの等）と明示的なカーニング（`\kern`で追加したもの）を分類する．
 
   eg:
   ```LaTeX
