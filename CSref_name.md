@@ -288,8 +288,9 @@ TeXとLaTeXのコントロールシークエンスのリファレンス．メモ
 '\hfill'は`\hfil`に勝つ．
 
 * `\hskip<glue>`
+水平・数式モードで，glueを挿入する．`\hfil`と`\hfill`を作るために，filとfillと併用する．数式glueとは併用できない．垂直モードで使われると，新規の段落が追加される．
 
-  THIS command inserts glue in horizontal [285] or math [290] mode. It is used with fil and fill to make \hfil and \hfill. It should not be used with math glue [168]. If \hskip appears in vertical mode, a new paragraph is started [283]. Although filll exists, \hfilll is not a primitive [72].
+glueの３つの長さ`<dimen1>`, `<dimen2>`, `<dimen3>`に対し，`<dimen1>`の分だけスキップする．スキップは`<dimen2>`の分だけ伸長可能，`<dimen3>`の分だけ短縮可能．`<dimen2>`に正の値を設定しても`<dimen3>`に負の値を設定しても良い．省略した場合は0になる．
 
   eg:
   ```LaTeX
@@ -299,16 +300,7 @@ TeXとLaTeXのコントロールシークエンスのリファレンス．メモ
   \noindent\kern0.25in Here is a final line of text.\par
   ```
 
-  The commands \hskip and \vskip produce horizontal and vertical glue respectively, while \mskip produces horizontal glue in math mode. These commands skip over a distance of <dimen1>, which can be stretched by <dimen2> or shrunk by <dimen3>. Either the plus <dimen2>, the minus <dimen3>, or both can be omitted (the omitted values are taken to be zero). Any of <dimen1>, <dimen2> and <dimen3> is a TeX dimension and can be negative.
-
-Should a line break occur immediately before or after one of these commands, then the intended distance/glue will not be inserted!
-
-Example: the following command produces a horizontal glue of 3cm which can be stretched by 5mm:
-
- \hskip 3cm plus 5mm
-
-# I
-* `\ignorespaces<optional spaces>`
+* `\ignorespaces`
 
   後続の空白トークンを無視する．展開不可能な空白以外のトークンが現れるまでトークンを展開し続ける．
 
