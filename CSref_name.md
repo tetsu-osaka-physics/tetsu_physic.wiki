@@ -489,7 +489,7 @@ glueの３つの長さ`<dimen1>`, `<dimen2>`, `<dimen3>`に対し，`<dimen1>`�
 
 * `\penalty<number>`
 
-  THIS command adds a penalty item to the current list. In vertical mode TeX exercises the page builder after the item is added [280]. A penalty is one of five places where a line break can occur in a horizontal list [96] and one of three places where a page break can occur in a vertical list [110]. Penalties in both places may be made automatically by TeX or added by the \penalty command. If <number> is 10,000 or larger, TeX will never break a line or a page there. Also, if <number> is -10,000 or less, it will always break a line or a page there [97 and 110]. Any other penalty value is used in the calculation of: a potential line's demerits (in horizontal mode) [98] or a potential page's cost (in vertical mode) [111]. Plain TeX has \break and \nobreak macros which are defined to be: \penalty-10000 and \penalty10000. The macros may be used in any mode [353]. In horizontal mode, the \vadjust command may be used to add a penalty that will show up in the enclosing vertical list [105].
+現在のリストにペナルティアイテムを追加する．垂直モードでは，TeXはアイテムが追加された後にページビルダーを実行する．ペナルティは，水平リストで改行が起こる場所５個のうちの１つでと垂直リストで改ページが起こる３個のうちの１つ．どちらの場合でも，ペナルティはTeXによって自動で追加することも，`\penalty`コマンドで意図的に追加することもできる．もし`<number>`が10000(`\@M`)以上なら，絶対に改行もしくは改ページしない．もし`<number>`が-10000以下なら，常に改行もしくは改ページする．その他のペナルティ値は，水平モードでの行のデメリット，垂直モードでのページのコストによって計算される．`\break`コマンドは`\penalty-10000`で強制改行・改ページを行い，`\nobreak`コマンドは`penalty10000`で改行・改ページを禁止する．水平モードであれば，`\vadjust`コマンドによって垂直リストを囲む時にペナルティを発生させることができる．
 
   eg:
   ```LaTeX
