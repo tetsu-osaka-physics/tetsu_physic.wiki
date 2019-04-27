@@ -3,6 +3,19 @@ TeXとLaTeXのコントロールシークエンスのリファレンス．メモ
 ## @A
 
 ## @B
+* '\@begin@tempboxa'
+  ```LaTeX
+  \long\def\@begin@tempboxa#1#2{%
+     \begingroup
+       \setbox\@tempboxa#1{\color@begingroup#2\color@endgroup}%
+       \def\width{\wd\@tempboxa}%
+       \def\height{\ht\@tempboxa}%
+       \def\depth{\dp\@tempboxa}%
+       \let\totalheight\@ovri
+       \totalheight\height
+       \advance\totalheight\depth}
+  ```
+
 * `\@bsphack`
   ```LaTeX
   \newdimen\@savsk
@@ -135,6 +148,20 @@ TeXとLaTeXのコントロールシークエンスのリファレンス．メモ
 ## @G
 ## @H
 ## @I
+* `\@ifundefin@d@i`
+  ```LaTeX
+  \long\def\@ifundefin@d@i#1\fi#2{\fi
+    \expandafter\ifx\csname #2\endcsname\relax
+      \@ifundefin@d@ii
+    \fi
+    \@secondoftwo}
+  ```
+
+* `\@ifundefin@d@ii`
+  ```LaTeX
+  \long\def\@ifundefin@d@ii\fi#1#2#3{\fi #2}
+  ```
+
 * `\@ifundefined<tokens>`
   ```LaTeX
   \def\@ifundefined#1{%
@@ -546,6 +573,11 @@ TeXとLaTeXのコントロールシークエンスのリファレンス．メモ
   \egroup
   \unhbox0\quad\unhbox1\par
  ```
+
+* `\setlength`
+  ```LaTeX
+  \def\setlength#1#2{#1 #2\relax}
+  ```
 
 * `\skip<8-bit register number>=<glue>`
 
