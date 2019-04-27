@@ -1,6 +1,35 @@
 TeXとLaTeXのコントロールシークエンスのリファレンス．メモ程度なので実用には堪えない．
 # @
+* `\@`
+  ```LaTeX
+  \def\@{\spacefactor\@m{}}%
+  ```
+
+* `\@@par`
+```LaTeX
+\let\@@par=\par
+```
+
 ## @A
+* `\@arrayparboxrestore`
+  ```LaTeX
+  \def\@arrayparboxrestore{%
+  \let\if@nobreak\iffalse
+  \let\if@noskipsec\iffalse
+  \let\par\@@par
+  \let\-\@dischyph
+  \let\'\@acci\let\`\@accii\let\=\@acciii
+  \parindent\z@ \parskip\z@skip
+  \everypar{}%
+  \linewidth\hsize
+  \@totalleftmargin\z@
+  \leftskip\z@skip \rightskip\z@skip \@rightskip\z@skip
+  \parfillskip\@flushglue
+  \lineskip\normallineskip
+  \lineskiplimit\normallineskiplimit
+  \baselineskip\normalbaselineskip
+  \sloppy}
+  ```
 
 ## @B
 * '\@begin@tempboxa'
@@ -34,6 +63,11 @@ TeXとLaTeXのコントロールシークエンスのリファレンス．メモ
 ## @D
 
 ## @E
+* `\@empty`
+  ```LaTeX
+  \def\@empty{}
+  ```
+
 * `\@esphack`
   ```LaTeX
   \def\@esphack{%
@@ -243,10 +277,25 @@ TeXとLaTeXのコントロールシークエンスのリファレンス．メモ
 
 ## @O
 ## @P
+* `\@parboxto`
+  ```LaTeX
+  \let\@parboxto\@empty
+  ```
+
+* `\@parboxrestore`
+  ```LaTeX
+  \def\@parboxrestore{\@arrayparboxrestore\let\\\@normalcr}
+  ```
+
 ## @Q
 ## @R
 ## @S
 ## @T
+* `\@totalleftmargin`
+  ```LaTeX
+  \newdimen\@totalleftmargin \@totalleftmargin=\z@
+  ```
+
 ## @U
 ## @V
 ## @W
@@ -269,6 +318,11 @@ TeXとLaTeXのコントロールシークエンスのリファレンス．メモ
   ```
 
 # C
+* `\color@begingroup`
+```LaTeX
+\let\color@begingroup\relax
+```
+
 * `\csname`
 
   `\endcsname`との間に囲まれたトークンを制御綴にする．展開して文字トークンとなる制御綴も入れることができる．ただし，展開の結果がTeXのプリミティブだとエラーになる．もし新しく作られた制御綴が未定義なら，`\relax`のように定義される．
@@ -443,6 +497,11 @@ TeXとLaTeXのコントロールシークエンスのリファレンス．メモ
   もし，`\ifx`によって比較されるトークンがマクロなら，`\long`を含めて，二つのマクロが同一かどうか判断される．
 
 # M
+* `\m@th`
+  ```LaTeX
+  \def\m@th{\mathsurround\z@}
+  ```
+
 * `\mathchar<15-bit number>`
   必要な数式フォントとフォントファミリーが設定されれば，`\mathchar`によって，数式コード（mathcode）に制御綴と数式文字への参照を割り当てることができる．15ビットの数は16進法（４桁）とする．１番目の位は文字のクラスを0から7で指定，２番目の位は文字のファミリーを指定，そして最後の２つの位はファミリーナンバーが２桁のファミリーでの文字の場所を指定する．`\mathchar"`の`"`で16進法を宣言する．
 
@@ -681,6 +740,11 @@ TeXとLaTeXのコントロールシークエンスのリファレンス．メモ
   \setbox3=\vbox{\box1\box2}
   \hbox{\box0\box3}
   ```
+* `\voidb@x`
+  ```LaTeX
+  \newbox\voidb@x % permanently void box register
+  ```
+
 
 * '\vskip<glue>'
 
