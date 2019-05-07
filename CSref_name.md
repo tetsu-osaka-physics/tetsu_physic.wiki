@@ -91,7 +91,7 @@ TeXとLaTeXのコントロールシークエンスのリファレンス．メモ
   もし，`\@savsk`が0より大きく，`\lastskip`が0なら，改ページ禁止で間隔0．`\@savsk`が0より大きいなら，後ろの空白を無視．
   もし，垂直モードで`\@nobreak`がtrueなら改ページ禁止．falseで，`\@noskipsec`がtrueなら改ページ禁止．
 
-  Older verison:
+  <!-- Older verison:
   ```LaTeX
   % \begin{macro}{\@esphack}
   %   Companion to |\@bsphack|.  If this command is not properly paired
@@ -177,7 +177,7 @@ TeXとLaTeXのコントロールシークエンスのリファレンス．メモ
   %<* 2ekernel>
   %    \end{macrocode}
   % \end{macro}
-  ```
+  ``` -->
 
 ## @F
 ## @G
@@ -694,23 +694,22 @@ TeXとLaTeXのコントロールシークエンスのリファレンス．メモ
 
 # T
 * `\the<internal quantity>`
-
-  THIS command is used in 3 ways: a) it typesets the value of one of the parameters (integer, dimen, glue, or muglue) or one of the internal quantities (except \font) [214]; b) \the\font returns a control sequence for the current font; and c) \the<token parameter> produces a copy of the token list for the token parameter [215]. The internal quantites are listed on page 271 of The TeXbook, and the parameters are listed on pages 272-275. Each of the reference pages in this book includes the primitive's type near the top of the page. This was done in part so it would be clear if \the could be used with the primitive or not.
+  `\font`以外のパラメーター（整数，長さ，グルー）の値を出力する．`\the\font`の場合，現在のフォントの制御綴を返す．具体的な中身は，TeXBookのp.271-275参照．
 
   eg:
   ```LaTeX
-  1. \def\tprim#1{#1 = \the\csname #1\endcsname}
-  2. Here are some internal quantities: \tprim{inputlineno}; \tprim{spacefactor}\par
-  3. Here are some integer parameters: \tprim{widowpenalty}; \tprim{showboxdepth}\par
-  4. Here are some dimen parameters: \tprim{hsize}; \tprim{vsize}\par
-  5. Here are some glue parameters: \tprim{baselineskip}; \tprim{topskip}\par
-  6. Here are some muglue parameters: \tprim{thinmuskip}\par
-  7. Here are some internal quantities: \tprim{inputlineno}; count0 = \the\count0\par
+  Here are some internal quantities: \tprim{inputlineno}; \tprim{spacefactor}\par
+  Here are some integer parameters: \tprim{widowpenalty}; \tprim{showboxdepth}\par
+  Here are some dimen parameters: \tprim{hsize}; \tprim{vsize}\par
+  Here are some glue parameters: \tprim{baselineskip}; \tprim{topskip}\par
+  Here are some muglue parameters: \tprim{thinmuskip}\par
+  Here are some internal quantities: \tprim{inputlineno}; count0 = \the\count0\par
   ```
 
 * `\toks<8-bit register number>={<replacement text>}`
 
-  THERE are 256 toks registers: \toks0 to \toks255. Each may hold a token list [212]. The toks registers obey TeX's grouping structure. So, changes to a register inside a group will not affect the value of the register outside the group unless \global was used with the register [nr]. The command `\showthe\toksn' writes the contents of \toksn to the terminal and to the log file. Also, the command `\the\toksn' typesets the contents of \toksn [215].
+  トークンレジスタには，`\toks0`から`\toks255`まで256個のレジスタが用意されている．TeXのグルーピングに従うので，（`\global`を使わない限り）グループ内でのトークンの変更はグループ外のレジスタに影響を与えない．
+  `\showthe\toksn`によって，logファイルに`\toksn`の中身を書き出すことができ，`\the\toksn`によって`\toksn`の中身を出力できる．
 
 # U
 * `\unhbox<8-bit register number>`
