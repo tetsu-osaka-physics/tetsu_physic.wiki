@@ -713,7 +713,7 @@ TeXとLaTeXのコントロールシークエンスのリファレンス．メモ
 
 # U
 * `\unhbox<8-bit register number>`
-
+  
   THIS command is similar to \box except it unsets glue at the box's outermost level [120]. Also, the box register must either contain an \hbox or be empty [285]. In horizontal mode nothing happens if the register is empty, and the horizontal list in the register is added without change to the current list if it is not [285]. In vertical mode a new paragraph is begun; the \indent command is performed; the tokens in \everypar are added to the new horizontal list; and the contents of the \hbox are added to that list [283]. In math mode the register must be empty [293]. After an \unhbox command the box register is empty [285].
 
   eg:

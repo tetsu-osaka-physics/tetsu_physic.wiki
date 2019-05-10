@@ -102,7 +102,18 @@ By the way ...
 のように，parsep値を設定すれば，行間を調節できます．
 
 # 選択肢の作成について
-選択肢を作る場合は，
+選択肢を作る場合は，enumerate*環境（インラインリスト）を使います．
+本文で`\f{}`を使って空欄を生成した直後に選択肢を入れたい場合，
+```LaTeX
+〜は\f{}（
+\begin{enumerate*}[label=\Maru*,itemjoin=\quad]
+  \item a
+  \item b
+  \item c
+\end{enumerate*}
+）となる．
+```
+とします．次の様な使い方もアリです．
 ```LaTeX
 \begin{description}
   \item[\f{7}の選択肢]
@@ -111,15 +122,18 @@ By the way ...
     \item b
     \item c
   \end{enumerate*}
-  \item[\f{11}の選択肢]
+  \item[\f{11}の選択肢]\
+
   \begin{enumerate*}[label=\Maru*,itemjoin=\quad]
     \item a
     \item b
-    \item c
+    \item c \\
+    \item d
+    \item e
+    \item f
   \end{enumerate*}
 \end{description}
 ```
-のようにします．
 
 # ラベル付けと参照
 第１問[A]などであれば，
