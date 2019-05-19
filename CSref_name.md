@@ -91,94 +91,6 @@ TeXとLaTeXのコントロールシークエンスのリファレンス．メモ
   もし，`\@savsk`が0より大きく，`\lastskip`が0なら，改ページ禁止で間隔0．`\@savsk`が0より大きいなら，後ろの空白を無視．
   もし，垂直モードで`\@nobreak`がtrueなら改ページ禁止．falseで，`\@noskipsec`がtrueなら改ページ禁止．
 
-  <!-- Older verison:
-  ```LaTeX
-  % \begin{macro}{\@esphack}
-  %   Companion to |\@bsphack|.  If this command is not properly paired
-  %   with |\@bsphack| one might end up with a low-level \TeX{} error:
-  %   BAD spacefactor. One possible cause is calling |\@bsphack| in
-  %   vertical mode, then doing something that gets you (sometimes) into
-  %   horizontal mode and finally calling |\@esphack|. Even if no error
-  %   is generated that is wrong, because |\@esphack| will then use the
-  %   saved values for |\@savsk| and |\@savsf| from some earlier
-  %   invocation of |\@bsphack| which will have nothing to do with the
-  %   current situation.
-  % \changes{v1.3d}{2015/01/11}{Allow hyphenation (Donald Arseneau pr/3498) (latexrelease)}
-  %    \begin{macrocode}
-  %</2ekernel>
-  %<latexrelease>\IncludeInRelease{2018/10/10}%
-  %<latexrelease>                 {\@esphack}{hyphenation and nobreak after space hack}%
-  %<* 2ekernel|latexrelease>
-  \def\@esphack{%
-    \relax
-    \ifhmode
-      \spacefactor\@savsf
-      \ifdim\@savsk>\z@
-  %    \end{macrocode}
-  % \changes{v1.3f}{2015/11/07}
-  %         {Only space if there is no space at the end of the hlist latex/4443}
-  %    \begin{macrocode}
-        \ifdim\lastskip=\z@
-          \nobreak \hskip\z@skip
-        \fi
-        \ignorespaces
-      \fi
-  %    \end{macrocode}
-  % \changes{v1.3i}{2018/10/10}
-  %         {Don't introduce breakpoints if @nobreak is true and after sections}
-  %    \begin{macrocode}
-    \else
-      \ifvmode
-        \if@nobreak\nobreak\else\if@noskipsec\nobreak\fi\fi
-      \fi
-  %    \end{macrocode}
-  %
-  %    \begin{macrocode}
-    \fi}%
-  %</2ekernel|latexrelease>
-  %<latexrelease>\EndIncludeInRelease
-  %<latexrelease>\IncludeInRelease{2015/10/01}%
-  %<latexrelease>                 {\@esphack}{hyphenation and nobreak after space hack}%
-  %<latexrelease>\def\@esphack{%
-  %<latexrelease>  \relax
-  %<latexrelease>  \ifhmode
-  %<latexrelease>    \spacefactor\@savsf
-  %<latexrelease>    \ifdim\@savsk>\z@
-  %<latexrelease>      \ifdim\lastskip=\z@
-  %<latexrelease>        \nobreak \hskip\z@skip
-  %<latexrelease>      \fi
-  %<latexrelease>      \ignorespaces
-  %<latexrelease>    \fi
-  %<latexrelease>  \fi}%
-  %<latexrelease>\EndIncludeInRelease
-  %<latexrelease>\IncludeInRelease{2015/01/01}%
-  %<latexrelease>                 {\@esphack}{hyphenation and nobreak after space hack}%
-  %<latexrelease>\def\@esphack{%
-  %<latexrelease>  \relax
-  %<latexrelease>  \ifhmode
-  %<latexrelease>    \spacefactor\@savsf
-  %<latexrelease>    \ifdim\@savsk>\z@
-  %<latexrelease>      \nobreak \hskip\z@skip
-  %<latexrelease>      \ignorespaces
-  %<latexrelease>    \fi
-  %<latexrelease>  \fi}%
-  %<latexrelease>\EndIncludeInRelease
-  %<latexrelease>\IncludeInRelease{0000/00/00}%
-  %<latexrelease>                 {\@esphack}{hyphenation and nobreak after space hack}%
-  %<latexrelease>\def\@esphack{%
-  %<latexrelease>  \relax
-  %<latexrelease>  \ifhmode
-  %<latexrelease>    \spacefactor\@savsf
-  %<latexrelease>    \ifdim\@savsk>\z@
-  %<latexrelease>      \ignorespaces
-  %<latexrelease>    \fi
-  %<latexrelease>  \fi}%
-  %<latexrelease>\EndIncludeInRelease
-  %<* 2ekernel>
-  %    \end{macrocode}
-  % \end{macro}
-  ``` -->
-
 ## @F
 ## @G
 ## @H
@@ -573,8 +485,7 @@ TeXとLaTeXのコントロールシークエンスのリファレンス．メモ
   \outer\def\outerMacro#1{'#1 is arugument'}
   \def\Macro#1{'#1 is arugument'}
   ```
-  とすれば，`\macro{\outerMacro{hoge}}`はエラー，`\macro{\Macro{hoge}}`はエラー出ない．
-  もし，`\ifx`によって比較されるトークンがマクロなら，`\outer`を含めて，二つのマクロが同一かどうか判断される．
+  とすれば，`\macro{\outerMacro{hoge}}`はエラー，`\macro{\Macro{hoge}}`はエラー出ない．もし，`\ifx`によって比較されるトークンがマクロなら，`\outer`を含めて，二つのマクロが同一かどうか判断される．
 
 # P
 * `\par`    
@@ -590,7 +501,7 @@ TeXとLaTeXのコントロールシークエンスのリファレンス．メモ
 
 * `\penalty<number>`
 
-  現在のリストにペナルティアイテムを追加する．垂直モードでは，TeXはアイテムが追加された後にページビルダーを実行する．ペナルティは，水平リストで改行が起こる場所５個のうちの１つでと垂直リストで改ページが起こる３個のうちの１つ．どちらの場合でも，ペナルティはTeXによって自動で追加することも，`\penalty`コマンドで意図的に追加することもできる．もし`<number>`が10000(`\@M`)以上なら，絶対に改行もしくは改ページしない．もし`<number>`が-10000以下なら，常に改行もしくは改ページする．その他のペナルティ値は，水平モードでの行のデメリット，垂直モードでのページのコストによって計算される．`\break`コマンドは`\penalty-10000`で強制改行・改ページを行い，`\nobreak`コマンドは`penalty10000`で改行・改ページを禁止する．水平モードであれば，`\vadjust`コマンドによって垂直リストを囲む時にペナルティを発生させることができる．
+  現在のリストにペナルティアイテムを追加する．垂直モードでは，TeXはアイテムが追加された後にページビルダーを実行する．ペナルティは，水平リストで改行が起こる場所５個のうちの１つでと垂直リストで改ページが起こる３個のうちの１つ．どちらの場合でも，TeXがペナルティを自動で追加するし，ユーザーが`\penalty`コマンドで意図的に追加することもできる．もし`<number>`が10000(`\@M`)以上なら，絶対に改行もしくは改ページしない．もし`<number>`が-10000以下なら，常に改行もしくは改ページする．その他のペナルティ値は，水平モードでの行のデメリット，垂直モードでのページのコストによって計算される．`\break`コマンドは`\penalty-10000`で強制改行・改ページを行い，`\nobreak`コマンドは`penalty10000`で改行・改ページを禁止する．水平モードであれば，`\vadjust`コマンドによって垂直リストを囲む時にペナルティを発生させることができる．
 
   eg:
   ```LaTeX
@@ -616,7 +527,8 @@ TeXとLaTeXのコントロールシークエンスのリファレンス．メモ
 # S
 * `\setbox<8-bit register number>=<hbox or vbox>`
 
-  THE \setbox command puts material in a box register (\box0 to \box255). Box registers are local to a group. A box register is either void or it contains an \hbox, \vbox, or \vtop. Once material is placed in a box, it may be typeset or moved by \box, \copy, \vsplit, or one of the unbox commands [120].
+  THE \setbox command puts material in a box register (\box0 to \box255). Box registers are local to a group.
+  A box register is either void or it contains an \hbox, \vbox, or \vtop. Once material is placed in a box, it may be typeset or moved by \box, \copy, \vsplit, or one of the unbox commands [120].
 
   ```LaTeX
   \setbox0=\hbox{Box 0, level 1.}
@@ -713,8 +625,10 @@ TeXとLaTeXのコントロールシークエンスのリファレンス．メモ
 
 # U
 * `\unhbox<8-bit register number>`
-  
+
   THIS command is similar to \box except it unsets glue at the box's outermost level [120]. Also, the box register must either contain an \hbox or be empty [285]. In horizontal mode nothing happens if the register is empty, and the horizontal list in the register is added without change to the current list if it is not [285]. In vertical mode a new paragraph is begun; the \indent command is performed; the tokens in \everypar are added to the new horizontal list; and the contents of the \hbox are added to that list [283]. In math mode the register must be empty [293]. After an \unhbox command the box register is empty [285].
+
+  `\box`と似たコマンドだが，`\unhbox`は最外層にグルーを設定しない．また，ボックスレジスタは`\hbox`を含むか，然もなくば空でなければならない．もしレジスタが空なら，水平モードでは何も起こらない．
 
   eg:
   ```LaTeX
@@ -791,67 +705,31 @@ TeXとLaTeXのコントロールシークエンスのリファレンス．メモ
   で`\<control sequence>`を調べることができる．
 
 * `glue`    
-  グルーは，TeX上の文字（箱）の間に作る，伸縮可能な空白こと．グルーは，
+  グルーは，TeX上の文字（ボックス）の間に作る，伸縮可能な空白こと．グルーは，
   `<fixed part> plus <stretchable part> minus <shrinkable part>`で構成される．
-  もし，箱の中にいくつかの伸縮可能なグルーがあれば，それぞれが均等に伸びる．もし，全てのグルーを伸ばしても箱の長さに足らなければ，"Underfull box"エラーがでる．
+  もし，ボックスの中にいくつかの伸縮可能なグルーがあれば，それぞれが均等に伸びる．もし，全てのグルーを伸ばしてもボックスの長さに足らなければ，"Underfull box"エラーがでる．
 
-* モード
-  TeXの６モードの話．
+* TeXのモードとボックス
+  * 水平モード（horizontal mode）：TeXにおけるもっとも標準的なモードが「水平モード」．このモードではtexファイルにある文字の羅列をどんどん読み込み，データとしてどんどん右に追加する．一つの段落が全て読み込まれると，TeXは段落を，幅が`\hsize`の行に分割する．それぞれの行は一つの「箱」となる．
 
-* 箱
-  箱の話．
+  * 制限水平モード（restricted horizontal mode）：`\hbox`で作られるボックスの中のモード．ボックスをひたすら横に並べ，改行はできない．
+  * 垂直モード（vertical mode）：ページに出力する時にボックスを垂直に並べるモード．ペナルティなどで，改ページの場所をTeXが空気を読んでくれる．
+  * 内部垂直モード（internal vertical mode）：`\vbox`, `\vtop`, `\vcenter`で作られるボックス内のモード．上と同じことをローカルに実行する．ひたすらボックスを垂直に並べていく．`\vbox`でできるボックスに対し，改ページはできない．
+  * インライン数式モード（inline math mode）：改行せずに，本文の続きで数式を出力するモード．`$...$`で作られる．
+  * ディスプレイ数式モード（display math mode）：改行して，数式を表示するモード．`$$...$$`で作られる．
+
+  デフォルトは垂直モード．上述の通り，制限水平モードは`\hbox`で始まる．内部垂直モードは`\vbox`で始まる．水平モードは通常の文字，`\noindent`, `\hskip`, `\indent`, `\vrule`, `\quad`, `\hfil`, etc...で始まる．また，垂直モードは`\vskip`, `\hrule`, `\vfil`, etc...で始まる．また，ボックスは入れ子になる．例えば，
+  ```
+  a \vbox{\hsize=5cm \hbox{AAAAAAAAAA}\hbox{B}C\hbox{DDD}}.
+  ```
+  だと，`a`で水平モードが始まり，`a`というボックス，`\vbox{}`というボックス，`.`というボックスを横に並べる．`\vbox`中は，デフォルトが内部垂直モードで，`\hbox{AAAAAAAAAA}`というボックス，`\hbox{B}`というボックスが垂直に並べられるが，次の`C`で水平モードに切り替わる．よって，次の`\hbox{DDD}`というボックスは単に`C`の横に並べられる．
+
+  また，ボックスのサイズは`\hbox to <width>`で変えることができる．詳しくは`\hsize`の項目を参照．
 
 
 
 
-  ○TeX のモード と hbox, vbox
-  まず TeX のモードについて説明します。
-  (広い意味の)水平モード：要素を水平方向に並べるモード
-  水平モード(horizontal mode)
-  TeX におけるもっとも標準的なモードは「水平モード」です。 このモードは通常のテキストをどんどん(ファイルまたはキーボードから)入力すると そのデータはどんどん右に追加されていきます。 あとで(ひとつの段落のデータがすべて読み込まれた時点で)、TeX は段落を いくつかの\hsizeの幅の行に分割します。 それぞれの行は、それぞれひとつの「箱」となります。 日本語のみの文書ではこれは禁則処理程度で十分ですが、欧文の場合は改行の際、 ひとつの単語をむやみに2行にわけてはいけないので、なかなか大変な作業なのです。
-  制限水平モード(restricted horizontal mode)
-  「箱」をひたすら横に並べるモードです。改行しません。 /hbox{ .... }によって作られる「箱」の中のモードです。
-  (広い意味の)垂直モード：要素を垂直方向に並べるモード
-  垂直モード(vertical mode)
-  最終的にページを作るときに箱を垂直方向に並べるモードです。 どこで改ページしたらよいか TeX が判断してくれます。
-  内部垂直モード(internal vertical mode)
-  上と同じことをローカルに行うモードです。 \vbox{ .... }, \vtop{ .... }, \vcenter{ .... } によって作られる「箱」の中のモードです。 ただひたすら「箱」を垂直に並べていきます。 \hboxでできる箱には改行のための分割が行われないのと同様に、 \vboxによりできる「箱」に対して改ページのための分割は行われません。
-  数式モード：数式を作成するモードです。ここでは解説しません。
-  インライン・モード
-  ディスプレイ・モード
-  もちろんいろいろなモードは入れ子にできます。 一番最初は垂直モードです。 制限水平モードの開始は\hboxですし、 内部垂直モードの開始は\vboxです。 以下の「コマンド」により水平モードに移行します：
-  通常の文字。
-  \noindent, \hskip, \indent, \vrule, \quad, \hfill, ...
-  また、以下の「コマンド」により垂直モードに移行します：
-  通常の文字。
-  \vskip, \hrule, \vfill, ...
-  第1節ですでに vbox 使用の例 ： tex002.tex(S-JIS) -- tex002.dviを示しました。
-  これは垂直箱の例です： \vbox{\hbox{アイウエオ}\hbox{柿}}。いかがですか？
 
-  \bye
-  「これは～」で水平モードになり、 通常のテキストと2つの hbox が縦にならべられてできるひとつの box が横に 並んでいます。vbox の中は内部垂直モードが支配しています。
-
-  今度は tex002a.tex(S-JIS) -- tex002a.dviを見て下さい。
-  これは垂直箱の例です： \vbox{A\hbox{アイウエオ}\hbox{柿}}。いかがですか？
-
-  \bye
-  前との違いは vbox の中にある「A」という文字のため水平モードに移行し、 ふたつあるhboxは単にふたつの箱として水平方向にならべられひとつの行の 一部となります。次にその横長のvboxが他の文字や句読点などと一緒に 水平モードの中で横にならびます。実際には、vbox の幅が \hsize だけ あるので、それ以降は改行されて次の行の先頭に出力されています。 わかりにくいので、vbox の中で局所的に \hsize を変えてみます：
-
-  tex002b.tex(S-JIS) -- tex002b.dviを見て下さい。
-  これは垂直箱の例です： \vbox{\hsize=5cm A\hbox{アイウエオ}\hbox{柿}}。いかがですか？
-
-  \bye
-  ○ hbox, vbox のサイズ
-  hbox, vbox など にもその高さ(height), 深さ(depth), 幅(width) があります。
-
-  hbox, vbox は中身の自然な大きさが box の大きさになりますが、 明示的にhboxの幅やvbox の高さを指定することができます。 \hfil, \hfill や \vfil, \vfill などの伸び縮みする空白を入れておかない場合の 挙動は欧文・和文・拗音の存在などで変わります。 次の例では hbox の幅を 3cm に指定しています。
-
-  例： tex009a.tex(S-JIS) -- tex009a.dvi
-  あいうえお\hbox to 3cm{ち ょ っ と}さしすせそ\par
-  あいうえお\hbox to 3cm{\hfil ちょっと}さしすせそ\par
-  あいうえお\hbox to 3cm{ちょっと\hfil}さしすせそ\par
-  \bye
-  vbox の幅は中に積み重なっている box たちから自然にきまります。 もし、vbox の中で水平モードを用いる(つまり段落を用いる)ときは、 その時点で \hsize を適切に設定することで、幅の調整ができます (上の tex002b.tex で試しました)。
 
   ○ hbox, vbox の baseline
   hbox で並べられるとき、箱たちは baseline が揃うように並べられ、 その共通の baseline が外の箱の baseline となります。
