@@ -223,15 +223,16 @@ TeXとLaTeXのコントロールシークエンスのリファレンス．メモ
 # B
 * `\box<8-bit register number>`
 
-  TeXには，`\box0`から`\box255`までの256個の箱レジスタが存在する．`\box`は，箱の中身を現在のリストに加え，箱を空にする．箱の中の最外層のグルーを取り除く`\unhbox`, `\unvbox`の方が望ましいかも．現在のリストのもうひとつのアイテムとボックスの中身を一致させることができる．`\copy`は`\box`と似ているが，`\copy`はボックスを空にしない．LaTeXでは`\newbox`によって，新しいボックスレジスタを割り当てるできる（この方がobsoleteで良い）．`\insert`系のコマンドはボックスの用途を戻す．また，`\box255\mkindexA{box255}`は，`\output`ルーチンによって使われる現在のページのこと．
+  TeXには，`\box0`から`\box255`までの256個のボックスレジスタが存在する．`\box`は，ボックスの中身を現在のリストに加え，ボックスを空にする．ボックスの中の最外層のグルーを取り除く`\unhbox`, `\unvbox`の方が望ましいかも．現在のリストのもうひとつのアイテムとボックスの中身を一致させることができる．`\copy`は`\box`と似ているが，`\copy`はボックスを空にしない．LaTeXでは`\newbox`によって，新しいボックスレジスタを割り当てるできる（この方がobsoleteでなく良い）．`\insert`系のコマンドはボックスの用途を戻す．また，`\box255\mkindexA{box255}`は，`\output`ルーチンによって使われる現在のページのこと．
 
   eg:
   ```LaTeX
-  \setbox0=\hbox{\selffamily AB ''Hello, World.''}
+  \setbox0=\hbox{AB Hello, World.}
   \box0\par
-  \setbox1=\hbox{''You were in a box, but now you are not!''}
+  \setbox1=\hbox{You were in a box, but now you are not!}
   \box1\box0
   ```
+  `\box0`を使ったので，0番目のボックスレジスタは空になっている．よって，`\box1\box0`では`\box1`のみ表示される．
 
 # C
 * `\color@begingroup`
@@ -239,8 +240,19 @@ TeXとLaTeXのコントロールシークエンスのリファレンス．メモ
 \let\color@begingroup\relax
 ```
 
-* `\csname`
+* `\copy<8-bit register number>`
+現在のリストに，ボックスレジスターのコピーを加える．`\box`と似ているが，`\copy`はレジスタの中身を変えない．
 
+  eg:
+  ```LaTeX
+  \setbox0=\hbox{AB Hello, World.}
+  \copy0\par
+  \setbox1=\hbox{Are you still in a box?}
+  \copy1\copy0
+  ```
+  `\copy0`で0番目のボックスレジスタは空にならないので，`\copy1\copy0`では`\copy1`, `\copy0`両方とも表示される．
+
+* `\csname`
   `\endcsname`との間に囲まれたトークンを制御綴にする．展開して文字トークンとなる制御綴も入れることができる．ただし，展開の結果がTeXのプリミティブだとエラーになる．もし新しく作られた制御綴が未定義なら，`\relax`のように定義される．
 
 # D
@@ -263,10 +275,10 @@ TeXとLaTeXのコントロールシークエンスのリファレンス．メモ
 # H
 * `\hbox<box specification>{<horizontal material>}`
 
-  `\hbox`の高さは，中にある箱の高さと同じになる．水平モードで使えば段落に，垂直モードで使えば現在のページに追加される．２行にまたがることは出来ない．
+  `\hbox`の高さは，中にあるボックスの高さと同じになる．水平モードで使えば段落に，垂直モードで使えば現在のページに追加される．２行にまたがることは出来ない．
     * `\hbox {material}`：特に何もない．ただ行を跨ぐことができなくなる．
-    * `\hbox to <dimen> {material}`：箱を`<dimen>`の長さに設定する．
-    * `\hbox spread <dimen> {meterila}`：箱の長さを，自然な長さより`<dimen>`の分だけ長くする
+    * `\hbox to <dimen> {material}`：ボックスを`<dimen>`の長さに設定する．
+    * `\hbox spread <dimen> {meterila}`：ボックスの長さを，自然な長さより`<dimen>`の分だけ長くする
 
   eg:
   ```LaTeX
@@ -617,16 +629,12 @@ TeXとLaTeXのコントロールシークエンスのリファレンス．メモ
   ```
 
 * `\toks<8-bit register number>={<replacement text>}`
-
   トークンレジスタには，`\toks0`から`\toks255`まで256個のレジスタが用意されている．TeXのグルーピングに従うので，（`\global`を使わない限り）グループ内でのトークンの変更はグループ外のレジスタに影響を与えない．
   `\showthe\toksn`によって，logファイルに`\toksn`の中身を書き出すことができ，`\the\toksn`によって`\toksn`の中身を出力できる．
 
 # U
 * `\unhbox<8-bit register number>`
-
-  THIS command is similar to \box except it unsets glue at the box's outermost level [120]. Also, the box register must either contain an \hbox or be empty [285]. In horizontal mode nothing happens if the register is empty, and the horizontal list in the register is added without change to the current list if it is not [285]. In vertical mode a new paragraph is begun; the \indent command is performed; the tokens in \everypar are added to the new horizontal list; and the contents of the \hbox are added to that list [283]. In math mode the register must be empty [293]. After an \unhbox command the box register is empty [285].
-
-  `\box`と似たコマンドだが，`\unhbox`は最外層にグルーを設定しない．また，ボックスレジスタは`\hbox`を含むか，然もなくば空でなければならない．もしレジスタが空なら，水平モードでは何も起こらない．
+  `\box`と似たコマンドだが，`\unhbox`は最外層にグルーを設定しない．ボックスレジスタは`\hbox`を含むか，もしくは空のみ．水平モードでは，もしレジスタが空なら何も起こらないし，`\hbox`なら現在のリストに追加される．垂直モードなら新しい段落が開始され，`\indent`コマンドが実行され，`\everypar`内のトークンは新しい水平リストに加えられる．そして，`\hbox`の中身はそのリストに追加される．数式モードではレジスタは空でなければならない．`\unhbox`コマンドを使うと，`\box`同様，ボックスは空になる．
 
   eg:
   ```LaTeX
@@ -657,11 +665,11 @@ TeXとLaTeXのコントロールシークエンスのリファレンス．メモ
   \setbox3=\vbox{\box1\box2}
   \hbox{\box0\box3}
   ```
+
 * `\voidb@x`
   ```LaTeX
   \newbox\voidb@x % permanently void box register
   ```
-
 
 * `\vskip<glue>`
 
@@ -708,7 +716,7 @@ TeXとLaTeXのコントロールシークエンスのリファレンス．メモ
   もし，ボックスの中にいくつかの伸縮可能なグルーがあれば，それぞれが均等に伸びる．もし，全てのグルーを伸ばしてもボックスの長さに足らなければ，"Underfull box"エラーがでる．
 
 * TeXのモードとボックス
-  * 水平モード（horizontal mode）：TeXにおけるもっとも標準的なモードが「水平モード」．このモードではtexファイルにある文字の羅列をどんどん読み込み，データとしてどんどん右に追加する．一つの段落が全て読み込まれると，TeXは段落を，幅が`\hsize`の行に分割する．それぞれの行は一つの「箱」となる．
+  * 水平モード（horizontal mode）：TeXにおけるもっとも標準的なモードが「水平モード」．このモードではtexファイルにある文字の羅列をどんどん読み込み，データとしてどんどん右に追加する．一つの段落が全て読み込まれると，TeXは段落を，幅が`\hsize`の行に分割する．それぞれの行は一つの「ボックス」となる．
 
   * 制限水平モード（restricted horizontal mode）：`\hbox`で作られるボックスの中のモード．ボックスをひたすら横に並べ，改行はできない．
   * 垂直モード（vertical mode）：ページに出力する時にボックスを垂直に並べるモード．ペナルティなどで，改ページの場所をTeXが空気を読んでくれる．
@@ -724,45 +732,16 @@ TeXとLaTeXのコントロールシークエンスのリファレンス．メモ
 
   また，ボックスのサイズは`\hbox to <width>`で変えることができる．詳しくは`\hsize`の項目を参照．
 
-  `\hbox`の制限水平モード内ではボックスはbaselineが揃うように並べられる．そして，その共通のbaselineが`\hbox`で作られるボックス自体のbaselineになる．`\vbox`の内部垂直モードだと，一番下のボックスのbaselineが，`\vbox`で作られるボックス自体のbaselineになる．`\vtop`を使うと，一番上のボックスのbaselineが`\vtop`で作られるボックス自体のbaselineになる．
-
-
-  例： tex009b.tex(S-JIS) -- tex009b.dvi
-  12345
-  \vbox{\hsize=2cm \noindent あいうえおかきくけこさしすせそたちy}
-  \vtop{\hsize=2cm \noindent 亜唖娃阿哀愛挨姶葵逢茜穐悪握渥旭葦}
-  67890
-  \bye
-  vbox の本当の一番下や vtop の本当の一番上を baseline にするには 次の例のように厚さ 0pt の hrule をそこにひいておきます。
-
-  例： tex009c.tex(S-JIS) -- tex009c.dvi
-  12345
-  \def\myrule{\hrule height 0pt depth 0pt}
-  \vbox{\hsize=2cm \noindent あいうえおかきくけこさしすせそたちy\myrule}
-  \vtop{\hsize=2cm \myrule \noindent 亜唖娃阿哀愛挨姶葵逢茜穐悪握渥旭葦}
-  67890
-  \bye
-  ○ box の位置調整
-  box の baseline については上で説明しました。 これが自分の希望するものでない場合上下に移動する必要があります。 また、左右に動かしたい場合もあるでしょう。 これらは以下のコマンドを用いて実行します。 いずれも次の書式を用います：
-
-          コマンド 移動距離 箱 (例：\raise 3pt \vbox{ ... } )
-  上： \raise (水平モードで使用可)
-  下： \lower (水平モードで使用可)
-  左： \moveleft (垂直モードで使用可)
-  右： \moveright (垂直モードで使用可)
-  それではA Gentle Introduction to TeXの p.89 にある \boxtext マクロを少し変更してみましょう：
-
-
-
-  tex009d.tex(S-JIS) -- tex009d.dvi
-  \def\boxtext#1{%
-  \lower 3.5pt \vbox{%
-  \hrule
-  \hbox{\strut\vrule {} #1 \vrule}%
-  \hrule
-  }%
-  }
-
-  \noindent
-  \boxtext{This} is a \boxtext{sample usage}.
-  \bye
+  `\hbox`の制限水平モード内ではボックスはbaselineが揃うように並べられる．そして，その共通のbaselineが`\hbox`で作られるボックス自体のbaselineになる．`\vbox`の内部垂直モードだと，一番下のボックスのbaselineが，`\vbox`で作られるボックス自体のbaselineになる．`\vtop`を使うと，一番上のボックスのbaselineが`\vtop`で作られるボックス自体のbaselineになる：
+  ```
+  aaaa \vtop{\hsize=5cm \hbox{AAAAAAAAAA}\hbox{B}C\hbox{DDD}}.
+  ```
+  また，位置を調整したいときは，
+  * 上：`\raise`（水平モード）
+  * 下：`\lower`（水平モード）
+  * 左：`\moveleft`（垂直モード）
+  * 右：`\moveright`（垂直モード）
+  を使う：
+  ```
+  aaaa \lower 1cm \vbox{\hsize=5cm \hbox{AAAAAAAAAA}\moveright 1cm \hbox{B}C\hbox{DDD}}.\par
+  ```
