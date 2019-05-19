@@ -87,9 +87,7 @@ TeXとLaTeXのコントロールシークエンスのリファレンス．メモ
       \fi
     \fi}%
   ```
-  水平モードなら`\spacefactor`を`\@savsk`（つまり，`\@bsphack`の場所での`\lastskip`）に設定する．
-  もし，`\@savsk`が0より大きく，`\lastskip`が0なら，改ページ禁止で間隔0．`\@savsk`が0より大きいなら，後ろの空白を無視．
-  もし，垂直モードで`\@nobreak`がtrueなら改ページ禁止．falseで，`\@noskipsec`がtrueなら改ページ禁止．
+  水平モードなら`\spacefactor`を`\@savsk`（つまり，`\@bsphack`の場所での`\lastskip`）に設定する．もし，`\@savsk`が0より大きく，`\lastskip`が0なら，改ページ禁止で間隔0．`\@savsk`が0より大きいなら，後ろの空白を無視．もし，垂直モードで`\@nobreak`がtrueなら改ページ禁止．falseで，`\@noskipsec`がtrueなら改ページ禁止．
 
 ## @F
 ## @G
@@ -665,7 +663,7 @@ TeXとLaTeXのコントロールシークエンスのリファレンス．メモ
   ```
 
 
-* '\vskip<glue>'
+* `\vskip<glue>`
 
   THIS command inserts glue in vertical mode. It is used with fil and fill to make \vfil and \vfill. Although filll exists, \vfilll is not a primitive [72]. If \vskip appears in unrestricted horizontal mode, the current paragraph ends. It is not allowed in restricted horizontal mode [286].
 
@@ -691,7 +689,7 @@ TeXとLaTeXのコントロールシークエンスのリファレンス．メモ
 # X
 # Y
 # Z
-* `z@skip`
+* `\z@skip`
   ```LaTeX
   \newskip\z@skip \z@skip=0pt plus0pt minus0pt
   ```
@@ -716,7 +714,7 @@ TeXとLaTeXのコントロールシークエンスのリファレンス．メモ
   * 垂直モード（vertical mode）：ページに出力する時にボックスを垂直に並べるモード．ペナルティなどで，改ページの場所をTeXが空気を読んでくれる．
   * 内部垂直モード（internal vertical mode）：`\vbox`, `\vtop`, `\vcenter`で作られるボックス内のモード．上と同じことをローカルに実行する．ひたすらボックスを垂直に並べていく．`\vbox`でできるボックスに対し，改ページはできない．
   * インライン数式モード（inline math mode）：改行せずに，本文の続きで数式を出力するモード．`$...$`で作られる．
-  * ディスプレイ数式モード（display math mode）：改行して，数式を表示するモード．`$$...$$`で作られる．
+  * 別行立て数式モード（display math mode）：改行して，数式を表示するモード．`$$...$$`で作られる．
 
   デフォルトは垂直モード．上述の通り，制限水平モードは`\hbox`で始まる．内部垂直モードは`\vbox`で始まる．水平モードは通常の文字，`\noindent`, `\hskip`, `\indent`, `\vrule`, `\quad`, `\hfil`, etc...で始まる．また，垂直モードは`\vskip`, `\hrule`, `\vfil`, etc...で始まる．また，ボックスは入れ子になる．例えば，
   ```
@@ -726,15 +724,8 @@ TeXとLaTeXのコントロールシークエンスのリファレンス．メモ
 
   また，ボックスのサイズは`\hbox to <width>`で変えることができる．詳しくは`\hsize`の項目を参照．
 
+  `\hbox`の制限水平モード内ではボックスはbaselineが揃うように並べられる．そして，その共通のbaselineが`\hbox`で作られるボックス自体のbaselineになる．`\vbox`の内部垂直モードだと，一番下のボックスのbaselineが，`\vbox`で作られるボックス自体のbaselineになる．`\vtop`を使うと，一番上のボックスのbaselineが`\vtop`で作られるボックス自体のbaselineになる．
 
-
-
-
-
-  ○ hbox, vbox の baseline
-  hbox で並べられるとき、箱たちは baseline が揃うように並べられ、 その共通の baseline が外の箱の baseline となります。
-
-  vbox においては一番下の箱の baseline が外の箱の baseline となります。 \vboxに類似の\vtopというコマンドがありますが、 こちらを用いると 一番上の箱のbaselineが外の箱の baseline となります。
 
   例： tex009b.tex(S-JIS) -- tex009b.dvi
   12345
