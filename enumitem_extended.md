@@ -137,10 +137,10 @@ By the way ...
 # ラベル付けと参照
 第１問[A]などであれば，
 ```LaTeX
-\begin{enumerate}[label=\roman*]
+\begin{enumerate}[label=実験\roman*：,\ref=実験\roman*]
   \item a\label{q2A.1}
   \item b
   \item c\label{q2A.3}
 \end{enumerate}
 ```
-とし，`\ref{q2A.1}`と打てば，iが出力されます．**校内模試のように，何人かで集める場合は問題文の中で参照する時にこれを使ってください．大問ごとに区別できるようにも心がけてください．**`\ref{q2A.2}`と打てば，iiiが出力されます．
+とし，`\ref{q2A.1}`と打てば，実験iと出力されます（enumerateのタグは実験i：となっています）．**校内模試のように，何人かで集める場合は問題文の中で参照する時にこれを使ってください．大問ごとに区別できるようにも心がけてください．**`\ref{q2A.2}`と打てば，iiiが出力されます．
