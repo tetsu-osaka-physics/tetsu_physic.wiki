@@ -33,7 +33,7 @@ TeXとLaTeXのコントロールシークエンスのリファレンス．メモ
   ```
 
 ## @B
-* '\@begin@tempboxa'
+* `\@begin@tempboxa`
   ```LaTeX
   \long\def\@begin@tempboxa#1#2{%
      \begingroup
