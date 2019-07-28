@@ -312,6 +312,10 @@ TeXとLaTeXのコントロールシークエンスのリファレンス．メモ
   \noindent\kern0.25in Here is a final line of text.\par
   ```
 
+# I
+* `\ifmmode`
+  数式モードならtrue．align環境スタート時点では`\ifmmode`がfalseなので，`\relax\ifmmode`とする必要がある．
+
 * `\ignorespaces<optional spaces>`
 
   後続の空白トークンを無視する．展開不可能な空白以外のトークンが現れるまでトークンを展開し続ける．
