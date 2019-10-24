@@ -11,6 +11,7 @@ enumitem_extendedでのラベルと名前は同じです．
 |fstyleの型|ラベル|
 |:--:|:--:|
 |arabic|半角数字|
+|Carabic|縦長の丸数字（マークシート）|
 |Alph|アルファベット大文字|
 |alph|アルファベット小文字|
 |Roman|ローマ数字大文字|
