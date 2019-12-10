@@ -1,5 +1,5 @@
 # labelの設定
-enumitem_extendedは，enumerate環境の延長であるenumitemを使います．enumerate環境は
+`enumitem_extended.sty`は，`enumerate.sty`の延長である`enumitem.sty`を使います．`enumerate`環境は
 ```LaTeX
 \begin{enumerate}
   \item a
@@ -12,7 +12,7 @@ enumitem_extendedは，enumerate環境の延長であるenumitemを使います�
 2. b
 3. c
 
-のようになるでしょう．これを変えるのが，enumitemです．例えば，
+のようになります．このオプションを増やすのが`enumitem.sty`です．例えば，
 ```LaTeX
 \begin{enumerate}[label=\arabic*]
   \item a
@@ -28,9 +28,9 @@ enumitem_extendedは，enumerate環境の延長であるenumitemを使います�
   \item c
 \end{enumerate}
 ```
-だとローマ数字になります．要はこの種類を増やしたのが，enumitem_extendedです（主にotf.styで供給される外字）．バックスラッシュとアスタリスクつけるのを忘れないでください．
+だとローマ数字になります．要はこの種類を増やしたのが`enumitem_extended.sty`です（主に`otf.sty`で供給される外字）．`\`と`*`つけるのを忘れないでください．
 
-|label値|出力|
+|value|output|
 |:--:|:--:|
 |arabic*|半角数字|
 |Carabic*|縦長の丸数字（マークシート）|
@@ -74,23 +74,23 @@ enumitem_extendedは，enumerate環境の延長であるenumitemを使います�
   \item c
 \end{enumerate}
 By the way ...
-\begin{enumerate}[label=問\Combarabic*,resume*]
+\begin{enumerate}[label=問\Combarabic*, resume*]
   \item a
   \item b
   \item c
 \end{enumerate}
 ```
-のように，resume*をつければ，直前のenumerate環境の番号を引き継ぐことができます．ただし，labelの値はきちんと設定する必要があります．
+のように，`resume*`をつければ，直前の`enumerate`環境の番号を引き継ぐことができます．ただし`label`の値は再設定する必要があります．
 
 ## ラベル配置（align）
 ```LaTeX
-\begin{enumerate}[label=\roman*,align=left]
+\begin{enumerate}[label=\roman*, align=left]
   \item a
   \item b
   \item c
 \end{enumerate}
 ```
-のように，alignの値をleftに設定すれば，ラベルが左寄せになります．
+のように，`align`の値を`left`に設定すれば，ラベルが左寄せになります．
 
 ## 行間（parsep）
 ```LaTeX
@@ -100,13 +100,34 @@ By the way ...
   \item c
 \end{enumerate}
 ```
-のように，parsep値を設定すれば，行間を調節できます．
+のように`parsep`値を設定すれば，行間を調節できます．
+
+# インデントについて
+`enumitem_extended.sty`を読み込む際に
+```LaTeX
+\usepackage[ideographic]{enumitem_extended}
+```
+とすれば，`\item`の後に手動で全角スペースを入れなくても，自動で１字下げしてくれます．既に`enumitem_extended.sty`をノーオプションで読み込んでいる場合はクラッシュするので，
+```LaTeX
+\makeatletter
+\ideographic@true
+\makeatother
+```
+とすればokです．若干，ラベルとリストの隙間が大きくなるので
+```LaTeX
+\begin{enumerate}[label=\bfseries{問\Combarabic*}, itemsep=1zw, labelsep=0zw]
+  \item a
+  \item b
+  \item c
+\end{enumerate}
+```
+のように`labelsep`を指定すれば隙間を調整できます（センター演習は`labelsep=-.5zw`）．一旦`labelsep`を設定すれば後の`enumerate`環境にも引き継がれるので，初めの`enumerate`で設定するだけで構いません．
 
 # 選択肢の作成について
-選択肢を作る場合は，enumerate*環境（インラインリスト）を使います．本文で`\f{}`を使って空欄を生成した直後に選択肢を入れたい場合，
+選択肢を作る場合は，`enumerate*`環境（インラインリスト）を使います．本文で`\f{}`を使って空欄を生成した直後に選択肢を入れたい場合，
 ```LaTeX
 〜は\f{}（
-\begin{enumerate*}[label=\Maru*,itemjoin=\quad]
+\begin{enumerate*}[label=\Maru*, itemjoin=\quad]
   \item a
   \item b
   \item c
@@ -117,14 +138,14 @@ By the way ...
 ```LaTeX
 \begin{description}
   \item[\f{7}の選択肢]
-  \begin{enumerate*}[label=\Maru*,itemjoin=\quad]
+  \begin{enumerate*}[label=\Maru*, itemjoin=\quad]
     \item a
     \item b
     \item c
   \end{enumerate*}
   \item[\f{11}の選択肢]\
 
-  \begin{enumerate*}[label=\Maru*,itemjoin=\quad]
+  \begin{enumerate*}[label=\Maru*, itemjoin=\quad]
     \item a
     \item b
     \item c \\
@@ -138,7 +159,7 @@ By the way ...
 # ラベル付けと参照
 第１問[A]などであれば，
 ```LaTeX
-\begin{enumerate}[label=実験\roman*：,\ref=実験\roman*]
+\begin{enumerate}[label=実験\roman*：, \ref=実験\roman*]
   \item a\label{q2A.1}
   \item b
   \item c\label{q2A.3}

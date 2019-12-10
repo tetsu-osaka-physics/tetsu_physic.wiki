@@ -25,7 +25,7 @@
 # 高３のスタイルファイル
 ## 高３共通
 ### センター演習問題（h3_center_p.sty）
-`\section`と`\subsection`で大問と小問構成．`align`環境，`table`環境なら`\choice`で選択肢を出す．`enumerate`環境の場合は`label=\Carabic*`
+`\section`と`\subsection`で大問と小問構成．`align`環境，`table`環境なら`\choice`で選択肢を出す．`enumerate`環境の場合は`label=\Carabic*`．`\item`に移行中...．
 ## 高３A
 把握しないです．
 ## 高３B
