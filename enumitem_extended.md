@@ -121,7 +121,7 @@ By the way ...
   \item c
 \end{enumerate}
 ```
-のように`labelsep`を指定すれば隙間を調整できます（センター演習は`labelsep=-.5zw`）．一旦`labelsep`を設定すれば後の`enumerate`環境にも引き継がれるので，初めの`enumerate`で設定するだけで構いません．
+のように`labelsep`を指定すれば隙間を調整できます（センター演習は`labelsep=-.5zw`）．
 
 # 選択肢の作成について
 選択肢を作る場合は，`enumerate*`環境（インラインリスト）を使います．本文で`\f{}`を使って空欄を生成した直後に選択肢を入れたい場合，
