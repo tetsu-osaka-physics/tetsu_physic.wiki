@@ -54,6 +54,7 @@
 |Kata*|50音順カタカナ|
 |KHiroha*|括弧附伊呂波ひらがな|
 |KKiroha*|括弧附伊呂波カタカナ|
+|Wdate*|毎週日付|
 
 また，
 ```LaTeX
@@ -166,3 +167,22 @@ By the way ...
 \end{enumerate}
 ```
 とし，`\ref{q2A.1}`と打てば，実験iと出力されます（enumerateのタグは実験i：となっています）．**校内模試のように，何人かで集める場合は問題文の中で参照する時にこれを使ってください．大問ごとに区別できるようにも心がけてください．**`\ref{q2A.2}`と打てば，実験iiiが出力されます．
+
+# Wdateについて
+毎週の日付を出力する．`\addWdate`を打てば１週間分進めることができる．
+```LaTeX
+\intercalarytrue % 2020年は閏年！
+% \intercalaryfalse % 2021年は閏年じゃ無い！
+
+\setcounter{Wmonth}{1}
+\setcounter{Wday}{8}
+
+\begin{enumerate}[label=\Wdate*]
+  \item 進捗を生む
+  \item 進捗を生む
+  \addWdate
+  \item 進捗を生む
+  \item 進捗を生む
+\end{enumerate}
+```
+とすれば，日付は1/8，1/15，1/29，2/5になります．
