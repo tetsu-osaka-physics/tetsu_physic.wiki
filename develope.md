@@ -80,6 +80,7 @@ git pull
 * 編集が終わったら，Atomの右下のGitてタブを開いて，左上のStage Allを押す．Commit messageに適当に入力してcommit to developを押す．
 * Atom右下のGitHubタブを開いてOpen new pull requestを開く．
 * ブラウザが開かれるのでプルリク（リモートdevelopからリモートmaster）を実行する．
+* **できなきゃ最悪，ブラウザ上でGitHub開いて編集すれば良い．**
 
 # Branch
 ちょっとしたコマンド集
