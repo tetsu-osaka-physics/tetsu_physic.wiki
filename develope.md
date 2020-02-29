@@ -23,6 +23,7 @@
 5. [リポジトリ](https://github.com/tetsu-osaka-physics/tetsu_physic)をWatchingにする．
 
 # 軽い説明
+## リポジトリ
 そもそも，GitHubとかgitとかなんだと言う話ですが，
 * GitHubはリモートリポジトリ，
 * 各人のPCのフォルダはローカルリポジトリ．
@@ -43,23 +44,45 @@ git pull
 ```
 でリモートリポジトリをローカルリポジトリにpullします．これで，自分のローカルリポジトリは最新の状態になります．
 
+## ブランチ
+ブランチの詳しい概念はネットで検索してください．現在は
+- リモート
+  - master
+  - develop
+- ローカル
+  - develop
 
+だけで開発を行っています．本当は別のブランチも切った方が良いんだけど，面倒なので...．
+複数人で開発する場合はちゃんとブランチ切りましょう．
+ただ，更新頻度はそんな高く無いし，develop一本で行ける気もする...．こまめにpullしろよ！
 
-# How to develop
-1. 自分のPCに
+ローカルのmasterブランチは不要．なんでかな？
+
+## conflict
+複数人で開発する場合，全員に別のブランチを切って，誰が何をどうするかってのを共有しておくのが大事．
+
+開発者は，自分のローカルブランチを対応するリモートブランチにpushして，developにプルリクする．
+自分のリモートブランチにはエラーあるやつ上げても構わないので，バックアップもかねてこまめにpush．
+開発の間，ローカルのdevelopブランチは消しても構わない（ややこしいし）．
+
+開発が完成したら，リモートの自分のブランチをリモートのdevelopにプルリクする．
+責任者がプルリクを承認する．（conflictが起きたらなんとか頑張る）
+これで開発は終わり．開発者はローカル・リモートの自分のブランチを消す．
+ローカルのdevelopブランチにリモートのdevelopをpullして，新しく開発用の自分のブランチを切る．
+
+責任者は良い感じのタイミングでリモートdevelopからリモートmasterにプルリクして承認．
+
+# 開発の流れ
 * リモートリポジトリを`git clone`してくる．
-* `tetsu_physic`はmasterブランチとdevelopブランチ切ってる．
-* ローカルブランチはdevelopだけでok．ローカルのmasterブランチは不要．
 * ローカルのdevelopブランチからリモートのdevelopブランチにコミットできるよう設定．
 * AtomだとgitへのコミットもGUIでできて便利．
-* Atomでローカルリポジトリ（自分のmacにある`tetsu_physic`とかのフォルダのこと）を開く．
-* 編集が終わったら，Atomの右下のGitてタブを開いて，左上のStage All，を押す．Commit messageに適当に入力してcommit to developを押す．
+* Atomでローカルリポジトリを開く．
+* 編集が終わったら，Atomの右下のGitてタブを開いて，左上のStage Allを押す．Commit messageに適当に入力してcommit to developを押す．
 * Atom右下のGitHubタブを開いてOpen new pull requestを開く．
-* ブラウザが開かれるのでプルリクを実行する．
+* ブラウザが開かれるのでプルリク（リモートdevelopからリモートmaster）を実行する．
 
 # Branch
-ブランチ関連（管理者向け）
-
+ちょっとしたコマンド集
 * リモートのブランチ削除
 ```
 git push --delete origin [branch name]
@@ -71,7 +94,7 @@ git remote show origin
 git remote prune --dry-run origin
 git remote prune origin
 ```
-複数のPCで作業する場合，ローカルのdevelopブランチでの`git push`で`origin/master`に通ってしまうことがあるので注意（バグが残ったものを`origin/master`に上げると顰蹙を買う）．`git push`でのpush先のリモートブランチを変更する時は，
+* 複数のPCで作業する場合，ローカルのdevelopブランチでの`git push`で`origin/master`に通ってしまうことがあるので注意．`git push`でのpush先のリモートブランチを変更する時は，
 ```
 git branch [local branch name] --set-upstream-to origin/[remote branch name]
 ```
