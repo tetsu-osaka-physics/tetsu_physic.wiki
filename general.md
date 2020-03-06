@@ -31,7 +31,8 @@
 `\section`と`\subsection`で大問と小問構成．`align`環境，`table`環境なら`\choice`で選択肢を出す．`enumerate`環境の場合は`label=\Carabic*`．`\item`に移行中...．
 
 
-# labelとref
+# ラベルと参照
+labelとref
 ラベルの付け方のルールとか．
 
 # その他細かい話
