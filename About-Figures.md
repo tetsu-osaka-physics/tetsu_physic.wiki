@@ -53,7 +53,8 @@ ctrl+shift+s
 # LaTeX
 ## 図の名前
 `fig[大問番号]_[図の番号]`みたいにする．
-校内模試とかは，第２問[A]みたいな問題番号なので，図の名前は`fig2A_1.pdf``fig2A_2.pdf`みたいにする．
+校内模試とかは，第２問[A]みたいな問題番号なので，図の名前は`fig2A_1.pdf``fig2A_2.pdf`みたいにする
+（詳しくは[これ](https://github.com/tetsu-osaka-physics/tetsu_physic/wiki/general#ラベルと参照)）．
 
 ## 普通の入れ方
 LaTeXで図を挿入する．例えば，`fig2A_1.pdf`を入れる場合は，
@@ -124,26 +125,26 @@ LaTeXで図を挿入する．例えば，`fig2A_1.pdf`を入れる場合は，
 \begin{figure}[ht]
   \centering
   \begin{minipage}{0.24\hsize}
-    \includegraphics[height=4cm]{fig2A_1.pdf}
+    \includegraphics[height=4cm]{fig2A_3_1.pdf}
     \caption{}
-    \label{2A.1}
+    \label{2A.3_1}
   \end{minipage}
   \begin{minipage}{0.24\hsize}
-    \includegraphics[height=4cm]{fig2A_2.pdf}
+    \includegraphics[height=4cm]{fig2A_3_2.pdf}
     \caption{}
-    \label{2A.2}
+    \label{2A.3_2}
   \end{minipage}
   \begin{minipage}{0.24\hsize}
-    \includegraphics[height=4cm]{fig2A_3.pdf}
+    \includegraphics[height=4cm]{fig2A_3_3.pdf}
     \caption{}
-    \label{2A.3}
+    \label{2A.3_3}
   \end{minipage}
   \begin{minipage}{0.24\hsize}
-    \includegraphics[height=4cm]{fig2A_4.pdf}
+    \includegraphics[height=4cm]{fig2A_3_4.pdf}
     \caption{}
-    \label{2A.4}
+    \label{2A.3_4}
   \end{minipage}
 \end{figure}
 \normalfigcaption
 ```
-`\ref{2A.1}`〜`\ref{2A.4}`の中から適切なものを選べ，みたいに，`\setfigcapstyle`で指定したスタイルで参照出来ます．
+`\ref{2A.3_1}`〜`\ref{2A.3_4}`の中から適切なものを選べ，みたいに，`\setfigcapstyle`で指定したスタイルで参照出来ます．
