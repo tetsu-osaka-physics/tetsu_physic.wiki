@@ -106,7 +106,7 @@
 ```LaTeX
 \ansfnest{<str>}
 ```
-`<str>`は`\fstyle`と同じ．
+`<str>`は`\fstyle`と同じ．前述の例だと`\ansfnest{Kalpha}`
 
 カウントを終了する：
 ```LaTeX
