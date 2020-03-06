@@ -176,7 +176,6 @@
   \ansframes{3}
 \end{tikzpicture}
 
-
 \score{25}
 
 ```
