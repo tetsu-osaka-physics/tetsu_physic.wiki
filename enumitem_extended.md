@@ -128,7 +128,7 @@ hoge...fuga...
 本文で`\f{}`を使って空欄を生成した直後に選択肢を入れたい場合，
 ```LaTeX
 〜は\f{}（
-\begin{enumerate*}[label=\Maru*, itemjoin=\quad]
+\begin{enumerate*}[label=\Maru*, itemjoin*=\quad]
   \item a
   \item b
   \item c
@@ -139,14 +139,14 @@ hoge...fuga...
 ```LaTeX
 \begin{description}
   \item[\f{7}の選択肢]
-  \begin{enumerate*}[label=\Maru*, itemjoin=\quad]
+  \begin{enumerate*}[label=\Maru*, itemjoin*=\quad]
     \item a
     \item b
     \item c
   \end{enumerate*}
   \item[\f{11}の選択肢]\
 
-  \begin{enumerate*}[label=\Maru*, itemjoin=\quad]
+  \begin{enumerate*}[label=\Maru*, itemjoin*=\quad]
     \item a
     \item b
     \item c \\
