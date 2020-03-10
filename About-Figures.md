@@ -1,44 +1,64 @@
+1. [Inkscape](#Inkscape)
+2. [LaTeX](#LaTeX)
+
 # Inkscape
+ver 1.xx以降は`ctrl+...`でなく`commmand+...`．
 ## オブジェクトの複製
-オブジェクトを複製するには，複製したいものを選択して，
+オブジェクトを複製するには，複製したいものを選択（`shift`を押しながらクリックすると複数選べる）して，
 ```
 ctrl+d
 ```
-で出来ます．
+
 ## グループ化と解除
 オブジェクトをグループ化するには，グループにしたいオブジェクトを選択して，
 ```
 ctrl+g
 ```
-すれば出来ます．グループ化の解除は，
+グループ化の解除は，
 ```
 ctrl+u
 ```
-です．複数回やることが必要な場合もあります．
+複数回やることが必要な場合もある．
+
 ## 文字の入れ方
-tex2imgを開き，入れたい数式とかを打ち込みます．pdfに変換出来たら，Inkscapeで
+tex2imgを開き，入れたい数式とかを打ち込む．pdfに変換出来たら，Inkscapeで
 ```
 ctrl+i
 ```
-で，出来上がったpdfを挿入します．また，この挿入したものはグループ化されているので，グループ化を解除する必要があります．
+を押して，pdfを挿入．挿入したpdfはグループ化されているので，[グループ化を解除](#グループ化と解除)する．
+
 ## 図が描けたら
-Inkscapeで.svgの図を作ります．図が描けたら，
+図が描けたら，
 ```
 ctrl+s
 ```
-で保存して（描いてる途中もこまめに保存しましょう），
+で保存して（描いてる途中もこまめに保存する），
 ```
 ctrl+shift+d
 ```
-でオプションを開き，「ページサイズをコンテンツに合わせて変更→ページサイズを描画全体または選択オブジェクトに合わせる」を選択して，余白をカットします．そのあとで，
+でオプションを開き，「ページサイズをコンテンツに合わせて変更→ページサイズを描画全体または選択オブジェクトに合わせる」を選択して，余白をカット．
+その後で，
 ```
 ctrl+shift+s
 ```
-で，.pdfとして保存します．
+で，pdfとして保存．
+
+## svg以外を編集する場合
+pdfしか無い場合とかは，pdfをinkscapeで開いた後に，
+```
+ctrl+shift+s
+```
+でsvgで保存する．
 
 # LaTeX
+## 図の名前
+`fig[大問番号]_[図の番号]`みたいにする．
+校内模試とかは，第２問[A]みたいな問題番号なので，図の名前は`fig2A_1.pdf`
+`fig2A_2.pdf`みたいにする
+（詳しくは[これ](https://github.com/tetsu-osaka-physics/tetsu_physic/wiki/general#ラベルと参照)）．
+
 ## 普通の入れ方
-LaTeXで図を挿入する，例えば，`fig2A_1.pdf`を入れる場合は，
+LaTeXで図を挿入する．例えば，`fig2A_1.pdf`を入れる場合は，
 ```LaTeX
 \begin{figure}[ht]
   \centering
@@ -47,9 +67,13 @@ LaTeXで図を挿入する，例えば，`fig2A_1.pdf`を入れる場合は，
   \label{2A.1}
 \end{figure}
 ```
-とします．`\capiton{}`を入れると，図の番号が自動でつきます．引数に何かを入れると，図番号の横に入ります．本文中で，`図\ref{2A.1}`のようにすれば，図番号を参照出来ます．
+`\capiton{}`を入れると，図の番号が自動で出力される．引数に何かを入れると，図番号の横に出力される．
+`\label`は図の番号に対応させる（`2A.1`とか）．
+本文中で，`図\ref{2A.1}`のようにすれば，図番号を参照出来る．
+校内模試とか，複数人で集める場合は必ず`label``ref`を使うこと！
+
 ## 複数並べる
-図を複数並べる場合は，minipage環境を使います．
+図を複数並べる場合は，minipage環境を使う．
 ```LaTeX
 \begin{figure}[ht]
   \centering
@@ -65,63 +89,63 @@ LaTeXで図を挿入する，例えば，`fig2A_1.pdf`を入れる場合は，
   \end{minipage}
 \end{figure}
 ```
+
 ## 選択肢にする
-
-***重要***
-以前使用していた`\marufigcaption`は廃止しました．`\setfigcapstyle`に変更してください．
-
-選択肢にする場合は，`\setfigcapstyle`を使います．選択肢が終わったら，`\normalfigcaption`で元に戻します．`\setfigcapstyle`の引数は`fstyle`と同じです．
+選択肢にする場合は，`\setfigcapstyle`を使います．
+選択肢が終わったら，`\normalfigcaption`で元に戻します．
+`\setfigcapstyle`の引数は`fstyle`と同じです．
 
 |setfigcapstyleの引数|ラベル|
 |:--:|:--:|
-|arabic|半角数字|
-|Carabic|縦長の丸数字（マークシート）|
-|Alph|アルファベット大文字|
-|alph|アルファベット小文字|
-|Roman|ローマ数字大文字|
-|roman|ローマ数字大文字|
-|Kakko|括弧附数字|
-|KAlpha|括弧附アルファベット大文字|
-|Kalpha|括弧附アルファベット小文字|
-|KRoman|括弧附ローマ数字大文字|
-|Kroman|括弧附ローマ数字小文字|
-|Maru|丸数字|
+|arabic*|半角数字|
+|Carabic*|縦長の丸数字（マークシート）|
+|Alph*|アルファベット大文字|
+|alph*|アルファベット小文字|
+|Roman*|ローマ数字大文字|
+|roman*|ローマ数字小文字|
+|Kakko*|括弧附数字|
+|KAlpha*|括弧附アルファベット大文字|
+|Kalpha*|括弧附アルファベット小文字|
+|KRoman*|括弧附ローマ数字大文字|
+|Kroman*|括弧附ローマ数字小文字|
+|Maru*|丸数字|
 |KHira|括弧附50音順ひらがな|
 |KKata|括弧附50音順カタカナ|
-|ksuji|漢数字|
-|Combarabic|全角半角数字（９以下は全角）|
-|iHira|伊呂波ひらがな|
-|iKata|伊呂波カタカナ|
-|Hira|50音順ひらがな|
-|Kata|50音順カタカナ|
-|KHiroha|括弧附伊呂波ひらがな|
-|KKiroha|括弧附伊呂波カタカナ|
+|ksuji*|漢数字|
+|Combarabic*|全角半角数字（９以下は全角）|
+|iHira*|伊呂波ひらがな|
+|iKata*|伊呂波カタカナ|
+|Hira*|50音順ひらがな|
+|Kata*|50音順カタカナ|
+|KHiroha*|括弧附伊呂波ひらがな|
+|KKiroha*|括弧附伊呂波カタカナ|
+|Wdate*|毎週日付|
 
 ```LaTeX
 \setfigcapstyle{Kakko}
 \begin{figure}[ht]
   \centering
   \begin{minipage}{0.24\hsize}
-    \includegraphics[height=4cm]{fig2A_1.pdf}
+    \includegraphics[height=4cm]{fig2A_3_1.pdf}
     \caption{}
-    \label{2A.1}
+    \label{2A.3_1}
   \end{minipage}
   \begin{minipage}{0.24\hsize}
-    \includegraphics[height=4cm]{fig2A_2.pdf}
+    \includegraphics[height=4cm]{fig2A_3_2.pdf}
     \caption{}
-    \label{2A.2}
+    \label{2A.3_2}
   \end{minipage}
   \begin{minipage}{0.24\hsize}
-    \includegraphics[height=4cm]{fig2A_3.pdf}
+    \includegraphics[height=4cm]{fig2A_3_3.pdf}
     \caption{}
-    \label{2A.3}
+    \label{2A.3_3}
   \end{minipage}
   \begin{minipage}{0.24\hsize}
-    \includegraphics[height=4cm]{fig2A_4.pdf}
+    \includegraphics[height=4cm]{fig2A_3_4.pdf}
     \caption{}
-    \label{2A.4}
+    \label{2A.3_4}
   \end{minipage}
 \end{figure}
 \normalfigcaption
 ```
-`\ref{2A.1}`〜`\ref{2A.4}`の中から適切なものを選べみたいに，丸数字で参照することも出来ます．
+`\ref{2A.3_1}`〜`\ref{2A.3_4}`の中から適切なものを選べ，みたいに，`\setfigcapstyle`で指定したスタイルで参照出来ます．
