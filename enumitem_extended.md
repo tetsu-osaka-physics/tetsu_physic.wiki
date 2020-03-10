@@ -74,7 +74,7 @@ enumitem_extendedは，enumerate環境の延長であるenumitemを使います�
   \item c
 \end{enumerate}
 By the way ...
-\begin{enumerate}[label=問\Combarabic*,resume*]
+\begin{enumerate}[label=問\Combarabic*, resume*]
   \item a
   \item b
   \item c
@@ -84,7 +84,7 @@ By the way ...
 
 ## ラベル配置（align）
 ```LaTeX
-\begin{enumerate}[label=\roman*,align=left]
+\begin{enumerate}[label=\roman*, align=left]
   \item a
   \item b
   \item c
@@ -106,7 +106,7 @@ By the way ...
 選択肢を作る場合は，enumerate*環境（インラインリスト）を使います．本文で`\f{}`を使って空欄を生成した直後に選択肢を入れたい場合，
 ```LaTeX
 〜は\f{}（
-\begin{enumerate*}[label=\Maru*,itemjoin=\quad]
+\begin{enumerate*}[label=\Maru*, itemjoin=\quad]
   \item a
   \item b
   \item c
@@ -117,14 +117,14 @@ By the way ...
 ```LaTeX
 \begin{description}
   \item[\f{7}の選択肢]
-  \begin{enumerate*}[label=\Maru*,itemjoin=\quad]
+  \begin{enumerate*}[label=\Maru*, itemjoin=\quad]
     \item a
     \item b
     \item c
   \end{enumerate*}
   \item[\f{11}の選択肢]\
 
-  \begin{enumerate*}[label=\Maru*,itemjoin=\quad]
+  \begin{enumerate*}[label=\Maru*, itemjoin=\quad]
     \item a
     \item b
     \item c \\
@@ -138,7 +138,7 @@ By the way ...
 # ラベル付けと参照
 第１問[A]などであれば，
 ```LaTeX
-\begin{enumerate}[label=実験\roman*：,\ref=実験\roman*]
+\begin{enumerate}[label=実験\roman*：, \ref=実験\roman*]
   \item a\label{q2A.1}
   \item b
   \item c\label{q2A.3}

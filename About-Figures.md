@@ -66,6 +66,10 @@ LaTeXで図を挿入する，例えば，`fig2A_1.pdf`を入れる場合は，
 \end{figure}
 ```
 ## 選択肢にする
+
+***重要***
+以前使用していた`\marufigcaption`は廃止しました．`\setfigcapstyle`に変更してください．
+
 選択肢にする場合は，`\setfigcapstyle`を使います．選択肢が終わったら，`\normalfigcaption`で元に戻します．`\setfigcapstyle`の引数は`fstyle`と同じです．
 
 |setfigcapstyleの引数|ラベル|
