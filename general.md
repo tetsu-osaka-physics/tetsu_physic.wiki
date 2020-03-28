@@ -55,3 +55,23 @@ $A{=}B$
 $A\mathord{=}B$
 $A\mathrel{=}B$
 ```
+
+# コマンド類
+全ての`tex`ファイルをコンパイル：
+```sh
+find . -type f -name '*.tex' -exec latexmk -cd -latex=platex {} \;
+```
+
+全ての（`tex`ファイルと名前が一致する）pdfファイルを印刷：
+```sh
+find . -type f -name '*.tex' | sed 's/tex/pdf/g' | while read line
+do
+lpr $line
+done
+```
+
+プリンターの設定を表示：
+```sh
+lpoptions -p DocuCentre_V_7080__1a_fa_aa_ -l
+```
+（excelのアレとか解決できそう）

@@ -67,7 +67,7 @@ git pull
 開発の間，ローカルのdevelopブランチは消しても構わない（ややこしいし）．
 
 開発が完成したら，リモートの自分のブランチをリモートのdevelopにプルリクする．
-責任者がプルリクを承認する．（conflictが起きたらなんとか頑張る）
+責任者がプルリクを承認する．
 これで開発は終わり．開発者はローカル・リモートの自分のブランチを消す．
 ローカルのdevelopブランチにリモートのdevelopをpullして，新しく開発用の自分のブランチを切る．
 
@@ -86,18 +86,18 @@ git pull
 # Branch
 ちょっとしたコマンド集
 * リモートのブランチ削除
-```
+```sh
 git push --delete origin [branch name]
 ```
 * リモートで既に消えているが，ローカルには参照が残っている場合
 remoteブランチを単純参照して，remoteブランチでは削除されているがローカルに参照が残っているブランチを表示して，すでに削除されているremoteブランチのローカル参照を削除してきれいにする
-```
+```sh
 git remote show origin
 git remote prune --dry-run origin
 git remote prune origin
 ```
 * 複数のPCで作業する場合，ローカルのdevelopブランチでの`git push`で`origin/master`に通ってしまうことがあるので注意．
 `git push`でのpush先のリモートブランチを変更する時は，
-```
+```sh
 git branch [local branch name] --set-upstream-to origin/[remote branch name]
 ```
