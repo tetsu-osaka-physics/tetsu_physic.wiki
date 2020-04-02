@@ -104,9 +104,9 @@
 
 別カウントを開始する：
 ```LaTeX
-\ansfnest{<str>}
+\ansfnest[<height>]{<str>}
 ```
-`<str>`は`\fstyle`と同じ．前述の例だと`\ansfnest{Kalpha}`
+`<str>`は`\fstyle`と同じ．前述の例だと`\ansfnest{Kalpha}`．
 
 カウントを終了する：
 ```LaTeX
