@@ -57,12 +57,23 @@ $A\mathrel{=}B$
 ```
 
 # コマンド類
-全ての`tex`ファイルをコンパイル：
+先ず，対象の`tex`ファイルがあるディレクトリに移動：
+```sh
+cd [directory]
+```
+（対象のフォルダをターミナルにドラッグ・ドロップしたら`[directory]`が勝手に入る）
+
+1. 年度変える：
+```sh
+find . -type f -name '*.tex' -exec sed -i '' -e's/2019年度/2020年度/g' {} \;
+```
+
+2. 全ての`tex`ファイルをコンパイル：
 ```sh
 find . -type f -name '*.tex' -exec latexmk -cd -latex=platex {} \;
 ```
 
-全ての（`tex`ファイルと名前が一致する）pdfファイルを印刷：
+3. 全ての（`tex`ファイルと名前が一致する）pdfファイルを印刷：
 ```sh
 find . -type f -name '*.tex' | sed 's/tex/pdf/g' | sort | while read line; do; lpr $line; done
 ```
