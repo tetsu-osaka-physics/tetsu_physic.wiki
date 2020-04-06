@@ -1,6 +1,7 @@
 # 開発チームに参加する
 1. GitHubアカウントの設定をする
   [GitHubのページ](https://github.com/)でサインアップする
+
 2. gitアカウントの設定
   ターミナル：
   ```sh
@@ -8,6 +9,7 @@
   git config --global user.email=[address@mail.com]
   ```
   `[usename]``[address@mail.com]`はGiuHubに登録した名前とメアド．
+
 3. 鍵の生成
   ```sh
   mkdir ~/.ssh
@@ -19,7 +21,9 @@
   pbcopy < ~/.ssh/id_rsa.pub
   ```
   で公開鍵をコピーして，[sshのページ](https://github.com/settings/ssh/new)で適当にtitleを入れて，Keyに公開鍵をペースト(`command+v`)．
+
 4. tetsu-osaka-physicsに参加する（管理者が招待を送る）．
+
 5. [リポジトリ](https://github.com/tetsu-osaka-physics/tetsu_physic)をWatchingにする．
 
 # 軽い説明
@@ -28,7 +32,7 @@
 * GitHubはリモートリポジトリ，
 * 各人のPCのフォルダはローカルリポジトリ．
 リモートリポジトリはネット上のファイルの保存場所で[こんな風に](https://github.com/tetsu-osaka-physics/tetsu_physic)誰でもブラウザから見れます．
-`get-sty.sh`は，このリモートリポジトリを各人のPCのtexディストリブーションにコピーしている訳です．
+`get-sty.sh`は，このリモートリポジトリを各人のPCのtexディストリビューションにコピーしている訳です．
 
 開発の際は，自分のPCでファイルをいじります．ただし，ローカルリポジトリで変更を加えても，リモートに反映させなければ（他の人達は見れないので）意味がありません．その為に，
 ```sh
@@ -101,3 +105,6 @@ git remote prune origin
 ```sh
 git branch [local branch name] --set-upstream-to origin/[remote branch name]
 ```
+
+# その他
+* 開発者は`get-sty`使うより，ローカルリポジトリのシンボリックリンクを`/usr/local/texlive/texmf-local/tex/latex/local`に作ったほうが良い．（commitする前に動作確認できる）
