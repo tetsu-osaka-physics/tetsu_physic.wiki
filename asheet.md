@@ -1,9 +1,6 @@
 1. [H2](#H2)
 2. [H3](#H3)
-<<<<<<< HEAD
 3. [Samples](#Samples)
-=======
->>>>>>> 883ed77084029978ab0459741899c80dd4e9b80a
 
 # H2
 `\usepackage{h2_rt_asheet}`を使う．
