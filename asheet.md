@@ -1,4 +1,7 @@
-# 高２解答用紙
+1. [H2](#H2)
+2. [H3](#H3)
+
+# H2
 `\usepackage{h2_rt_asheet}`を使う．
 
 ## スタイルの指定
@@ -128,7 +131,8 @@
 - `\frameXinterval`：解答欄の横方向の間隔
 - `\frameYinterval`：解答欄の縦方向の間隔
 
-# 高３解答用紙
+# H3
+`\usepackage{h3_rt_asheet}`を使う．
 
 ## tokenの指定
 ```LaTeX
