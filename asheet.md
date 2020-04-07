@@ -1,4 +1,4 @@
-# asheet
+# 高２解答用紙
 `\usepackage{h2_rt_asheet}`を使う．
 
 ## スタイルの指定
@@ -31,7 +31,7 @@
 |`Wdate*`|毎週日付|
 
 ## コマンド類
-コマンドは全て`tikzpicture`環境の中で使います！
+得点以外のコマンドは全て`tikzpicture`環境の中で使います！
 ### 解答欄を１つ描く
 幅が`<width>`，高さが`<height>`の解答欄を描く：
 ```LaTeX
@@ -128,7 +128,52 @@
 - `\frameXinterval`：解答欄の横方向の間隔
 - `\frameYinterval`：解答欄の縦方向の間隔
 
-## サンプル
+# 高３解答用紙
+
+## tokenの指定
+```LaTeX
+\testnum{1}
+\acyear{2020}
+\classname{B}
+\testname{復習テスト}
+```
+
+## コマンド類
+コマンドは全て`tikzpicture`環境の中で使います！
+
+### 解答欄の描画
+第`<str>`問の解答欄を作る：
+```LaTeX
+\fullframe{<str>}
+```
+`<str>`は全角数字．
+
+### 図の挿入
+```LaTeX
+\putfig[<int>]{<str>}{\includegraphics[height=...]{hoge.pdf}}
+```
+`<str`は問題番号（`\ajKakko{1}`とか）．
+`<int>`の部分は，次のような感じ：
+
+<table>
+  <tr>
+    <td>1</td>
+    <td>2</td>
+  </tr>
+  <tr>
+    <td>3</td>
+    <td>4</td>
+  </tr>
+  <tr>
+    <td>5</td>
+    <td>6</td>
+  </tr>
+</table>
+
+`[<int>]`を省略すれば`[6]`（つまり右下）になる．
+
+# サンプル
+## 高２
 ```LaTeX
 \begin{tikzpicture}
   \singleframe{60pt} %% {枠の幅}
@@ -180,5 +225,24 @@
 \end{tikzpicture}
 
 \score{25}
+```
+
+## 高３
+```LaTeX
+\testnum{1}
+\acyear{2020}
+\classname{B}
+\testname{復習テスト}
+
+\begin{tikzpicture}
+  \fullframe{１}
+\end{tikzpicture}
+
+\newpage
+
+\begin{tikzpicture}
+  \fullframe{２}
+  \putfig[3]{\ajMaru{1}}{\includegraphics[height=6cm]{fig.pdf}}
+\end{tikzpicture}
 
 ```
