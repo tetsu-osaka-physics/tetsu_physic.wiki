@@ -55,6 +55,18 @@ $A{=}B$
 $A\mathord{=}B$
 $A\mathrel{=}B$
 ```
+# ちょっとしたやつ
+## n-upする
+```LaTeX
+\documentclass[b4paper, papersize, landscape, dvipdfmx]{jsarticle}
+\usepackage{pdfpages}
+\begin{document}
+\includepdf[nup=2x1,pages=-]{./1_problem/problem.pdf}
+\newpage
+\includepdf[nup=2x1,pages=-]{./2_answer/answer.pdf}
+\end{document}
+```
+みたいなのを`1_problem`とか`2_answer`があるディレクトリに作る．
 
 # コマンド類
 ## macOS
