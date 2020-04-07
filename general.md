@@ -57,6 +57,7 @@ $A\mathrel{=}B$
 ```
 
 # コマンド類
+## macOS
 先ず，対象の`tex`ファイルがあるディレクトリに移動：
 ```sh
 cd [directory]
@@ -83,3 +84,27 @@ find . -type f -name '*.tex' | sed 's/tex/pdf/g' | sort | while read line; do; l
 lpoptions -p DocuCentre_V_7080__1a_fa_aa_ -l
 ```
 （excelのアレとか解決できそう）
+
+## Windows
+Linux系コマンドを入れたいので，ChocolateyGetあたりを入れる．
+PowerShellを管理者で実行：
+```ps1
+Set-ExecutionPolicy RemoteSigned
+Install-PackageProvider ChocolateyGet
+```
+sed入れとく：
+```ps1
+Install-Package sed
+```
+
+1. 置換：
+```Batchfile
+dir /s /b | find ".tex" | sort > temp_texs.txt
+for /f "usebackq" %a in ("temp_texs.txt") do (sed -i s/2019年度/2020年度/g %a)
+```
+
+2. 全コンパイル：
+```Batchfile
+dir /s /b | find ".tex" | sort > temp_texs.txt
+for /f "usebackq" %a in ("temp_texs.txt") do (latexmk -cd -latex=platex %a)
+```
