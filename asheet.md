@@ -1,6 +1,7 @@
 1. [H2](#H2)
 2. [H3](#H3)
-3. [Samples](#Samples)
+3. [Score](#Score)
+4. [Samples](#Samples)
 
 # H2
 `\usepackage{h2_rt_asheet}`を使う．
@@ -176,6 +177,23 @@
 </table>
 
 `[<int>]`を省略すれば`[6]`（つまり右下）になる．
+
+# Score
+講師用配点
+## コマンド類
+### 解答・配点
+```LaTeX
+\singlescoreframe[<height>]{<width>}{<answer>}{<score>}
+```
+`{<answer>}`が中央に，`{<score>}`が右下に出力される．
+`\ansframes`は使えません．`singlescoreframe`を並べてください．
+
+### 分割の場合
+```LaTeX
+\putscorelabel{<width>}{<str>}{<answer>}{<score>}
+```
+`\setputparam`の後に使う．`{<answer>}`が中央に，`{<score>}`が右下に出力される．
+
 
 # Smaples
 ## 高２
