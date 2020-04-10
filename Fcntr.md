@@ -4,11 +4,11 @@
 ## fstyle
 まずは，四角の中に表示するものを選びます．これは基本的に，`\section{}`で大問を定めた次に書けばいいでしょう．
 ```LaTeX
-\fstyle{Maru}
+\fstyle{<str>}
 ```
 `enumitem_extended.sty`でのラベルと名前は同じです．
 
-|fstyleの型|ラベル|
+|fstyleの引数|ラベル|
 |:--:|:--:|
 |`arabic*`|半角数字|
 |`Carabic*`|縦長の丸数字（マークシート）|
@@ -34,8 +34,8 @@
 |`KKiroha*`|括弧附伊呂波カタカナ|
 |`Wdate*`|毎週日付|
 
-これ以外にする場合は
-```
+これ以外にする場合は，例えば
+```LaTeX
 \fstyle{\endcsname 問\csname KAlpha}
 ```
 
@@ -57,26 +57,12 @@
 ### noboxオプション
 解答用のスタイルファイルでは，`\f{}`系コマンドは箱がつかないように設定されています．例えば，，`\fstyle{Kakko}`で，`\f{}\f{}\f{}`とすれば，⑴⑵⑶となります．主に，校内模試の解答用の表組みに使ったりします．
 
-### uw.styとの共存
-`uw.sty`で，fオプションをつけると，`\uw{[answer]}`で`[answer]`に下線を引いて，`\f{}`を下付きで出すようにしました．主に，校内模試解答の本文．もし，復習テストの解答などの途中だけこの機能を使う場合は，始める時に
-```LaTeX
-\makeatletter
-\f@true
-\makeatother
-```
-として，最後に
-```LaTeX
-\makeatletter
-\f@false
-\makeatother
-```
-とします．
-
 ### 別のカウントを開始する場合
+開始時に
 ```LaTeX
 \fnest{<str>}
 ```
-終わる時は
+終了時に
 ```LaTeX
 \funnest
 ```

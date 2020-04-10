@@ -1,5 +1,5 @@
 # 校内模試の作成について
-丸尾さんブチギレのアレ。
+丸尾さんブチギレのアレ。そのうち体裁整えます．
 
 ## 図について
 - svgも保存する（pdfだと文字化けの危険性があるため）
@@ -33,7 +33,7 @@
 - `$x_1^2$`など，下付き文字のn乗は，`${x_1}^2$`とする．n乗の位置がずれます。
 - 細かい話は[これ](https://github.com/tetsu-osaka-physics/tetsu_physic/wiki/general#その他細かい話)見て
 
-## 問題文- 解答の打ち方について
+## 問題文と解答の打ち方について
 - `\noindent`は基本使わない．`enumerate`環境にいれましょう．
 - `\item`の後ろに全角空白入れるか問題．個人的にはいれたい。
   （校内模試では開ける方針でいきます．空白開ける方法は[これ](https://github.com/tetsu-osaka-physics/tetsu_physic/wiki/enumitem_extended#インデントについて)）
@@ -41,14 +41,15 @@
 - 「(1)より」などの形では，`\ref{}`を使う
   ```LaTeX
   \begin{enumerate}[label=実験\roman*：,\ref=実験\roman*]
-  \item a\label{q2A.1}
-  \item b
-  \item c\label{q2A.3}
+    \item a\label{q2A.1}
+    \item b
+    \item c\label{q2A.3}
   \end{enumerate}
   ```
-- 詳しくは[これ](https://github.com/tetsu-osaka-physics/tetsu_physic/wiki/enumitem_extended#ラベル付けと参照)
+  詳しくは[これ](https://github.com/tetsu-osaka-physics/tetsu_physic/wiki/enumitem_extended#ラベル付けと参照)
 - ヘッダーの第１問20点みたいなやつを消したい時には，
-  ```latex
+  ```LaTeX
   \lhead{}\rhead{}
   ```
   をページの初めにつけてください。
+- 解答で`\ajMaru{1}`に波線引く場合は，`\uw{\protect\ajMaru{1}...}`みたいにする必要があります．

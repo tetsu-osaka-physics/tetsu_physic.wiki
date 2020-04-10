@@ -8,7 +8,7 @@
   git config --global user.name=[username]
   git config --global user.email=[address@mail.com]
   ```
-  `[usename]``[address@mail.com]`はGiuHubに登録した名前とメアド．
+  `[usename]`と`[address@mail.com]`はGiuHubに登録した名前とメアド．
 
 3. 鍵の生成
   ```sh
@@ -60,8 +60,6 @@ git pull
 複数人で開発する場合はちゃんとブランチ切りましょう）．
 ただ，更新頻度はそんな高く無いし，develop一本で行ける気もする...（こまめにpullしろよ！）．
 
-ローカルのmasterブランチは不要．なんでかな？
-
 ## conflict
 複数人で開発する場合，全員に別のブランチを切って，誰が何をどうするかってのを共有しておくのが大事
 （こう言うこと考えると一人でやる方が楽なんだよね）．
@@ -107,4 +105,5 @@ git branch [local branch name] --set-upstream-to origin/[remote branch name]
 ```
 
 # その他
-* 開発者は`get-sty`使うより，ローカルリポジトリのシンボリックリンクを`/usr/local/texlive/texmf-local/tex/latex/local`に作ったほうが良い．（commitする前に動作確認できる）
+* 開発者は`get-sty`使うより，ローカルリポジトリのシンボリックリンクを`/usr/local/texlive/texmf-local/tex/latex/local`に作ったほうが良い（commitする前に動作確認できる）．
+  新しい`sty`ファイルがある場合は`sudo mktexlsr`する必要がある．

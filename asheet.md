@@ -125,7 +125,6 @@
 ```
 `\score*`は`\vfill`しない．
 
-
 ## デフォルト値
 いくつかのデフォルト値はユーザー変更が可能．
 - `\defaultheight`：デフォルトの高さ．
@@ -179,7 +178,7 @@
 `[<int>]`を省略すれば`[6]`（つまり右下）になる．
 
 # Score
-講師用配点
+高２復テの講師用配点．
 ## コマンド類
 ### 解答・配点
 ```LaTeX
@@ -194,30 +193,29 @@
 ```
 `\setputparam`の後に使う．`{<answer>}`が中央に，`{<score>}`が右下に出力される．
 
-
 # Smaples
 ## 高２
 ```LaTeX
 \begin{tikzpicture}
-  \singleframe{60pt} %% {枠の幅}
-  \singleframe[20pt]{50pt} %% [枠の高さ]{枠の幅}
-  \singleframe*{60pt}{$x=$} %% [枠の高さ]{枠の幅}{メッセージ}；メッセージ入り
-  \singleframe**{60pt}{[N]} %% [枠の高さ]{枠の幅}{メッセージ}；メッセージ入り（右側出力）
-  \flushframe %% 改行
+  \singleframe{60pt} % {枠の幅}
+  \singleframe[20pt]{50pt} % [枠の高さ]{枠の幅}
+  \singleframe*{60pt}{$x=$} % [枠の高さ]{枠の幅}{メッセージ}；メッセージ入り
+  \singleframe**{60pt}{[N]} % [枠の高さ]{枠の幅}{メッセージ}；メッセージ入り（右側出力）
+  \flushframe % 改行
   \singleframe*[6cm]{11cm}{\includegraphics[height=5.5cm]{asheet-fig3-1.pdf}}
   \flushframe
-  \ansframes{3} %% {枠の数}；複数の同じ幅のやつを出力（自動改行）
-  \ansframes[50pt]{3} %% [枠の高さ]{枠の数}
-  %% 回答欄を均等分割
-  \divideframes{2}{120pt} %%[枠の高さ]{分割数}{全体の幅}
-  %% ここまで
-  %% 回答欄を分割してラベル付
-  \setputparam[50pt]{3}{200pt} %% [枠の高さ]{分割個数}{全体の幅}
-  \putlabel{40pt}{向き} %%{枠の幅}{ラベル}
-  \putlabel*{100pt}{運動方程式}{$ma=$} %%{枠の幅}{ラベル}{メッセージ}；メッセージ入り（左側出力）
-  \putlabel**{60pt}{大きさ}{[N]} %%{枠の幅}{ラベル}{メッセージ}；メッセージ入り（右側出力）
+  \ansframes{3} % {枠の数}；複数の同じ幅のやつを出力（自動改行）
+  \ansframes[50pt]{3} % [枠の高さ]{枠の数}
+  % 回答欄を均等分割
+  \divideframes{2}{120pt} %[枠の高さ]{分割数}{全体の幅}
+  % ここまで
+  % 回答欄を分割してラベル付
+  \setputparam[50pt]{3}{200pt} % [枠の高さ]{分割個数}{全体の幅}
+  \putlabel{40pt}{向き} %{枠の幅}{ラベル}
+  \putlabel*{100pt}{運動方程式}{$ma=$} %{枠の幅}{ラベル}{メッセージ}；メッセージ入り（左側出力）
+  \putlabel**{60pt}{大きさ}{[N]} %{枠の幅}{ラベル}{メッセージ}；メッセージ入り（右側出力）
   \flushframe
-  %% ここまで
+  % ここまで
 \end{tikzpicture}
 
 \score{25}
@@ -229,20 +227,20 @@
 \fstyle{Kakko}
 
 \begin{tikzpicture}
-  %% 解答欄を分割してラベル付，改行
+  % 解答欄を分割してラベル付，改行
   \setputparam[50pt]{3}{350pt}
   \putlabel{70pt}{向き}
   \putlabel*{180pt}{運動方程式}{$m\dfrac{d^2x}{dt^2}=$}
   \putlabel**{100pt}{大きさ}{[N]}
   \flushframe
-  \setputparam*[50pt]{1}{350pt} %% [枠の高さ]{分割個数}{全体の幅}（番号なし）
+  \setputparam*[50pt]{1}{350pt} % [枠の高さ]{分割個数}{全体の幅}（番号なし）
   \putlabel*{350pt}{力学的エネルギー保存則}{}
-  %% ここまで
+  % ここまで
   \flushframe
-  \ansfnest{Maru} %% ラベル変更（\fstyleと同じ形式）
+  \ansfnest{Maru} % ラベル変更（\fstyleと同じ形式）
   \ansframes{3}
   \ansframes{3}
-  \funnest %% これで戻る
+  \funnest % これで戻る
   \ansframes{3}
   \ansframes{3}
 \end{tikzpicture}
