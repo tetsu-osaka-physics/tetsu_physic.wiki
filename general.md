@@ -106,6 +106,14 @@ cd [directory]
   find . -type d -name "4_scoring" | sort | while read line; do; rm $line/asheet_*.pdf; done
   ```
 
+- `scr_*.tex`で置換：
+  ```sh
+  find . -name "scr_*.tex" -exec sed -i '' -e's/putlabel/putscorelabel/g' {} \;
+  find . -name "scr_*.tex" -exec sed -i '' -e's/singleframe/singlescoreframe/g' {} \;
+  find . -name "scr_*.tex" -exec sed -i '' -e's/el\*/el/g' {} \;
+  find . -name "scr_*.tex" -exec sed -i '' -e's/me\*/me/g' {} \;
+  ```
+
 - プリンターの設定を表示：
   ```sh
   lpoptions -p DocuCentre_V_7080__1a_fa_aa_ -l
