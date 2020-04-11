@@ -30,7 +30,6 @@
 ### センター演習問題（h3_center_p.sty）
 `\section`と`\subsection`で大問と小問構成．`align`環境，`table`環境なら`\choice`で選択肢を出す．`enumerate`環境の場合は`label=\Carabic*`．`\item`に移行中...．
 
-
 # ラベルと参照
 labelとref
 ラベルの付け方のルールとか．
@@ -76,25 +75,41 @@ cd [directory]
 ```
 （対象のフォルダをターミナルにドラッグ・ドロップしたら`[directory]`が勝手に入る）
 
-1. 年度変える：
-```sh
-find . -type f -name '*.tex' -exec sed -i '' -e's/2019年度/2020年度/g' {} \;
-```
+- 年度変える：
+  ```sh
+  find . -type f -name '*.tex' -exec sed -i '' -e's/2019年度/2020年度/g' {} \;
+  ```
 
-2. 全ての`tex`ファイルをコンパイル：
-```sh
-find . -type f -name '*.tex' -exec latexmk -cd -latex=platex {} \;
-```
+- 全ての`tex`ファイルをコンパイル：
+  ```sh
+  find . -type f -name '*.tex' -exec latexmk -cd -latex=platex {} \;
+  ```
 
-3. 全ての（`tex`ファイルと名前が一致する）pdfファイルを印刷：
-```sh
-find . -type f -name '*.tex' | sed 's/tex/pdf/g' | sort | while read line; do; lpr $line; done
-```
+- 全ての（`tex`ファイルと名前が一致する）pdfファイルを印刷：
+  ```sh
+  find . -type f -name '*.tex' | sed 's/tex/pdf/g' | sort | while read line; do; lpr $line; done
+  ```
 
-プリンターの設定を表示：
-```sh
-lpoptions -p DocuCentre_V_7080__1a_fa_aa_ -l
-```
+- サブディレクトリにある`3_asheet`を`4_scoring`にコピペする：
+  ```sh
+  ls | sort | while read line; do; cp -r $line/3_asheet $line/4_scoring; done
+  ```
+
+- `4_scoring`にある`asheet_*.tex`を`scr_*.tex`に変える：
+  ```sh
+  brew install rename
+  find . -type d -name "4_scoring" | sort | while read line; do; rename 's/asheet/scr/g' $line/*.tex; done
+  ```
+
+- `4_scoring`にある`asheet_*.pdf`を削除：
+  ```sh
+  find . -type d -name "4_scoring" | sort | while read line; do; rm $line/asheet_*.pdf; done
+  ```
+
+- プリンターの設定を表示：
+  ```sh
+  lpoptions -p DocuCentre_V_7080__1a_fa_aa_ -l
+  ```
 （excelのアレとか解決できそう）
 
 ## Windows
@@ -109,14 +124,14 @@ sed入れとく：
 Install-Package sed
 ```
 
-1. 置換：
-```Batchfile
-dir /s /b | find ".tex" | sort > temp_texs.txt
-for /f "usebackq" %a in ("temp_texs.txt") do (sed -i s/2019年度/2020年度/g %a)
-```
+- 置換：
+  ```Batchfile
+  dir /s /b | find ".tex" | sort > temp_texs.txt
+  for /f "usebackq" %a in ("temp_texs.txt") do (sed -i s/2019年度/2020年度/g %a)
+  ```
 
-2. 全コンパイル：
-```Batchfile
-dir /s /b | find ".tex" | sort > temp_texs.txt
-for /f "usebackq" %a in ("temp_texs.txt") do (latexmk -cd -latex=platex %a)
-```
+- 全コンパイル：
+  ```Batchfile
+  dir /s /b | find ".tex" | sort > temp_texs.txt
+  for /f "usebackq" %a in ("temp_texs.txt") do (latexmk -cd -latex=platex %a)
+  ```
