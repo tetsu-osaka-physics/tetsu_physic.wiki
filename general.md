@@ -120,6 +120,12 @@ cd [directory]
   ```
 （excelのアレとか解決できそう）
 
+## Inkscape
+- `pop.pdf`を`pop.svg`で保存：
+  ```sh
+  inkscape --export-type=svg -D pop.pdf
+  ```
+
 ## Windows
 Linux系コマンドを入れたいので，ChocolateyGetあたりを入れる．
 PowerShellを管理者で実行：
