@@ -168,4 +168,14 @@ LaTeXで図を挿入する．例えば，`fig2A_1.pdf`を入れる場合は，
   {2A.1}
 \end{figure}
 ```
-とする．
+デフォルトでは，図の半分の高さの所にラベルができる．
+任意の高さに出すには
+```LaTeX
+\begin{figure}[ht]
+  \centering
+  \Lincludegraphics*{<int>}[4cm]{fig2A_1.pdf}
+  {}
+  {2A.1}
+\end{figure}
+```
+`<int>`は`0`〜`10`までの整数で，`0`だと下端，`10`で上端．
