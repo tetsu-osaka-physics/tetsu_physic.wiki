@@ -149,3 +149,23 @@ LaTeXで図を挿入する．例えば，`fig2A_1.pdf`を入れる場合は，
 \normalfigcaption
 ```
 `\ref{2A.3_1}`〜`\ref{2A.3_4}`の中から適切なものを選べ，みたいに，`\setfigcapstyle`で指定したスタイルで参照出来ます．
+
+## キャプションを左に出す
+```LaTeX
+\begin{figure}[ht]
+  \centering
+  \includegraphics[height=4cm]{fig2A_1.pdf}
+  \caption{}
+  \label{2A.1}
+\end{figure}
+```
+だと中央にキャプションが出る．キャプションを左に出すには
+```LaTeX
+\begin{figure}[ht]
+  \centering
+  \Lincludegraphics[4cm]{fig2A_1.pdf}
+  {}
+  {2A.1}
+\end{figure}
+```
+とする．
