@@ -1,71 +1,6 @@
-# グローバルオプションとか
-
-## 高２
-### 演習冊子問題
-（h2_ensyu_p.sty）
-`\section{hoge}`とすると，目次が作られます．
-### 演習冊子解答
-（h2_ensyu_s.sty）
-特になし
-### 校内模試問題
-（exam_p.sty）
-`\section{[dist]}`とすると，左ヘッダに大問，右ヘッダに配点が表示されます（[dist]は数字）．
-### 校内模試解答
-（exam_s.sty）
-解答一覧のテーブル用に，`\f{}`コマンドを変えてあります．
-### 復習テスト問題
-（h2a_rt_p.sty）
-`\section{[dist]}`とすると，本文中に大問と配点が表示されます（[dist]は数字）．
-### 復習テスト解答
-（h2a_rt_s.sty）
-特になし
-### 確認問題問題
-（h2b_c_p.sty）
-`maketitle`です．
-### 確認問題確認
-（h2b_c_s.sty）
-`maketitle`です．
-
-## 高３
-### センター演習問題（h3_center_p.sty）
-`\section`と`\subsection`で大問と小問構成．`align`環境，`table`環境なら`\choice`で選択肢を出す．`enumerate`環境の場合は`label=\Carabic*`．`\item`に移行中...．
-
-# ラベルと参照
+<!-- # ラベルと参照
 labelとref
-ラベルの付け方のルールとか．
-
-# その他細かい話
-`,\,`（これはクソローカルルール），`\,[]` `\ ()`，とか．
-積分も．
-`operatorname`と`\mid`は使うことある？
-絶対値は||はダメ．`\mathopen` `\left`にするか`\lvert`．
-
-普通の文字：`\mathord{}`
-単項演算子：`\mathop{}`
-二項演算子：`\mathbin{}`
-関係演算子：`\mathrel{}`
-開き括弧：`\mathopen{}` `\mathclose{}`
-句読点：`\mathpunct{}`
-部分数式：`{}`
-
-```LaTeX
-$A=B$
-$A{=}B$
-$A\mathord{=}B$
-$A\mathrel{=}B$
-```
-# ちょっとしたやつ
-## n-upする
-```LaTeX
-\documentclass[b4paper, papersize, landscape, dvipdfmx]{jsarticle}
-\usepackage{pdfpages}
-\begin{document}
-\includepdf[nup=2x1,pages=-]{./1_problem/problem.pdf}
-\newpage
-\includepdf[nup=2x1,pages=-]{./2_answer/answer.pdf}
-\end{document}
-```
-みたいなのを`1_problem`とか`2_answer`があるディレクトリに作る．
+ラベルの付け方のルールとか． -->
 
 # コマンド類
 ## macOS
@@ -126,6 +61,48 @@ cd [directory]
   inkscape --export-type=svg -D pop.pdf
   ```
 
+## PDF
+### pdfjam
+- `asheet.pdf`を90°回転したやつを`asheet_rotated.pdf`として保存（同じ名前にしたら上書きになる）：
+  ```sh
+  pdfjam --angle 90 --landscape asheet.pdf --outfile asheet_rotated.pdf
+  ```
+  （`--landscape`で長辺が横，`--no-landscape`で長辺が縦になる）
+
+- `cover.pdf`の１枚目を抜き出して`cover_q.pdf`として保存：
+  ```sh
+  pdfjam cover.pdf '1' --outfile cover_q.pdf
+  ```
+  （1〜5, 7枚目の場合は`'1-5, 7'`にする）
+
+- `question.pdf`を２枚ずつ並べたレイアウト（２アップ）にする：
+  ```sh
+  pdfjam --landscape --nup 2x1 question.pdf --outfile question.pdf
+  ```
+  １枚だけのpdfを２アップすると，２枚目に白紙が入る
+
+- `cover_q.pdf`と`question.pdf`を結合して，`question_comb.pdf`とする：
+  ```sh
+  pdfjam cover_q.pdf question.pdf --outfile question_comb.pdf
+  ```
+
+### gs
+サイズが違うpdfの場合は`pdfjam`だと変な感じになったりするので，`gs`使う．
+- `cover_q.pdf`と`question.pdf`を結合して，`question_comb.pdf`とする：
+  ```sh
+  gs -q -dNOPAUSE -dBATCH -sDEVICE=pdfwrite -dAutoRotatePages=/None -sOutputFile=question_comb.pdf cover_q.pdf question.pdf
+  ```
+
+### mutool
+まずは`mutool`のインストール：
+```sh
+brew  install mupdf-tools
+```
+- B4サイズの`comb_b4.pdf`を裁断して，B5サイズの`comb_b5.pdf`にする：
+  ```sh
+  mutool poster -x 2 comb_b4.pdf comb_b5.pdf
+  ```
+
 ## Windows
 Linux系コマンドを入れたいので，ChocolateyGetあたりを入れる．
 PowerShellを管理者で実行：
@@ -149,3 +126,69 @@ Install-Package sed
   dir /s /b | find ".tex" | sort > temp_texs.txt
   for /f "usebackq" %a in ("temp_texs.txt") do (latexmk -cd -latex=platex %a)
   ```
+
+# ちょっとしたやつ
+## n-upする
+```LaTeX
+\documentclass[b4paper, papersize, landscape, dvipdfmx]{jsarticle}
+\usepackage{pdfpages}
+\begin{document}
+\includepdf[nup=2x1,pages=-]{./1_problem/problem.pdf}
+\newpage
+\includepdf[nup=2x1,pages=-]{./2_answer/answer.pdf}
+\end{document}
+```
+みたいなのを`1_problem`とか`2_answer`があるディレクトリに作る．
+
+<!-- # グローバルオプションとか
+
+## 高２
+### 演習冊子問題
+（h2_ensyu_p.sty）
+`\section{hoge}`とすると，目次が作られます．
+### 演習冊子解答
+（h2_ensyu_s.sty）
+特になし
+### 校内模試問題
+（exam_p.sty）
+`\section{[dist]}`とすると，左ヘッダに大問，右ヘッダに配点が表示されます（[dist]は数字）．
+### 校内模試解答
+（exam_s.sty）
+解答一覧のテーブル用に，`\f{}`コマンドを変えてあります．
+### 復習テスト問題
+（h2a_rt_p.sty）
+`\section{[dist]}`とすると，本文中に大問と配点が表示されます（[dist]は数字）．
+### 復習テスト解答
+（h2a_rt_s.sty）
+特になし
+### 確認問題問題
+（h2b_c_p.sty）
+`maketitle`です．
+### 確認問題確認
+（h2b_c_s.sty）
+`maketitle`です．
+
+## 高３
+### センター演習問題（h3_center_p.sty）
+`\section`と`\subsection`で大問と小問構成．`align`環境，`table`環境なら`\choice`で選択肢を出す．`enumerate`環境の場合は`label=\Carabic*`．`\item`に移行中...． -->
+
+# その他細かい話
+`,\,`（これはクソローカルルール），`\,[]` `\ ()`，とか．
+積分も．
+`operatorname`と`\mid`は使うことある？
+絶対値は||はダメ．`\mathopen` `\left`にするか`\lvert`．
+
+普通の文字：`\mathord{}`
+単項演算子：`\mathop{}`
+二項演算子：`\mathbin{}`
+関係演算子：`\mathrel{}`
+開き括弧：`\mathopen{}` `\mathclose{}`
+句読点：`\mathpunct{}`
+部分数式：`{}`
+
+```LaTeX
+$A=B$
+$A{=}B$
+$A\mathord{=}B$
+$A\mathrel{=}B$
+```
