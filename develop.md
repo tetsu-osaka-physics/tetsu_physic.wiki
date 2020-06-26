@@ -5,8 +5,8 @@
 2. gitアカウントの設定
   ターミナル：
   ```sh
-  git config --global user.name=[username]
-  git config --global user.email=[address@mail.com]
+  git config --global user.name "[username]"
+  git config --global user.email "[address@mail.com]"
   ```
   `[usename]`と`[address@mail.com]`はGiuHubに登録した名前とメアド．
 
@@ -29,8 +29,8 @@
 # 軽い説明
 ## リポジトリ
 そもそも，GitHubとかgitとかなんだと言う話ですが，
-* GitHubはリモートリポジトリ，
-* 各人のPCのフォルダはローカルリポジトリ．
+- GitHubはリモートリポジトリ，
+- 各人のPCのフォルダはローカルリポジトリ．
 リモートリポジトリはネット上のファイルの保存場所で[こんな風に](https://github.com/tetsu-osaka-physics/tetsu_physic)誰でもブラウザから見れます．
 `get-sty.sh`は，このリモートリポジトリを各人のPCのtexディストリビューションにコピーしている訳です．
 
@@ -76,34 +76,34 @@ git pull
 責任者は良い感じのタイミングでリモートdevelopからリモートmasterにプルリクして承認．
 
 # 開発の流れ
-* リモートリポジトリを`git clone`してくる．
-* ローカルのdevelopブランチからリモートのdevelopブランチにコミットできるよう設定．
-* AtomだとgitへのコミットもGUIでできて便利．
-* Atomでローカルリポジトリを開く．
-* 編集が終わったら，Atomの右下のGitてタブを開いて，左上のStage Allを押す．Commit messageに適当に入力してcommit to developを押す．
-* Atom右下のGitHubタブを開いてOpen new pull requestを開く．
-* ブラウザが開かれるのでプルリク（リモートdevelopからリモートmaster）を実行する．
-* **できなきゃ最悪，ブラウザ上でGitHub開いて編集すれば良い．**
+- リモートリポジトリを`git clone`してくる．
+- ローカルのdevelopブランチからリモートのdevelopブランチにコミットできるよう設定．
+- AtomだとgitへのコミットもGUIでできて便利．
+- Atomでローカルリポジトリを開く．
+- 編集が終わったら，Atomの右下のGitてタブを開いて，左上のStage Allを押す．Commit messageに適当に入力してcommit to developを押す．
+- Atom右下のGitHubタブを開いてOpen new pull requestを開く．
+- ブラウザが開かれるのでプルリク（リモートdevelopからリモートmaster）を実行する．
+- **できなきゃ最悪，ブラウザ上でGitHub開いて編集すれば良い．**
 
 # Branch
 ちょっとしたコマンド集
-* リモートのブランチ削除
+- リモートのブランチ削除
 ```sh
 git push --delete origin [branch name]
 ```
-* リモートで既に消えているが，ローカルには参照が残っている場合
+- リモートで既に消えているが，ローカルには参照が残っている場合
 remoteブランチを単純参照して，remoteブランチでは削除されているがローカルに参照が残っているブランチを表示して，すでに削除されているremoteブランチのローカル参照を削除してきれいにする
 ```sh
 git remote show origin
 git remote prune --dry-run origin
 git remote prune origin
 ```
-* 複数のPCで作業する場合，ローカルのdevelopブランチでの`git push`で`origin/master`に通ってしまうことがあるので注意．
+- 複数のPCで作業する場合，ローカルのdevelopブランチでの`git push`で`origin/master`に通ってしまうことがあるので注意．
 `git push`でのpush先のリモートブランチを変更する時は，
 ```sh
 git branch [local branch name] --set-upstream-to origin/[remote branch name]
 ```
 
 # その他
-* 開発者は`get-sty`使うより，ローカルリポジトリのシンボリックリンクを`/usr/local/texlive/texmf-local/tex/latex/local`に作ったほうが良い（commitする前に動作確認できる）．
+- 開発者は`get-sty`使うより，ローカルリポジトリのシンボリックリンクを`/usr/local/texlive/texmf-local/tex/latex/local`に作ったほうが良い（commitする前に動作確認できる）．
   新しい`sty`ファイルがある場合は`sudo mktexlsr`する必要がある．
