@@ -22,7 +22,7 @@ cd [directory]
 
 - 全ての（`tex`ファイルと名前が一致する）pdfファイルを印刷：
   ```sh
-  find . -type f -name '*.tex' | sed 's/tex/pdf/g' | sort | while read line; do; lpr $line; done
+  find . -type f -name '*.tex' | sed 's/tex/pdf/g' | sort | while read line; do; lpr -o Duplex=None $line; done
   ```
 
 - サブディレクトリにある`3_asheet`を`4_scoring`にコピペする：
