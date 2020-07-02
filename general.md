@@ -49,11 +49,20 @@ cd [directory]
   find . -name "scr_*.tex" -exec sed -i '' -e's/me\*/me/g' {} \;
   ```
 
+- プリンター名の取得：
+  ```sh
+  lpstat -p -d
+  ```
+
 - プリンターの設定を表示：
   ```sh
-  lpoptions -p DocuCentre_V_7080__1a_fa_aa_ -l
+  lpoptions -p DocuCentre_V_7080__OsakaKoushiR_ -l
   ```
-（excelのアレとか解決できそう）
+
+- 両面デフォルトの解除：
+  ```sh
+  lpadmin -p DocuCentre_V_7080__OsakaKoushiR_ -o Duplex=None
+  ```
 
 ## Inkscape
 - `pop.pdf`を`pop.svg`で保存：
