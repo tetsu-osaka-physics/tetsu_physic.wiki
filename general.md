@@ -25,6 +25,11 @@ cd [directory]
   find . -type f -name '*.tex' | sed 's/tex/pdf/g' | sort | while read line; do; lpr -o Duplex=None $line; done
   ```
 
+- 解答用紙だけB4で印刷する：
+  ```sh
+  find . -type f -name '*.tex' | sed 's/tex/pdf/g' | sort | while read line; do; if [ `echo $line | grep 'asheet'` ]; then; lpr -o Duplex=None -o media=B4 $line; else; lpr -o Duplex=None -o media=B5 $line; fi; done
+  ``` 
+
 - サブディレクトリにある`3_asheet`を`4_scoring`にコピペする：
   ```sh
   ls | sort | while read line; do; cp -r $line/3_asheet $line/4_scoring; done
