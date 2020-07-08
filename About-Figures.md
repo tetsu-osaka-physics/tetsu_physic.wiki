@@ -26,6 +26,8 @@ tex2imgを開き，入れたい数式とかを打ち込む．pdfに変換出来�
 ctrl+i
 ```
 を押して，pdfを挿入．挿入したpdfはグループ化されているので，[グループ化を解除](#グループ化と解除)する．
+図と文字のサイズ感が違っている場合が多いが，この場合は**図の大きさを変更する**．
+その後，図の線の太さを1ptに揃える（`ctrl+a`で一括選択してできる）．
 
 ## 図が描けたら
 図が描けたら，
@@ -62,7 +64,7 @@ LaTeXで図を挿入する．例えば，`fig2A_1.pdf`を入れる場合は，
 ```LaTeX
 \begin{figure}[ht]
   \centering
-  \includegraphics[height=4cm]{fig2A_1.pdf}
+  \includegraphics[scale=1]{fig2A_1.pdf}
   \caption{}
   \label{2A.1}
 \end{figure}
@@ -78,12 +80,12 @@ LaTeXで図を挿入する．例えば，`fig2A_1.pdf`を入れる場合は，
 \begin{figure}[ht]
   \centering
   \begin{minipage}{0.49\hsize}
-    \includegraphics[height=4cm]{fig2A_1.pdf}
+    \includegraphics[scale=1]{fig2A_1.pdf}
     \caption{}
     \label{2A.1}
   \end{minipage}
   \begin{minipage}{0.49\hsize}
-    \includegraphics[height=4cm]{fig2A_2.pdf}
+    \includegraphics[scale=1]{fig2A_2.pdf}
     \caption{}
     \label{2A.2}
   \end{minipage}
@@ -126,22 +128,22 @@ LaTeXで図を挿入する．例えば，`fig2A_1.pdf`を入れる場合は，
 \begin{figure}[ht]
   \centering
   \begin{minipage}{0.24\hsize}
-    \includegraphics[height=4cm]{fig2A_3_1.pdf}
+    \includegraphics[scale=1]{fig2A_3_1.pdf}
     \caption{}
     \label{2A.3_1}
   \end{minipage}
   \begin{minipage}{0.24\hsize}
-    \includegraphics[height=4cm]{fig2A_3_2.pdf}
+    \includegraphics[scale=1]{fig2A_3_2.pdf}
     \caption{}
     \label{2A.3_2}
   \end{minipage}
   \begin{minipage}{0.24\hsize}
-    \includegraphics[height=4cm]{fig2A_3_3.pdf}
+    \includegraphics[scale=1]{fig2A_3_3.pdf}
     \caption{}
     \label{2A.3_3}
   \end{minipage}
   \begin{minipage}{0.24\hsize}
-    \includegraphics[height=4cm]{fig2A_3_4.pdf}
+    \includegraphics[scale=1]{fig2A_3_4.pdf}
     \caption{}
     \label{2A.3_4}
   \end{minipage}

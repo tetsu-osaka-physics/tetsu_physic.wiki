@@ -5,25 +5,35 @@
 - [問題](https://github.com/tetsu-osaka-physics/samples/blob/master/exam_p/exam_p.tex)のサンプル
 - [解答](https://github.com/tetsu-osaka-physics/samples/blob/master/exam_s/exam_s.tex)のサンプル
 
+## 番号付け
+以下のように指定します：
+
+| 大問 | ラベル |
+| :------------- | :------------- |
+| 第１問 | `Kalpha`と`Kakko` |
+| 第２問 | `KHira` |
+| 第３問 | `KKata` |
+
 ## 図について
 - svgも保存する（pdfだと文字化けの危険性があるため）
 - 図の名前は`fig1A_1.pdf`という形で統一（にします，校内模試では）
 - 図中の文字は，個別に大きさを変更しない。まとめて大きさをいじってください。
 - figure環境を使う
-```LaTeX
+  ```LaTeX
   \begin{figure}[ht]
     \centering
-    \includegraphics[height=4cm]{fig2A_1.pdf}
+    \includegraphics[scale=1]{fig2A_1.pdf}
     \caption{}
     \label{2A.1}
   \end{figure}
   ```
 - 問題文中の「図１」などは`図\ref{2A.1}`のようにかく
-- 詳しくは[これ](https://github.com/tetsu-osaka-physics/tetsu_physic/wiki/About-Figures#LaTeX)見て
+- 図に文字を入れる際は，文字の大きさは変えずに**図の大きさを変更**する．
+- 詳しくは[これ](https://github.com/tetsu-osaka-physics/tetsu_physic/wiki/About-Figures#LaTeX)見て．
 
 ## 数式について
 - **数式はデフォルトで丸数字が出る！**
-  [これ](https://github.com/tetsu-osaka-physics/tetsu_physic/wiki/eqnum_extended)見て
+  [これ](https://github.com/tetsu-osaka-physics/tetsu_physic/wiki/eqnum_extended)見て．
   `align*`環境にして`\quad\cdots\maru{1}`とか書くのはクソ．
 - 別行立て数式`\[...\]`は，連続させない．`align`環境か，`gather`環境を使う
 - `align`環境は，基本的に頭を揃える：
