@@ -42,12 +42,18 @@
 ```LaTeX
 \singleframe[<height>]{<width>}
 ```
+#### 高さ
 高さはデフォルトで60ptなので次の記述でも可：
 ```LaTeX
 \singleframe{<width>}
 ```
 この場合，60ptの解答欄ができます．
 以下のコマンドでも，`[<height>]`を省略した場合は高さが60ptになります！
+
+#### 幅について
+`<width>`を`/<int>`にすれば，`<int>`で分割した長さになります．
+`\singleframe{/2}`だと，`\ansframes{2}`と同じ長さの枠が１つできます．
+`\singleframe*`とか`\singlescoreframe`でも同じ．
 
 ### 解答欄の中に文字を入れる
 `$x=$`みたいな文字列`<str>`を入れたい時：
@@ -186,6 +192,10 @@
 ```
 `{<answer>}`が中央に，`{<score>}`が右下に出力される．
 `\ansframes`は使えません．`singlescoreframe`を並べてください．
+
+```LaTeX
+\divsinglescoreframe[<height>]{2}{ほげ}{得点}
+```
 
 ### 分割の場合
 ```LaTeX

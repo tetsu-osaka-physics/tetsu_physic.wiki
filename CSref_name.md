@@ -1,96 +1,71 @@
-TeXとLaTeXのコントロールシークエンスのメモ．
+TeXとLaTeXのコントロールシークエンスのメモ．開発の際に役立つかもね．
+
+コマンドラインから，
+```sh
+texdef -t tex -s <control sequence>
+```
+で`\<control sequence>`を調べることができる．`latex.ltx`で定義されている場合は
+```sh
+latexdef -t tex -s <control sequence>
+```
+で調べる．`hoge.sty`の場所を知りたい時は
+```sh
+kpsewhich hoge.sty
+```
+LaTeXのマクロは`latex.ltx`，jsarticleは`jsarticle.cls`で検索．
+
 # @
-- `\@`
-  ```LaTeX
-  \def\@{\spacefactor\@m{}}%
-  ```
-  コンマの後ろに使ったりすると，コンマのスペースファクターを1000にできる．
-
-- `\@@par`
-  ```LaTeX
-  \let\@@par=\par
-  ```
-
 ## @A
-- `\@arrayparboxrestore`
-  ```LaTeX
-  \def\@arrayparboxrestore{%
-  \let\if@nobreak\iffalse
-  \let\if@noskipsec\iffalse
-  \let\par\@@par
-  \let\-\@dischyph
-  \let\'\@acci\let\`\@accii\let\=\@acciii
-  \parindent\z@ \parskip\z@skip
-  \everypar{}%
-  \linewidth\hsize
-  \@totalleftmargin\z@
-  \leftskip\z@skip \rightskip\z@skip \@rightskip\z@skip
-  \parfillskip\@flushglue
-  \lineskip\normallineskip
-  \lineskiplimit\normallineskiplimit
-  \baselineskip\normalbaselineskip
-  \sloppy}
-  ```
-
 ## @B
-- `\@begin@tempboxa`
-  ```LaTeX
-  \long\def\@begin@tempboxa#1#2{%
-     \begingroup
-       \setbox\@tempboxa#1{\color@begingroup#2\color@endgroup}%
-       \def\width{\wd\@tempboxa}%
-       \def\height{\ht\@tempboxa}%
-       \def\depth{\dp\@tempboxa}%
-       \let\totalheight\@ovri
-       \totalheight\height
-       \advance\totalheight\depth}
-  ```
-
-- `\@bsphack`
-  ```LaTeX
-  \newdimen\@savsk
-  \newcount\@savsf
-  \def\@bsphack{%
-    \relax
-    \ifhmode
-    \@savsk\lastskip
-    \@savsf\spacefactor
-    \fi}
-    ```
-  水平モードなら，`\lastskip`を長さレジスタ`\@savsk`に，`\spacefactor`を`\@savsf`に保存．
-
 ## @C
+- `\@car`
+  ```LaTeX
+  \def\@car#1#2\@nil{#1}
+  ```
+  `\@car abc\@nil`は`a`になる．
+
+- `\@car`
+  ```LaTeX
+  \def\@cdr#1#2\@nil{#2}
+  ```
+  `\@car abc\@nil`は`bc`になる．
 
 ## @D
-
 ## @E
-- `\@empty`
+## @F  
+- `\@firstoftwo`
   ```LaTeX
-  \def\@empty{}
+  \long\def\@firstoftwo#1#2{#1}
   ```
-
-- `\@esphack`
+  `\@car \@nil` とは挙動が違う．
   ```LaTeX
-  \def\@esphack{%
-    \relax
-    \ifhmode
-      \spacefactor\@savsf
-      \ifdim\@savsk>\z@
-        \ifdim\lastskip=\z@
-          \nobreak \hskip\z@skip
-        \fi
-        \ignorespaces
-      \fi
-    \else
-      \ifvmode
-        \if@nobreak\nobreak\else\if@noskipsec\nobreak\fi\fi
-      \fi
-    \fi}%
+  \@firstoftwo abc -> ac
+  \@firstoftwo {ab}c -> ab
+  \@firstoftwo a{bc} -> a
+  \@firstoftwo {abc} -> abc
   ```
-  水平モードなら`\spacefactor`を`\@savsk`（つまり，`\@bsphack`の場所での`\lastskip`）に設定する．もし，`\@savsk`が0より大きく，`\lastskip`が0なら，改ページ禁止で間隔0．`\@savsk`が0より大きいなら，後ろの空白を無視．もし，垂直モードで`\@nobreak`がtrueなら改ページ禁止．falseで，`\@noskipsec`がtrueなら改ページ禁止．
+  トークンとグルーピングの話は[これ](https://zrbabbler.hatenablog.com/entry/20120311/1331438078)とか．
 
-## @F
 ## @G
+-  `@gobble`
+  ```LaTeX
+  \long\def \@gobble #1{}
+  \long\def \@gobbletwo #1#2{}
+  \long\def \@gobblethree #1#2#3{}
+  \long\def \@gobblefour #1#2#3#4{}
+  ```
+  文字を消す時に使う．
+  ```LaTeX
+  \@gobble abcde -> bcde
+  \@gobbletwo abcde -> cde
+  \@gobblethree abcde -> de
+  \@gobblefour abcde -> e
+  ```
+  グルーピングに注意が必要．
+  ```LaTeX
+  \@gobblefour a{bcd}e{fg}hijk -> hijk
+  ```
+
 ## @H
 ## @I
 - `\@ifundefin@d@i`
@@ -112,60 +87,12 @@ TeXとLaTeXのコントロールシークエンスのメモ．
   \def\@ifundefined#1{%
     \ifcsname#1\endcsname\@ifundefin@d@i\else\@ifundefin@d@ii\fi{#1}}
   ```
-
-- `\@iiiparbox`
-  ```LaTeX
-  \long\def\@iiiparbox#1#2[#3]#4#5{%
-    \leavevmode
-    \@pboxswfalse
-    \setlength\@tempdima{#4}%
-    \@begin@tempboxa\vbox{\hsize\@tempdima\@parboxrestore#5\@@par}%
-      \ifx\relax#2\else
-        \setlength\@tempdimb{#2}%
-        \edef\@parboxto{to\the\@tempdimb}%
-      \fi
-      \if#1b\vbox
-      \else\if #1t\vtop
-      \else\ifmmode\vcenter
-      \else\@pboxswtrue $\vcenter
-      \fi\fi\fi
-      \@parboxto{\let\hss\vss\let\unhbox\unvbox
-         \csname bm@#3\endcsname}%
-      \if@pboxsw \m@th$\fi
-    \@end@tempboxa}
-  ```
-
-- `\@iiparbox`
-  ```LaTeX
-  \def\@iiparbox#1[#2]{%
-    \@ifnextchar[%]
-    {\@iiiparbox{#1}{#2}}%
-    {\@iiiparbox{#1}{#2}[#1]}}
-  ```
-
-- `\@iparbox`
-  ```LaTeX
-  \def\@iparbox[#1]{%
-    \@ifnextchar[%]
-      {\@iiparbox{#1}}%
-      {\@iiiparbox{#1}\relax[s]}}
-  ```
+  `\@ifundefined{hoge}{fuga}{foo}`みたいにすれば，`\hoge`が定義されていなければ`fuga`に，定義されていれば`foo`になる．
 
 ## @J
 ## @K
 ## @L
 ## @M
-- `\@m`
-  ```LaTeX
-  \mathchardef\@m=1000
-  ```
-
-- `\@M`
-  ```LaTeX
-  \mathchardef\@M=10000
-  ```
-  10000．
-
 ## @N
 - `\@namedef<tokens>`
   ```LaTeX
@@ -193,25 +120,22 @@ TeXとLaTeXのコントロールシークエンスのメモ．
 
 ## @O
 ## @P
-- `\@parboxto`
-  ```LaTeX
-  \let\@parboxto\@empty
-  ```
-
-- `\@parboxrestore`
-  ```LaTeX
-  \def\@parboxrestore{\@arrayparboxrestore\let\\\@normalcr}
-  ```
-
 ## @Q
 ## @R
 ## @S
-## @T
-- `\@totalleftmargin`
+- `\@secondoftwo`
   ```LaTeX
-  \newdimen\@totalleftmargin \@totalleftmargin=\z@
+  \long\def\@secondoftwo#1#2{#2}
+  ```
+  挙動：
+  ```LaTeX
+  \@secondoftwo abc -> ac
+  \@secondoftwo a{bc} -> bc
+  \@secondoftwo {ab}c -> c
+  \@secondoftwo {abc} ->
   ```
 
+## @T
 ## @U
 ## @V
 ## @W
@@ -222,10 +146,11 @@ TeXとLaTeXのコントロールシークエンスのメモ．
 # A
 # B
 - `\box<8-bit register number>`
+  TeXには，`\box0`から`\box255`までの256個のボックスレジスタが存在する．`\box`は，ボックスの中身を現在のリストに加え，ボックスを空にする．
+  ボックスの中の最外層のグルーを取り除く`\unhbox`, `\unvbox`の方が望ましいかも．現在のリストのもうひとつのアイテムとボックスの中身を一致させることができる．
+  `\copy`は`\box`と似ているが，`\copy`はボックスを空にしない．LaTeXでは`\newbox`によって，新しいボックスレジスタを割り当てるできる（この方がobsoleteでなく良い）．
+  `\insert`系のコマンドはボックスの用途を戻す．また，`\box255\mkindexA{box255}`は，`\output`ルーチンによって使われる現在のページのこと．
 
-  TeXには，`\box0`から`\box255`までの256個のボックスレジスタが存在する．`\box`は，ボックスの中身を現在のリストに加え，ボックスを空にする．ボックスの中の最外層のグルーを取り除く`\unhbox`, `\unvbox`の方が望ましいかも．現在のリストのもうひとつのアイテムとボックスの中身を一致させることができる．`\copy`は`\box`と似ているが，`\copy`はボックスを空にしない．LaTeXでは`\newbox`によって，新しいボックスレジスタを割り当てるできる（この方がobsoleteでなく良い）．`\insert`系のコマンドはボックスの用途を戻す．また，`\box255\mkindexA{box255}`は，`\output`ルーチンによって使われる現在のページのこと．
-
-  eg:
   ```LaTeX
   \setbox0=\hbox{AB Hello, World.}
   \box0\par
@@ -235,13 +160,8 @@ TeXとLaTeXのコントロールシークエンスのメモ．
   `\box0`を使ったので，0番目のボックスレジスタは空になっている．よって，`\box1\box0`では`\box1`のみ表示される．
 
 # C
-- `\color@begingroup`
-```LaTeX
-\let\color@begingroup\relax
-```
-
 - `\copy<8-bit register number>`
-現在のリストに，ボックスレジスターのコピーを加える．`\box`と似ているが，`\copy`はレジスタの中身を変えない．
+  現在のリストに，ボックスレジスターのコピーを加える．`\box`と似ているが，`\copy`はレジスタの中身を変えない．
 
   eg:
   ```LaTeX
@@ -253,14 +173,11 @@ TeXとLaTeXのコントロールシークエンスのメモ．
   `\copy0`で0番目のボックスレジスタは空にならないので，`\copy1\copy0`では`\copy1`, `\copy0`両方とも表示される．
 
 - `\csname`
-  `\endcsname`との間に囲まれたトークンを制御綴にする．展開して文字トークンとなる制御綴も入れることができる．ただし，展開の結果がTeXのプリミティブだとエラーになる．もし新しく作られた制御綴が未定義なら，`\relax`のように定義される．
+  `\endcsname`との間に囲まれたトークンを制御綴にする．展開して文字トークンとなる制御綴も入れることができる．ただし，展開の結果がTeXのプリミティブだとエラーになる．
+  もし新しく作られた制御綴が未定義なら，`\relax`のように定義される．（`\nameuse`と同じ）
 
 # D
 # E
-- `\endcsname`
-
-  `\csname`との間に囲まれたトークンを制御綴にする．展開して文字トークンとなる制御綴も入れることができる．ただし，展開の結果がTeXのプリミティブだとエラーになる．もし新しく作られた制御綴が未定義なら，`\relax`のように定義される．
-
 # F
 # G
 - `\gdef<control sequence><parameter text>{<replacement text>}`
@@ -269,12 +186,15 @@ TeXとLaTeXのコントロールシークエンスのメモ．
   ```
 
 - `\global<assignment>`
-
   `<assignment>`はマクロアサインメントでも，非マクロアサインメントでも可能．全てのグループ（`{`と`}`もしくは，`\bgroup`と`\egroup`で囲まれたもの）に対し，アサインメントが適用される．
+  ```LaTeX
+  {\def\A{hoge}\A} -> hoge
+  {\def\A{hoge}}\A -> erorr
+  {\global\def\A{hoge}}\A -> hoge
+  ```
 
 # H
 - `\hbox<box specification>{<horizontal material>}`
-
   `\hbox`の高さは，中にあるボックスの高さと同じになる．水平モードで使えば段落に，垂直モードで使えば現在のページに追加される．２行にまたがることは出来ない．
     - `\hbox {material}`：特に何もない．ただ行を跨ぐことができなくなる．
     - `\hbox to <dimen> {material}`：ボックスを`<dimen>`の長さに設定する．
@@ -355,46 +275,12 @@ TeXとLaTeXのコントロールシークエンスのメモ．
            {\string\newlabel{#1}{{\@currentlabel}{\thepage}}}%
     \@esphack}
   ```
-  `\@bsphack`で，`\label`の直前の`\lastskip`（`\label`の前にあるグルーの長さを取得．ない場合は0）を`\@savsk`に保存．`\spacefactor`を`\@savsf`に保存．
   `\lablel{<foo>}`とすれば，`hoge.aux`に保護付きで，`\newlabel{<foo>}{{<currentlabel>}{<thepage>}}`を書き出す．
-  `\@esphack`で，`\spacefactor`を`\@savsf`（`\@bsphack`で保存した`\spacefactor`）に設定．
-
-  eg:
-
-  `A\label{<foo>}`とすれば，`\@savsk`は0pt，`\lastskip`は0ptになる．この場合，`\@esphack`で`\ignorespaces`が入らない．よって，
-  ```LaTeX
-  A\label{<foo>}B -> AB
-  A\label{<foo>} B -> A B
-  ```
-  `A \label{<foo>}`とすれば`\@savsk`は3.3pt，`\lastskip`は0ptになる．この場合，`\@esphack`で`\ignorespaces`が入る．よって，
-  ```LaTeX
-  A \label{<foo>}B -> A B
-  A \label{<foo>} B -> A B
-  ```
-  `A\label{<foo>} \label{hoge}`とすれば，hoge側の`\@savsk`は3.3pt，`\lastskip`は0ptになる．この場合，`\@esphack`で`\label{hoge}`の後ろには`\ignorespaces`が入る．ただし，fooでは`\ignorespaces`が入らない．よって，
-  ```LaTeX
-  A\label{<foo>} \label{hoge}B -> A B
-  A\label{<foo>} \label{hoge} B -> A B
-  ```
-  `A \label{<foo>}\label{hoge}`とすれば，hoge側の`\@savsk`は0pt，`\lastskip`は0ptになる．この場合，`\@esphack`で`\label{hoge}`の後ろには`\ignorespaces`が入らない．ただし，`\label{<foo>}`の後ろには`\ignorespaces`が入る．よって，
-  ```LaTeX
-  A \label{<foo>}\label{hoge}B -> A B
-  A \label{<foo>}\label{hoge} B -> A  B
-  ```
-  `A\label{<foo>}\label{hoge}`とすれば，hoge側の`\@savsk`は0pt，`\lastskip`は0ptになる．この場合，`\@esphack`で`\label{hoge}`の後ろには`\ignorespaces`が入らない．ただし，`\label{<foo>}`の後ろには`\ignorespaces`が入る．よって，
-  ```LaTeX
-  A\label{<foo>}\label{hoge}B -> AB
-  A\label{<foo>}\label{hoge} B -> A B
-  ```
-  `A \label{<foo>} \label{hoge}`とすれば，hoge側の`\@savsk`は0pt，`\lastskip`は0ptになる．この場合，`\@esphack`で`\label{hoge}`の後ろには`\ignorespaces`が入らない．ただし，`\label{<foo>}`の後ろには`\ignorespaces`が入る．よって，
-  ```LaTeX
-  A \label{<foo>} \label{hoge}B -> A B
-  A \label{<foo>} \label{hoge} B -> A  B
-  ```  
+  その他のコマンドは空白とかの処理．
 
 - `\lastskip`
-
-  現在のリストの最後のアイテムがグルーなら，`\lastskip`はグルーの値になる．それ以外の場合は0.0ptになる．グルー自体は，`\lastskip`によって取り除かれることはない（`\unskip`コマンドを使うとそうなる）．
+  現在のリストの最後のアイテムがグルーなら，`\lastskip`はグルーの値になる．それ以外の場合は0.0ptになる．
+  グルー自体は，`\lastskip`によって取り除かれることはない（`\unskip`コマンドを使うとそうなる）．
   `\if`によってグルーの長さを比較することは出来ない．
 
   eg:
@@ -424,19 +310,13 @@ TeXとLaTeXのコントロールシークエンスのメモ．
   ```
 
 - `\long<macro-definition assignment>`
-
-  `\long`を使えば，マクロの引数に`\par`を含むことができる．`\global`や`\outer`とどの順使っても良い．
+  `\long`を使えば，マクロの引数に`\par`を含むことができる．`\global`や`\outer`との併用も可能（順序は関係ない）．
   もし，`\ifx`によって比較されるトークンがマクロなら，`\long`を含めて，二つのマクロが同一かどうか判断される．
 
 # M
-- `\m@th`
-  ```LaTeX
-  \def\m@th{\mathsurround\z@}
-  ```
-
 - `\mathchar<15-bit number>`
-  必要な数式フォントとフォントファミリーが設定されれば，`\mathchar`によって，数式コード（mathcode）に制御綴と数式文字への参照を割り当てることができる．15ビットの数は16進法（４桁）とする．１番目の位は文字のクラスを0から7で指定，２番目の位は文字のファミリーを指定，そして最後の２つの位はファミリーナンバーが２桁のファミリーでの文字の場所を指定する．`\mathchar"`の`"`で16進法を宣言する．
-
+  必要な数式フォントとフォントファミリーが設定されれば，`\mathchar`によって，数式コード（mathcode）に制御綴と数式文字への参照を割り当てることができる．
+  15ビットの数は16進法（４桁）とする．１番目の位は文字のクラスを0から7で指定，２番目の位は文字のファミリーを指定，そして最後の２つの位はファミリーナンバーが２桁のファミリーでの文字の場所を指定する．`\mathchar"`の`"`で16進法を宣言する．
   ```LaTeX
   $\mathchar"7046\mathchar"0016\mathchar"2026$
   ```
@@ -483,15 +363,9 @@ TeXとLaTeXのコントロールシークエンスのメモ．
   ```
   `\label{<foo>}`は，`hoge.aux`上で`\@newl@bel r{<foo>}{{<currentlabel>}{<thepage>}}`となる．
 
-- `\nobreak`
-  ```
-  \def\nobreak{\penalty \@M}
-  ```
-
 # O
 - `\outer<macro-definition assignment>`
-
-  もし，マクロの前に`\outer`がつけられれば，別マクロの引数としての使用（など）が禁止される．`\global`や`\outer`とどの順使っても良い．
+  もし，マクロの前に`\outer`がつけられれば，別マクロの引数としての使用（など）が禁止される．
 
   eg:
   ```LaTeX
@@ -499,12 +373,10 @@ TeXとLaTeXのコントロールシークエンスのメモ．
   \outer\def\outerMacro#1{'#1 is arugument'}
   \def\Macro#1{'#1 is arugument'}
   ```
-  とすれば，`\macro{\outerMacro{hoge}}`はエラー，`\macro{\Macro{hoge}}`はエラー出ない．もし，`\ifx`によって比較されるトークンがマクロなら，`\outer`を含めて，二つのマクロが同一かどうか判断される．
+  とすれば，`\macro{\outerMacro{hoge}}`はエラー，`\macro{\Macro{hoge}}`はエラー出ない．
+  もし，`\ifx`によって比較されるトークンがマクロなら，`\outer`を含めて，二つのマクロが同一かどうか判断される．
 
 # P
-- `\par`    
-  改行．
-
 - '\parbox'
   ```LaTeX
   \DeclareRobustCommand\parbox{%
@@ -512,9 +384,9 @@ TeXとLaTeXのコントロールシークエンスのメモ．
       \@iparbox
       {\@iiiparbox c\relax[s]}}%
   ```
+  昔はインデント作る為にクソほど使っていたが，最近は全く使わない（`enumerate`環境万歳）．
 
 - `\penalty<number>`
-
   現在のリストにペナルティアイテムを追加する．垂直モードでは，TeXはアイテムが追加された後にページビルダーを実行する．ペナルティは，水平リストで改行が起こる場所５個のうちの１つでと垂直リストで改ページが起こる３個のうちの１つ．どちらの場合でも，TeXがペナルティを自動で追加するし，ユーザーが`\penalty`コマンドで意図的に追加することもできる．もし`<number>`が10000(`\@M`)以上なら，絶対に改行もしくは改ページしない．もし`<number>`が-10000以下なら，常に改行もしくは改ページする．その他のペナルティ値は，水平モードでの行のデメリット，垂直モードでのページのコストによって計算される．`\break`コマンドは`\penalty-10000`で強制改行・改ページを行い，`\nobreak`コマンドは`penalty10000`で改行・改ページを禁止する．水平モードであれば，`\vadjust`コマンドによって垂直リストを囲む時にペナルティを発生させることができる．
 
   eg:
@@ -540,7 +412,6 @@ TeXとLaTeXのコントロールシークエンスのメモ．
 
 # S
 - `\setbox<8-bit register number>=<hbox or vbox>`
-
   THE \setbox command puts material in a box register (\box0 to \box255). Box registers are local to a group.
   A box register is either void or it contains an \hbox, \vbox, or \vtop. Once material is placed in a box, it may be typeset or moved by \box, \copy, \vsplit, or one of the unbox commands [120].
 
@@ -563,7 +434,7 @@ TeXとLaTeXのコントロールシークエンスのメモ．
       \unhbox0\quad\unhbox1\par
   \egroup
   \unhbox0\quad\unhbox1\par
- ```
+  ```
 
 - `\setlength`
   ```LaTeX
@@ -571,8 +442,9 @@ TeXとLaTeXのコントロールシークエンスのメモ．
   ```
 
 - `\skip<8-bit register number>=<glue>`
-
-  TeXには`\skip0`から`\skip255`の256個のスキップレジスタがある．それぞれにグルーが設定されている．`\advance`, `\multiply`, `\divide`での算術演算が可能．TeXはグルーの伸縮部を消して，スキップレジスタを長さレジスタに置き換えることができる．スキップレジスタはTeXのグルーピング構造に従うので，グループ内でのスキップレジスタの変更はグループ外でのレジスタの値に影響を及ぼさない（`\global`コマンドを使えばグループを越えて影響を与える）．`\showthe\skip[unm]`で，`hoge.log`にスキップレジスタの値を出力できる．一時的に，`\skip255`に格納できる．
+  TeXには`\skip0`から`\skip255`の256個のスキップレジスタがある．それぞれにグルーが設定されている．`\advance`, `\multiply`, `\divide`での算術演算が可能．
+  TeXはグルーの伸縮部を消して，スキップレジスタを長さレジスタに置き換えることができる．スキップレジスタはTeXのグルーピング構造に従うので，グループ内でのスキップレジスタの変更はグループ外でのレジスタの値に影響を及ぼさない（`\global`コマンドを使えばグループを越えて影響を与える）．
+  `\showthe\skip[unm]`で，`hoge.log`にスキップレジスタの値を出力できる．一時的に，`\skip255`に格納できる．
 
   eg:
   ```LaTeX
@@ -592,8 +464,9 @@ TeXとLaTeXのコントロールシークエンスのメモ．
   ```
 
 - `\spacefactor=<number>`
-
-  （`\spaceskip`，`\xspaceskip`が非零でない限り，普通は）言葉間のグルー（interword glue）は`\spacefactor`で調節する．全ての文字には0から32767の整数値のファクターコードが割り当てられている．大文字のAからZは999でそれ以外の文字は1000がデフォルト．ピリオド，感嘆符，疑問符の後ろでは3000；コロンの後ろで2000；セミコロンの後ろで1500；コンマの後ろで1250，右括弧，終わりの１重・２重引用符で0．
+  （`\spaceskip`，`\xspaceskip`が非零でない限り，普通は）言葉間のグルー(interword glue)は`\spacefactor`で調節する．
+  全ての文字には0から32767の整数値のファクターコードが割り当てられている．大文字のAからZは999でそれ以外の文字は1000がデフォルト．
+  ピリオド，感嘆符，疑問符の後ろでは3000；コロンの後ろで2000；セミコロンの後ろで1500；コンマの後ろで1250，右括弧，終わりの１重・２重引用符で0．
   新しく定義したスペースファクターコードgについて，gが0の場合はfの値は変化しない，f<1000<gならfは1000になり，それ以外の場合はfはgに設定される．
   各フォントは４つの`<dimen>`パラメーター（`\fontdimen`参照）：`normal space`, `normal stretch`, `normal shrink`, `extra space`がある．
   もし，fが1000なら，言葉間のグルーは`normal space`になる（例えばComputer Modern Roman 10 ptで3.3333 pt）．それ以外の場合は，`normal stretch`がf/1000倍になり，`normal shrink`が1000/f倍される（先程の例では1.66666 ptと1.11111 pt）．そして，fが2000より大きければ`extra space`が`normal space`に追加される（先程の例では1.11111 pt）．
@@ -616,7 +489,6 @@ TeXとLaTeXのコントロールシークエンスのメモ．
   \tstory\par}
   }
   ```
-
 
 # T
 - `\the<internal quantity>`
@@ -660,8 +532,8 @@ TeXとLaTeXのコントロールシークエンスのメモ．
 
 # V
 - `\vbox<box specification>{<vertical material>}`
-
   THERE are three forms of \vbox: '\vbox {material}', '\vbox to <dimen> {material}', and '\vbox spread <dimen> {material}' [80]. The material inside a vbox is actually a vertical list make up of boxes, kerns, glue, and other dimensionless items (e.g., marks, penalties, and whatsits\mkindex{whatsit}). The depth of the vbox is zero, unless the last item on the vertical list is a box. If that box has depth d, then the depth of the vbox is min(d,\boxmaxdepth). The natural height h of a vbox is the sum of the heights and depths of all the boxes in the vertical list plus the sum of all the kern items in the list plus the sum of the rigid component of all glue items in the list minus d. For a \vbox without a to or spread component, the height of the box is just h. But, for a to vbox the height is the <dimen>, and for a spread vbox the height is h plus the <dimen>. The last two cases result in overfull or underfull boxes unless the glue in the box can shrink or expand to the actual height of the box. Only the boxes in the vertical list enter into the calculation of the width of a vbox. For each box in the list, which ends to the right of the vbox reference point, compute the distance from the reference point to the box's end. Take into account all \moveright and \moveleft commands that apply to the box. The width of the vbox is the maximum of the distances just computed (assuming the list contains at least one box meeting the restrictions) or it is zero [80-81]. Vboxes tend to have large heights and small depths in contrast to vtops which tend to have small heights and large depths [82]. A \vbox is indecomposable. TeX will not split it between two pages [93].
+
   ```LaTeX
   \setbox0=\hbox{Here are }
   \setbox1=\hbox{two lines of text}
@@ -676,7 +548,6 @@ TeXとLaTeXのコントロールシークエンスのメモ．
   ```
 
 - `\vskip<glue>`
-
   THIS command inserts glue in vertical mode. It is used with fil and fill to make \vfil and \vfill. Although filll exists, \vfilll is not a primitive [72]. If \vskip appears in unrestricted horizontal mode, the current paragraph ends. It is not allowed in restricted horizontal mode [286].
 
   eg:
@@ -701,19 +572,8 @@ TeXとLaTeXのコントロールシークエンスのメモ．
 # X
 # Y
 # Z
-- `\z@skip`
-  ```LaTeX
-  \newskip\z@skip \z@skip=0pt plus0pt minus0pt
-  ```
 
-# Others
-- `texdef`
-  コマンドラインから，
-  ```
-  texdef -t tex -s <control sequence>
-  ```
-  で`\<control sequence>`を調べることができる．
-
+# Others．
 - `glue`    
   グルーは，TeX上の文字（ボックス）の間に作る，伸縮可能な空白こと．グルーは，
   `<fixed part> plus <stretchable part> minus <shrinkable part>`で構成される．
