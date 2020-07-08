@@ -105,5 +105,12 @@ git branch [local branch name] --set-upstream-to origin/[remote branch name]
 ```
 
 # その他
+## 技術的なこと
 - 開発者は`get-sty`使うより，ローカルリポジトリのシンボリックリンクを`/usr/local/texlive/texmf-local/tex/latex/local`に作ったほうが良い（commitする前に動作確認できる）．
   新しい`sty`ファイルがある場合は`sudo mktexlsr`する必要がある．
+
+## 読みもの
+pLaTeX2e以外の言語の入門的な記事
+- LaTeX3の話：[TeX言語者のためのexpl3入門](https://blog.wtsnjp.com/2018/04/28/expl3-for-tex-users/)
+- luaTeXの話：[LuaTeX-jaの使い方](https://ja.osdn.net/projects/luatex-ja/wiki/LuaTeX-ja%E3%81%AE%E4%BD%BF%E3%81%84%E6%96%B9)
+- ConTeXtの話：[ConTeXt超入門](http://konoyonohana.blog.fc2.com/blog-entry-14.html)
