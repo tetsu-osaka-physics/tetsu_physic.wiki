@@ -22,13 +22,13 @@ cd [directory]
 
 - 全ての（`tex`ファイルと名前が一致する）pdfファイルを印刷：
   ```sh
-  find . -type f -name '*.tex' | sed 's/tex/pdf/g' | sort | while read line; do; lpr -o Duplex=None $line; done
+  find . -type f -name '*.tex' | sed 's/tex/pdf/g' | sort | while read line; do; lpr -o sides=one-sided $line; done
   ```
 
 - 解答用紙だけB4で印刷する：
   ```sh
-  find . -type f -name '*.tex' | sed 's/tex/pdf/g' | sort | while read line; do; if [ `echo $line | grep 'asheet'` ]; then; lpr -o Duplex=None -o media=B4 $line; else; lpr -o Duplex=None -o media=B5 $line; fi; done
-  ``` 
+  find . -type f -name '*.tex' | sed 's/tex/pdf/g' | sort | while read line; do; if [ `echo $line | grep 'asheet'` ]; then; lpr -o sides=one-sided -o media=B4 $line; else; lpr -o sides=one-sided -o media=B5 $line; fi; done
+  ```
 
 - サブディレクトリにある`3_asheet`を`4_scoring`にコピペする：
   ```sh
@@ -66,7 +66,7 @@ cd [directory]
 
 - 両面デフォルトの解除：
   ```sh
-  lpadmin -p DocuCentre_V_7080__OsakaKoushiR_ -o Duplex=None
+  lpadmin -p DocuCentre_V_7080__OsakaKoushiR_ -o sides=one-sided
   ```
 
 ## Inkscape
