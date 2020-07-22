@@ -152,7 +152,7 @@ $\hoge A(BCD)E$ % #1 -> A, #2 -> BCD, #3 -> E
 $\hoge ABC(D)E$ % #1 -> ABC, #2 -> D, #3 -> E
 $\hoge A{BC}(D)E$ % #1 -> A{BC}, #2 -> D, #3 -> E
 ```
-
+**注意**
 - 特別な事情がない限りは`\newcommand`と`\renewcommand`使えばいい．
 - 定義の中で行末が制御綴じゃない場合は空白が入るので，`%`をつける．（逆にこれを利用して空白入れることも可能）
 
@@ -207,8 +207,9 @@ $\hoge A{BC}(D)E$ % #1 -> A{BC}, #2 -> D, #3 -> E
 `\@ifundefined{hoge}{fuga}{foo}`みたいにすれば，`\hoge`が定義されていなければ`fuga`に，定義されていれば`foo`になる．
 
 # レジスタ（カウンタ・トークン・長さ）
-[TeXレジスタ](https://texwiki.texjp.org/?TeX%E5%85%A5%E9%96%80%2F%E3%83%9E%E3%82%AF%E3%83%AD%E3%81%AE%E4%BD%9C%E6%88%90#i41b7d06)．
-[カウンタ](http://www.yamamo10.jp/yamamoto/comp/latex/make_doc/macro/index.php#COUNTER)．
+TeXレジスタの話は[これ](https://texwiki.texjp.org/?TeX%E5%85%A5%E9%96%80%2F%E3%83%9E%E3%82%AF%E3%83%AD%E3%81%AE%E4%BD%9C%E6%88%90#i41b7d06)を参照．
+カウンタは[これ](http://www.yamamo10.jp/yamamoto/comp/latex/make_doc/macro/index.php#COUNTER)が分かりやすい．
+
 ## マクロ解説
 ### `settowidth`
 ```LaTeX
