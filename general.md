@@ -192,6 +192,8 @@ Install-Package sed
 `operatorname`と`\mid`は使うことある？
 絶対値は||はダメ．`\mathopen` `\left`にするか`\lvert`．
 
+[参考](http://www.math.kobe-u.ac.jp/HOME/kodama/tips-latex-math-margin.html)
+
 普通の文字：`\mathord{}`
 単項演算子：`\mathop{}`
 二項演算子：`\mathbin{}`
