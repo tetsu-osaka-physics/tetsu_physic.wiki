@@ -52,8 +52,50 @@ LaTeXのマクロは`latex.ltx`，jsarticleは`jsarticle.cls`で検索．
 になる．
 
 ## 展開
-[参照](https://texwiki.texjp.org/?TeX%E5%85%A5%E9%96%80%2F%E3%83%9E%E3%82%AF%E3%83%AD%E3%81%AE%E4%BD%9C%E6%88%90#na8d9f89)．
+展開のルールについては[この記事](https://texwiki.texjp.org/?TeX%E5%85%A5%E9%96%80%2F%E3%83%9E%E3%82%AF%E3%83%AD%E3%81%AE%E4%BD%9C%E6%88%90#na8d9f89)を参照．
+詳しい使い方は[この記事](https://qiita.com/zr_tex8r/items/342bf5c500c35fedb58d)．
+もっと発展的なのは[これ](https://qiita.com/zr_tex8r/items/d39a1902b7231b3d8912)．
 
+- 展開の抑制：`\expandafter`．次の制御綴を展開しない．
+- 制御綴の中身を全て展開して定義：`\edef`
+- 展開しない：`\noexpand`（`\edef`中で使用すると，定義の際に展開されない．実行時は展開される）
+
+```LaTeX
+\def\A#1#2{#1 is #2}
+\def\B{\BB\BB}
+\def\BB{foo}
+\def\C{bar}
+```
+
+```LaTeX
+\A\B\C % -> \B is \C -> \BB\BB is bar -> foofoo is bar
+
+\expandafter\A\B\C % -> \A\BB\BBbar -> \BB is \BBbar -> foo is foobar
+
+\expandafter\expandafter\A\B\C % -> \expandafter \B is \C -> \B is bar -> \BB\BB is bar -> foofoo is bar
+
+\expandafter\expandafter\expandafter\A\B\C % -> \expandafter\A\BB\BBbar -> \Afoofoobar -> f is oofoobar
+
+\def\hoge{\B\C}
+\A\hoge % -> error
+\expandafter\A\hoge % -> \A\B\C -> foofoo is bar
+
+\edef\hoge{\B\C} % -> \def\hoge{foofoobar}
+\A\hoge % -> error
+\expandafter\A\hoge % -> \Afoofoobar -> f is oofoobar
+
+\edef\hoge{\noexpand\B\C} % -> \def\hoge{\Bfoo}
+\A\hoge % -> error
+\expandafter\A\hoge % -> \A\Bfoo -> \B is foo -> \BB\BB is bar -> foofoo is bar
+
+\def\twice#1{#1#1}
+\twice\twice hoge % -> error
+\expandafter\twice\twice{ho}ge % -> \twicehohoge -> hhohoge
+\expandafter\twice\twice{{ho}}ge % -> \twice{ho}hoge -> hohohoge
+```
+
+## リラックス
+`\relax`
 
 
 ## マクロ解説

@@ -196,6 +196,7 @@
 - `{<answer>}`が中央に，`{<score>}`が右下に出力される．
 - `<width>`は`/<int>`でも可．
 - `\ansframes`は使えません．`singlescoreframe`を並べてください．
+- 改行する場合は`\shortstack[l]{hoge\\fuga}`．
 
 ### 分割の場合
 ```LaTeX
