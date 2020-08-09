@@ -29,7 +29,7 @@
   ```
 - 問題文中の「図１」などは`図\ref{2A.1}`のようにかく
 - 図に文字を入れる際は，文字の大きさは変えずに**図の大きさを変更**する．
-- 詳しくは[これ](https://github.com/tetsu-osaka-physics/tetsu_physic/wiki/About-Figures#LaTeX)見て．
+- 詳しくは[これ](https://github.com/tetsu-osaka-physics/tetsu_physic/wiki/figure#LaTeX)見て．
 
 ## 数式について
 - **数式はデフォルトで丸数字が出る！**
