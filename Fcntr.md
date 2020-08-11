@@ -14,8 +14,8 @@
 |`Roman`|ローマ数字大文字|
 |`roman`|ローマ数字小文字|
 |`Kakko`|括弧附数字|
-|`KAlpha`|括弧附アルファベット大文字|
-|`Kalpha`|括弧附アルファベット小文字|
+|`KAlph`|括弧附アルファベット大文字|
+|`Kalph`|括弧附アルファベット小文字|
 |`KRoman`|括弧附ローマ数字大文字|
 |`Kroman`|括弧附ローマ数字小文字|
 |`Maru`|丸数字|
@@ -31,11 +31,15 @@
 |`KKiroha`|括弧附伊呂波カタカナ|
 |`Wdate`|毎週日付|
 
-これ以外にする場合は，
+新しいスタイルを作りたい場合は`\defstyle`を使う．
 ```LaTeX
-\fstyle*{問\KAlpha*}
+\defstyle{<command name>}{<command>}
 ```
-みたいな感じにする（`enumerate`環境での`label`と同じ）．
+`<command name>`にスタイルの名前，`<command>`に中身を書く（`enumerate`環境での`label`と同じ）．
+例えば，`qCombarabic`って名前で問１みたいなのを作りたければ
+```LaTeX
+\defstyle{qCombarabic}{問\Combarabic*}
+```
 
 # f
 次に，実際に本文を打つ訳ですが，`\f{}`と打てば`fstyle`の形式で自動的に番号が出ます．今回は`fstyle`を`Maru`にしているので，
@@ -65,10 +69,6 @@
 例えば，新しく`Kakko`でカウントを始めたい場合は開始時に
 ```LaTeX
 \fnest{Kakko}
-```
-とする．`問\Kakko*`みたいにしたければ
-```LaTeX
-\fnest*{問\Kakko*}
 ```
 とする．終わる時は
 ```LaTeX
