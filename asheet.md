@@ -7,7 +7,7 @@
 `\usepackage{h2_rt_asheet}`を使う．
 
 ## スタイルの指定
-`\fstyle{}`を使う．`\section{}`の後に指定する．
+`\fstyle{}`若しくは`\defstyle{}`を使う．`\section{}`の後に指定する．
 
 |fstyleの型|ラベル|
 |:--:|:--:|

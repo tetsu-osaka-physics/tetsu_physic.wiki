@@ -6,7 +6,8 @@ align環境の式番号の種類を増やす．
 ```
 \eqnumsty{<str>}
 ```
-（`\fstyle`と全く同じ）
+（`\fstyle`と全く同じ）．
+`\defstyle`で定義したスタイルも使える．
 
 |eqnumstyの引数|ラベル|
 |:--:|:--:|
