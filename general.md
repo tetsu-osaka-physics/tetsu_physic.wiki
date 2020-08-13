@@ -70,7 +70,7 @@ cd [directory]
   ```
   一気にやりたければ：
   ```sh
-  lpstat -e | while read line; do; lpadmin -p $i -o sides=one-sided; done
+  lpstat -e | while read line; do; lpadmin -p $line -o sides=one-sided; done
   ```
 
 ## Inkscape
