@@ -56,17 +56,21 @@ cd [directory]
 
 - プリンター名の取得：
   ```sh
-  lpstat -p -d
+  lpstat -e
   ```
 
-- プリンターの設定を表示：
+- プリンターの設定を表示（DocuCentre_V_7080__OsakaKoushiR_の場合）：
   ```sh
   lpoptions -p DocuCentre_V_7080__OsakaKoushiR_ -l
   ```
 
-- 両面デフォルトの解除：
+- 両面デフォルトの解除（DocuCentre_V_7080__OsakaKoushiR_の場合）：
   ```sh
   lpadmin -p DocuCentre_V_7080__OsakaKoushiR_ -o sides=one-sided
+  ```
+  一気にやりたければ：
+  ```sh
+  lpstat -e | while read line; do; lpadmin -p $i -o sides=one-sided; done
   ```
 
 ## Inkscape
