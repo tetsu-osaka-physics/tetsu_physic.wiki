@@ -36,6 +36,7 @@
 \defstyle{<command name>}{<command>}
 ```
 `<command name>`にスタイルの名前，`<command>`に中身を書く（`enumerate`環境での`label`と同じ）．
+
 例えば，`qCombarabic`って名前で問１みたいなのを作りたければ
 ```LaTeX
 \defstyle{qCombarabic}{問\Combarabic*}

@@ -197,6 +197,7 @@
 - `<width>`は`/<int>`でも可．
 - `\ansframes`は使えません．`singlescoreframe`を並べてください．
 - 改行する場合は`\shortstack[l]{hoge\\fuga}`．
+- `\singlescoreframe*`にすると得点が白黒反転になる．
 
 ### 分割の場合
 ```LaTeX
@@ -205,6 +206,7 @@
 ```
 - `\setputparam`の後に使う．`{<answer>}`が中央に，`{<score>}`が右下に出力される．
 - `<width>`は`/<int>`でも可（解答用紙と同じ挙動）．
+- `\putscorelabel*`にすると得点が白黒反転になる．
 
 # Smaples
 ## 高２
