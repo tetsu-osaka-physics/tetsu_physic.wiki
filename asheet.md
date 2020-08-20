@@ -121,6 +121,10 @@
 \ansfnest[<height>]{<str>}
 ```
 `<str>`は`\fstyle`と同じ．前述の例だと`\ansfnest{Kalpha}`．
+カウントを引き継ぎたい時は
+```LaTeX
+\ansfnest*[<height>]{<str>}
+```
 
 カウントを終了する：
 ```LaTeX

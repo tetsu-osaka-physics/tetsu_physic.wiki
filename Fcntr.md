@@ -71,7 +71,11 @@
 ```LaTeX
 \fnest{Kakko}
 ```
-とする．終わる時は
+とする．ネストの番号を引き継ぎたい時は
+```LaTeX
+\fnest*{Kakko}
+```
+終わる時は
 ```LaTeX
 \funnest
 ```
