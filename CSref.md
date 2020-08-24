@@ -20,6 +20,7 @@ LaTeXのマクロは`latex.ltx`，jsarticleは`jsarticle.cls`で検索．
 4. [条件分岐](#条件分岐)
 5. [置換](#置換)
 6. [ラベルと参照](#ラベルと参照)
+7. [演算](#演算)
 
 # 字句解析
 ## トークン
@@ -369,3 +370,10 @@ TeXレジスタの話は[これ](https://texwiki.texjp.org/?TeX%E5%85%A5%E9%96%8
 \def\ref#1{\expandafter\@setref\csname r@#1\endcsname\@firstoftwo{#1}}
 ```
 `\r@#1`つまり`{<currentlabel>}{<thepage>}`から，`<currentlabel>`を取り出す．
+
+# 演算
+- 割り算の商を返す：
+  ```LaTeX
+  \the\numexpr32/5\relax
+  ```
+  （pgfでfloor関数使うのもアリ）
