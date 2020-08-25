@@ -1,5 +1,6 @@
 1. [Inkscape](#Inkscape)
 2. [LaTeX](#LaTeX)
+3. [TiKZ](#TikZ)
 
 # Inkscape
 ver 1.xx以降は`ctrl+...`でなく`commmand+...`．
@@ -189,3 +190,6 @@ LaTeXで図を挿入する．例えば，`fig2A_1.pdf`を入れる場合は，
 \end{figure}
 ```
 `<int>`は`0`〜`10`までの整数で，`0`だと下端，`10`で上端．
+
+# TikZ
+- 日本語版wikiとマニュアルを貼る．
