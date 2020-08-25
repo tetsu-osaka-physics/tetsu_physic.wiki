@@ -192,4 +192,10 @@ LaTeXで図を挿入する．例えば，`fig2A_1.pdf`を入れる場合は，
 `<int>`は`0`〜`10`までの整数で，`0`だと下端，`10`で上端．
 
 # TikZ
-- 日本語版wikiとマニュアルを貼る．
+TeXソースの中にコードを書くだけで図が描ける．
+- [日本語版wiki](https://texwiki.texjp.org/?TikZ)．まずはこれ読もう
+- [Visual TiKZ](http://tug.ctan.org/info/visualtikz/VisualTikZ.pdf)．TikZのサンプルが大量にある．かなり重宝する
+- [TikZ & PGF manual](https://ftp.yz.yamagata-u.ac.jp/pub/CTAN/graphics/pgf/base/doc/pgfmanual.pdf)．マニュアル．読む機会はあまり無いかも
+
+電気回路が描ける`circuitikz`もある．
+- [日本語イントロ](https://qiita.com/moeki17/items/517876cb293116d73b81)

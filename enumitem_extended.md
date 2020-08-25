@@ -68,6 +68,17 @@
 のようにすれば，問１，問２，問３，...のようなリストアップができる．
 
 # その他のkeyval
+文章の途中で，
+```LaTeX
+\setlist{label=\Maru*, leftmargin=0zw, parsep=.5zw}
+```
+みたいに書けば，以降の`enumerate`, `itemize`, `description`環境で`label=\Maru*, leftmargin=0zw, parsep=.5zw`が適用される．
+`enumerate`環境だけに適用させたければ
+```LaTeX
+\setlist[enumerate]{label=\Maru*, leftmargin=0zw, parsep=.5zw}
+```
+みたいにする．
+
 ## 再開（resume*）
 ```LaTeX
 \begin{enumerate}[label=問\Combarabic*]
