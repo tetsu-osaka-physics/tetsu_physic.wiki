@@ -194,8 +194,34 @@ LaTeXで図を挿入する．例えば，`fig2A_1.pdf`を入れる場合は，
 # TikZ
 TeXソースの中にコードを書くだけで図が描ける．
 - [日本語版wiki](https://texwiki.texjp.org/?TikZ)．まずはこれ読もう
-- [Visual TiKZ](http://tug.ctan.org/info/visualtikz/VisualTikZ.pdf)．TikZのサンプルが大量にある．かなり重宝する
-- [TikZ & PGF manual](https://ftp.yz.yamagata-u.ac.jp/pub/CTAN/graphics/pgf/base/doc/pgfmanual.pdf)．マニュアル．読む機会はあまり無いかも
+- [Visual TiKZ](http://tug.ctan.org/info/visualtikz/VisualTikZ.pdf)．TikZのサンプルが大量にある．重宝する（`snakes`を使ってたり，少し古い）
+- TikZのマニュアルはターミナルで
+  ```shell
+  texdoc tikz
+  ```
+  で開ける．Visual TiKZで見つからなかったらこれで探す
+- 電気回路が描ける`circuitikz`もある（[日本語イントロ](https://qiita.com/moeki17/items/517876cb293116d73b81)）．マニュアル：
+  ```shell
+  texdoc circuitikz
+  ```
 
-電気回路が描ける`circuitikz`もある．
-- [日本語イントロ](https://qiita.com/moeki17/items/517876cb293116d73b81)
+## サンプル
+- バネ
+  ```LaTeX
+  \usetikzlibrary{intersections, calc, arrows, decorations.pathmorphing}
+  \begin{tikzpicture}
+    \draw[decorate, decoration={coil, aspect=0.3, amplitude=0.3cm, segment length=1.75mm}] (0,0) -- (2,0);
+    \draw[decorate, decoration={coil, mirror, aspect=0.3, amplitude=0.3cm, segment length=1.75mm}] (6,0) -- (4,0);
+  \end{tikzpicture}
+  ```
+  左に向かって描く際は`mirror`をつけるのがポイント．
+
+- コンデンサー回路
+  ```LaTeX
+  \begin{circuitikz}[american voltages]
+    \draw (0,0) to [battery1=$V$] (0,-2) to [short] (4,-2);
+    \draw (0,0) to [normal open switch=S$_1$] (2,0) to [normal open switch=S$_2$] (4,0);
+    \draw (2,0) to [capacitor] (2,-2);
+    \draw (4,0) to [capacitor] (4,-2);
+  \end{circuitikz}
+  ```
