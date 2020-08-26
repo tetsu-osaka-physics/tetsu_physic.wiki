@@ -1,6 +1,12 @@
 # eqnum_extended
 align環境の式番号の種類を増やす．
 
+三点リーダ`…`を付けたくない場合は，
+```LaTeX
+\documentclass[nodots]{jsarticle}
+```
+とする．
+
 ## eqnumsty
 デフォルトは丸数字．変更するには
 ```
