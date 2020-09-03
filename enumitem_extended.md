@@ -70,14 +70,18 @@
 # その他のkeyval
 文章の途中で，
 ```LaTeX
-\setlist{label=\Maru*, leftmargin=0zw, parsep=.5zw}
+\setlist{label=\Maru*, leftmargin=0zw, itemsep=.5zw}
 ```
-みたいに書けば，以降の`enumerate`, `itemize`, `description`環境で`label=\Maru*, leftmargin=0zw, parsep=.5zw`が適用される．
+みたいに書けば，以降の`enumerate`, `itemize`, `description`環境で`label=\Maru*, leftmargin=0zw, itemsep=.5zw`が適用される．
 `enumerate`環境だけに適用させたければ
 ```LaTeX
-\setlist[enumerate]{label=\Maru*, leftmargin=0zw, parsep=.5zw}
+\setlist[enumerate]{label=\Maru*, leftmargin=0zw, itemsep=.5zw}
 ```
 みたいにする．
+```LaTeX
+\setlist[2, enumerate]{label=\Maru*, leftmargin=0zw, itemsep=.5zw}
+```
+とすれば第２階層の`enumerate`環境に適用される．
 
 ## 再開（resume*）
 ```LaTeX
@@ -106,33 +110,32 @@ hoge...fuga...
 ```
 のように，`align`の値を`left`に設定すれば，ラベルが左寄せになる（ラベルが長めの時に使う）．
 
-## 行間（parsep）
+## 長さ
+長さについては，ターミナルから
+```sh
+texdoc enumitem
+```
+で`enumitem`のマニュアルを開いて，3ページ目に載ってる図を見るといい．
+
+![enumitem.pdf Figure 1](./fig/listdiagram.png)
+
+### 行間（itemsep）
 ```LaTeX
-\begin{enumerate}[label=問\Combarabic*, parsep=1zw]
+\begin{enumerate}[label=問\Combarabic*, itemsep=1zw]
   \item a
   \item b
   \item c
 \end{enumerate}
 ```
-のように`parsep`値を設定すれば，行間を調節できる．
 
-# インデントについて
-グローバルオプションで
+### インデント
 ```LaTeX
-\documentclass[ideographic]{jsarticle}
-```
-とすれば，`\item`の後に手動で全角スペースを入れなくても，自動で１字下げ．
-段落改行した時も１字下げ．
-
-若干，ラベルとリストの隙間が大きくなるので
-```LaTeX
-\begin{enumerate}[label=\bfseries{問\Combarabic*}, itemsep=1zw, labelsep=0zw]
+\begin{enumerate}[label=問\Combarabic*, listparindent=1zw, itemindent=1zw]
   \item a
   \item b
   \item c
 \end{enumerate}
 ```
-のように`labelsep`を指定すれば隙間を調整できる（センター演習は`labelsep=-.5zw`）．
 
 # 選択肢の作成について
 選択肢を作る場合は，`enumerate*`環境（インラインリスト）を使う．
