@@ -125,12 +125,17 @@ LaTeXで図を挿入する．例えば，`fig2A_1.pdf`を入れる場合は，
 |Wdate|毎週日付|
 
 ### 注意
-
 `\normalfigcaption`はデフォルトでは`\Combarabic`になります．変えたい場合は
 ```LaTeX
 \normalfigcapsty{<f-type>}
 ```
 で変えます．`<f-type>`は`\fstyle`と同じ．
+
+直前まで使っていた形式に戻したい場合は
+```LaTeX
+\previousfigcaption
+```
+を使う（恐らくこっちの方が有用）．
 
 ```LaTeX
 \setfigcapstyle{Kakko}
