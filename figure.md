@@ -213,13 +213,20 @@ TeXソースの中にコードを書くだけで図が描ける．
 ## サンプル
 - バネ
   ```LaTeX
-  \usetikzlibrary{intersections, calc, arrows, decorations.pathmorphing}
   \begin{tikzpicture}
     \draw[decorate, decoration={coil, aspect=0.3, amplitude=0.3cm, segment length=1.75mm}] (0,0) -- (2,0);
     \draw[decorate, decoration={coil, mirror, aspect=0.3, amplitude=0.3cm, segment length=1.75mm}] (6,0) -- (4,0);
   \end{tikzpicture}
   ```
   左に向かって描く際は`mirror`をつけるのがポイント．
+
+- 省略
+  ```LaTeX
+  \begin{tikzpicture}
+    \draw (0,0) to [wavy capacitor] (2,0);
+  \end{tikzpicture}
+  ```
+  省略の形をしたコンデンサーを作った．
 
 - コンデンサー回路
   ```LaTeX
@@ -230,3 +237,4 @@ TeXソースの中にコードを書くだけで図が描ける．
     \draw (4,0) to [capacitor] (4,-2);
   \end{circuitikz}
   ```
+  素子を逆向きに描きたいときは`invert`をつける．
