@@ -70,7 +70,7 @@ LaTeXで図を挿入する．例えば，`fig2A_1.pdf`を入れる場合は，
   \label{2A.1}
 \end{figure}
 ```
-`\capiton{}`を入れると，図の番号が自動で出力される．引数に何かを入れると，図番号の横に出力される．
+`\caption{}`を入れると，図の番号が自動で出力される．引数に何かを入れると，図番号の横に出力される．
 `\label`は図の番号に対応させる（`2A.1`とか）．
 本文中で，`図\ref{2A.1}`のようにすれば，図番号を参照出来る．
 校内模試とか，複数人で集める場合は必ず`\label`と`\ref`を使うこと！
@@ -199,7 +199,11 @@ LaTeXで図を挿入する．例えば，`fig2A_1.pdf`を入れる場合は，
 # TikZ
 TeXソースの中にコードを書くだけで図が描ける．
 - [日本語版wiki](https://texwiki.texjp.org/?TikZ)．まずはこれ読もう
-- [Visual TiKZ](http://tug.ctan.org/info/visualtikz/VisualTikZ.pdf)．TikZのサンプルが大量にある．重宝する（`snakes`を使ってたり，少し古い）
+- Visual TiKZ．
+  ```shell
+  texdoc visualtikz
+  ```
+  で見れる．TikZのサンプルが大量にある．重宝する（`snakes`を使ってたり，少し古い）
 - TikZのマニュアルはターミナルで
   ```shell
   texdoc tikz
@@ -220,6 +224,35 @@ TeXソースの中にコードを書くだけで図が描ける．
   ```
   左に向かって描く際は`mirror`をつけるのがポイント．
 
+- レンズ
+  ```LaTeX
+  \begin{tikzpicture}
+    \draw[->,>=stealth] (-1,0)--(6,0);
+    % lens 1
+    \draw [bend right = 10] (0,-2) to (0,2) [bend right = 10] (0,2) to (0,-2);
+    % lens 2
+    \begin{scope}[xshift = 2.5cm]
+      \draw [bend right = 10] (-0.3,-2) to (-0.3,2) -- (0.3,2) [bend right = 10] (0.3,2) to (0.3,-2) -- (-0.3, -2);
+    \end{scope}
+    \draw (0,0)node[below]{0};
+    \draw (2.5,0)node[below right]{5};
+    \draw (5,0)node[below]{10};
+    % light 1
+    \draw [->, >=stealth, very thick] (0,1.5)--(2.5,0.75);
+    \draw [very thick, dashed] (2.5,0.75)--(5,0);
+    % light 2
+    \draw [->, >=stealth, very thick] (0,-1.5)--(2.5,-0.75);
+    \draw [very thick, dashed] (2.5,-0.75)--(5,0);
+    % coordinate
+    \draw [<->] (0.5,-2.2)--(4.5,-2.2);
+    \draw (2.5,-2.3)--(2.5,-2.1);
+    \draw (0.5,-2.2)node[left]{$+a$};
+    \draw (4.5,-2.2)node[right]{$+b$};
+    \draw (5,0.5)node{$a=-5$};
+  \end{tikzpicture}
+  ```
+  レンズをずらす時は`scope`環境を使う
+
 - 省略
   ```LaTeX
   \begin{tikzpicture}
@@ -231,7 +264,7 @@ TeXソースの中にコードを書くだけで図が描ける．
 - コンデンサー回路
   ```LaTeX
   \begin{circuitikz}[american voltages]
-    \draw (0,0) to [battery1=$V$] (0,-2) to [short] (4,-2);
+    \draw (0,0) to [battery1, l=$V$] (0,-2) to [short] (4,-2);
     \draw (0,0) to [normal open switch=S$_1$] (2,0) to [normal open switch=S$_2$] (4,0);
     \draw (2,0) to [capacitor] (2,-2);
     \draw (4,0) to [capacitor] (4,-2);
