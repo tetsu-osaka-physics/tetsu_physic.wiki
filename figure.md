@@ -209,10 +209,11 @@ TeXソースの中にコードを書くだけで図が描ける．
   texdoc tikz
   ```
   で開ける．Visual TiKZで見つからなかったらこれで探す
-- 電気回路が描ける`circuitikz`もある（[日本語イントロ](https://qiita.com/moeki17/items/517876cb293116d73b81)）．マニュアル：
+- 電気回路が描ける`circuitikz`もある．マニュアル：
   ```shell
   texdoc circuitikz
   ```
+  [入門的な何か](https://github.com/tetsu-osaka-physics/samples/tree/master/circuitikz)を作った．
 
 ## サンプル
 - バネ
@@ -261,13 +262,4 @@ TeXソースの中にコードを書くだけで図が描ける．
   ```
   省略の形をしたコンデンサーを作った．
 
-- コンデンサー回路
-  ```LaTeX
-  \begin{circuitikz}[american voltages]
-    \draw (0,0) to [battery1, l=$V$] (0,-2) to [short] (4,-2);
-    \draw (0,0) to [normal open switch=S$_1$] (2,0) to [normal open switch=S$_2$] (4,0);
-    \draw (2,0) to [capacitor] (2,-2);
-    \draw (4,0) to [capacitor] (4,-2);
-  \end{circuitikz}
-  ```
-  素子を逆向きに描きたいときは`invert`をつける．
+- circuitikzのサンプルは[入門的な何か](https://github.com/tetsu-osaka-physics/samples/tree/master/circuitikz)の最後を見て．
