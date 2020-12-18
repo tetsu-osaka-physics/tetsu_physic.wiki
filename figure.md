@@ -175,7 +175,17 @@ LaTeXで図を挿入する．例えば，`fig2A_1.pdf`を入れる場合は，
   \label{2A.1}
 \end{figure}
 ```
-だと中央にキャプションが出る．キャプションを左に出すには
+だと中央にキャプションが出る．キャプションを左上に出すには
+```LaTeX
+\begin{figure}[ht]
+  \Lcaption{}
+  \includegraphics[height=4cm]{fig2A_1.pdf}
+  \label{2A.1}
+\end{figure}
+```
+とすればいい．
+
+位置調節するには次のようにする（デフォルトでは，図の半分の高さの所にラベルができる）：
 ```LaTeX
 \begin{figure}[ht]
   \centering
@@ -184,7 +194,6 @@ LaTeXで図を挿入する．例えば，`fig2A_1.pdf`を入れる場合は，
   {2A.1}
 \end{figure}
 ```
-デフォルトでは，図の半分の高さの所にラベルができる．
 任意の高さに出すには
 ```LaTeX
 \begin{figure}[ht]
