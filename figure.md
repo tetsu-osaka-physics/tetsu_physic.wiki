@@ -147,20 +147,20 @@ LaTeXで図を挿入する．例えば，`fig2A_1.pdf`を入れる場合は，
 \setsubfigcapstyle{Hira}
 
 \begin{figure}[ht]
-	\centering
-	\begin{subfigure}[ht]{0.25\hsize}
-		\centering
-		\includegraphics[scale=0.5]{fig.pdf}
-		\subcaption{}
+  \centering
+  \begin{subfigure}[ht]{0.25\hsize}
+    \centering
+    \includegraphics[scale=0.5]{fig.pdf}
+    \subcaption{}
     \label{1.1a} % あ
-	\end{subfigure}
-	\begin{subfigure}[ht]{0.25\hsize}
-		\centering
-		\includegraphics[scale=0.5]{fig.pdf}
-		\subcaption{} % い
+  \end{subfigure}
+  \begin{subfigure}[ht]{0.25\hsize}
+    \centering
+    \includegraphics[scale=0.5]{fig.pdf}
+    \subcaption{} % い
     \label{1.1b}
-	\end{subfigure}
-	\caption{} % 図1
+  \end{subfigure}
+  \caption{} % 図1
   \label{1.1}
 \end{figure}
 ```
@@ -179,20 +179,20 @@ Fig.\ref{1.2b} % Fig.2い
 \setsubfigcapstyle[Fig.]{hira}
 
 \begin{figure}[ht]
-	\centering
-	\begin{subfigure}[ht]{0.25\hsize}
-		\centering
-		\includegraphics[scale=0.5]{fig.pdf}
-		\subcaption{} % Fig. あ
+  \centering
+  \begin{subfigure}[ht]{0.25\hsize}
+  	\centering
+  	\includegraphics[scale=0.5]{fig.pdf}
+  	\subcaption{} % Fig. あ
     \label{1.2a}
-	\end{subfigure}
-	\begin{subfigure}[ht]{0.25\hsize}
-		\centering
-		\includegraphics[scale=0.5]{fig.pdf}
-		\subcaption{} % Fig. い
+  \end{subfigure}
+  \begin{subfigure}[ht]{0.25\hsize}
+  	\centering
+  	\includegraphics[scale=0.5]{fig.pdf}
+  	\subcaption{} % Fig. い
     \label{1.2b}
-	\end{subfigure}
-	\caption{} % 図2
+  \end{subfigure}
+  \caption{} % 図2
   \label{1.2}
 \end{figure}
 ```
@@ -211,20 +211,20 @@ Fig.\ref{1.2b} % Fig.2い
 \setsubfigcapstyle*{Hira}
 
 \begin{figure}[ht]
-	\centering
-	\begin{subfigure}[t]{0.25\hsize}
-		\centering
-		\includegraphics[scale=0.5]{fig.pdf}
-		\subcaption{} % 図3あ
+  \centering
+  \begin{subfigure}[t]{0.25\hsize}
+  	\centering
+  	\includegraphics[scale=0.5]{fig.pdf}
+  	\subcaption{} % 図3あ
     \label{1.3a}
-	\end{subfigure}
-	\begin{subfigure}[t]{0.25\hsize}
-		\centering
-		\includegraphics[scale=0.5]{fig.pdf}
-		\subcaption{} % 図3い
+  \end{subfigure}
+  \begin{subfigure}[t]{0.25\hsize}
+  	\centering
+  	\includegraphics[scale=0.5]{fig.pdf}
+  	\subcaption{} % 図3い
     \label{1.3b}
-	\end{subfigure}
-	\caption{} % 図3
+  \end{subfigure}
+  \caption{} % 図3
   \label{1.3}
 \end{figure}
 ```
