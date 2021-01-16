@@ -93,8 +93,144 @@ LaTeXで図を挿入する．例えば，`fig2A_1.pdf`を入れる場合は，
 \end{figure}
 ```
 
-## 選択肢にする
-選択肢にする場合は，`\setfigcapstyle`を使います．
+## 別のキャプションを入れる
+### subfigure環境（推奨）
+`figure`環境の中で`subfigure`環境を使う．
+キャプションは`\subcaption{}`とする．
+```LaTeX
+\begin{subfigure}[ht]{<width>}
+  \centering
+  \includegraphics[scale=0.5]{fig.pdf}
+  \subcaption{}
+  \label{1.1a}
+\end{subfigure}
+```
+キャプションのスタイルは
+```LaTeX
+\setsubfigcapstyle{<f-style>}
+```
+で指定．`<f-style>`は`\fstyle`に使うやつと同じ．
+
+|setsubfigcapstyleの引数|ラベル|
+|:--:|:--:|
+|arabic|半角数字|
+|Carabic|縦長の丸数字（マークシート）|
+|Alph|アルファベット大文字|
+|alph|アルファベット小文字|
+|Roman|ローマ数字大文字|
+|roman|ローマ数字小文字|
+|Kakko|括弧附数字|
+|KAlph|括弧附アルファベット大文字|
+|Kalph|括弧附アルファベット小文字|
+|KRoman|括弧附ローマ数字大文字|
+|Kroman|括弧附ローマ数字小文字|
+|Maru|丸数字|
+|KHira|括弧附50音順ひらがな|
+|KKata|括弧附50音順カタカナ|
+|ksuji|漢数字|
+|Combarabic|全角半角数字（９以下は全角）|
+|iHira|伊呂波ひらがな|
+|iKata|伊呂波カタカナ|
+|Hira|50音順ひらがな|
+|Kata|50音順カタカナ|
+|KHiroha|括弧附伊呂波ひらがな|
+|KKiroha|括弧附伊呂波カタカナ|
+|Wdate|毎週日付|
+
+参照は`\ref`，`\subref`を使う．挙動については下の例参照．
+
+```LaTeX
+図\subref{1.1a} % 図あ
+図\ref{1.1b} % 図1い
+図\ref{1.1} % 図1
+
+\setsubfigcapstyle{Hira}
+
+\begin{figure}[ht]
+	\centering
+	\begin{subfigure}[ht]{0.25\hsize}
+		\centering
+		\includegraphics[scale=0.5]{fig.pdf}
+		\subcaption{}
+    \label{1.1a} % あ
+	\end{subfigure}
+	\begin{subfigure}[ht]{0.25\hsize}
+		\centering
+		\includegraphics[scale=0.5]{fig.pdf}
+		\subcaption{} % い
+    \label{1.1b}
+	\end{subfigure}
+	\caption{} % 図1
+  \label{1.1}
+\end{figure}
+```
+
+`\subcaption`の頭に文字を出すなら
+```LaTeX
+\setfigcapstyle[<string>]{<f-style>}
+```
+とする．
+
+```LaTeX
+Fig.\subref{1.2a} % Fig. あ
+Fig.\ref{1.2b} % Fig.2い
+図\ref{1.2} % 図2
+
+\setsubfigcapstyle[Fig.]{hira}
+
+\begin{figure}[ht]
+	\centering
+	\begin{subfigure}[ht]{0.25\hsize}
+		\centering
+		\includegraphics[scale=0.5]{fig.pdf}
+		\subcaption{} % Fig. あ
+    \label{1.2a}
+	\end{subfigure}
+	\begin{subfigure}[ht]{0.25\hsize}
+		\centering
+		\includegraphics[scale=0.5]{fig.pdf}
+		\subcaption{} % Fig. い
+    \label{1.2b}
+	\end{subfigure}
+	\caption{} % 図2
+  \label{1.2}
+\end{figure}
+```
+
+`\subcaption`の初めに`\caption`を出すには
+```LaTeX
+\setfigcapstyle*{<f-style>}
+```
+とする（この場合は参照は`\subref`しか使えない）．
+
+```LaTeX
+\subref{1.3a} % 図3あ
+\subref{1.3b} % 図3い
+図\ref{1.3} % 図3
+
+\setsubfigcapstyle*{Hira}
+
+\begin{figure}[ht]
+	\centering
+	\begin{subfigure}[t]{0.25\hsize}
+		\centering
+		\includegraphics[scale=0.5]{fig.pdf}
+		\subcaption{} % 図3あ
+    \label{1.3a}
+	\end{subfigure}
+	\begin{subfigure}[t]{0.25\hsize}
+		\centering
+		\includegraphics[scale=0.5]{fig.pdf}
+		\subcaption{} % 図3い
+    \label{1.3b}
+	\end{subfigure}
+	\caption{} % 図3
+  \label{1.3}
+\end{figure}
+```
+
+### 古い方法（非推奨）
+`\setfigcapstyle`を使います．
 選択肢が終わったら，`\normalfigcaption`で元に戻します．
 `\setfigcapstyle`の引数は`fstyle`と同じです．
 
@@ -124,12 +260,12 @@ LaTeXで図を挿入する．例えば，`fig2A_1.pdf`を入れる場合は，
 |KKiroha|括弧附伊呂波カタカナ|
 |Wdate|毎週日付|
 
-### 注意
+#### 注意
 `\normalfigcaption`はデフォルトでは`\Combarabic`になります．変えたい場合は
 ```LaTeX
 \normalfigcapsty{<f-type>}
 ```
-で変えます．`<f-type>`は`\fstyle`と同じ．
+で変えます．`<f-type>`は`\fstyle{...}`と同じ．
 
 直前まで使っていた形式に戻したい場合は
 ```LaTeX
