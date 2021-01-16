@@ -180,15 +180,15 @@ Fig.\ref{1.2b} % Fig.2い
 \begin{figure}[ht]
   \centering
   \begin{subfigure}[ht]{0.25\hsize}
-  	\centering
-  	\includegraphics[scale=0.5]{fig.pdf}
-  	\subcaption{} % Fig. あ
+    \centering
+    \includegraphics[scale=0.5]{fig.pdf}
+    \subcaption{} % Fig. あ
     \label{1.2a}
   \end{subfigure}
   \begin{subfigure}[ht]{0.25\hsize}
-  	\centering
-  	\includegraphics[scale=0.5]{fig.pdf}
-  	\subcaption{} % Fig. い
+    \centering
+    \includegraphics[scale=0.5]{fig.pdf}
+    \subcaption{} % Fig. い
     \label{1.2b}
   \end{subfigure}
   \caption{} % 図2
@@ -212,15 +212,15 @@ Fig.\ref{1.2b} % Fig.2い
 \begin{figure}[ht]
   \centering
   \begin{subfigure}[t]{0.25\hsize}
-  	\centering
-  	\includegraphics[scale=0.5]{fig.pdf}
-  	\subcaption{} % 図3あ
+    \centering
+    \includegraphics[scale=0.5]{fig.pdf}
+    \subcaption{} % 図3あ
     \label{1.3a}
   \end{subfigure}
   \begin{subfigure}[t]{0.25\hsize}
-  	\centering
-  	\includegraphics[scale=0.5]{fig.pdf}
-  	\subcaption{} % 図3い
+    \centering
+    \includegraphics[scale=0.5]{fig.pdf}
+    \subcaption{} % 図3い
     \label{1.3b}
   \end{subfigure}
   \caption{} % 図3
