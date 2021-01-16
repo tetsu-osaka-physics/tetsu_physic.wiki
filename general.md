@@ -93,6 +93,12 @@ cd [directory]
   ```
   （1〜5, 7枚目の場合は`'1-5, 7'`にする）
 
+- `cover.pdf`を逆順`cover_inv.pdf`として保存：
+  ```sh
+  pdfjam cover.pdf 'last-1' --outfile cover_inv.pdf
+  ```
+  （1〜5, 7枚目の場合は`'1-5, 7'`にする）
+
 - `question.pdf`を２枚ずつ並べたレイアウト（２アップ）にする：
   ```sh
   pdfjam --landscape --nup 2x1 question.pdf --outfile question.pdf
