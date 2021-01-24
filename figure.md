@@ -369,6 +369,38 @@ TeXソースの中にコードを書くだけで図が描ける．
   ```
   左に向かって描く際は`mirror`をつけるのがポイント．
 
+- PV図
+  ```LaTeX
+  \begin{tikzpicture}
+    \draw[->, >=latex] (0, 0) -- (5, 0) node [right] {$V$};
+    \draw[->, >=latex] (0, 0) -- (0, 4) node [above] {$P$};
+    \draw (0, 0) node [below left] {O};
+    \coordinate (A) at (1, 1);
+    \coordinate (B) at (1, 3);
+    \coordinate (C) at (2, 3);
+    \coordinate (D) at (4, 1);
+    \fill (A) circle [radius=0.1];
+    \fill (B) circle [radius=0.1];
+    \fill (C) circle [radius=0.1];
+    \fill (D) circle [radius=0.1];
+    \begin{scope}[very thick, decoration={markings, mark=at position 0.6 with {\arrow{stealth}}}]
+      \draw[postaction={decorate}] (A) -- (B);
+      \draw[postaction={decorate}] (B) -- (C);
+      \draw[postaction={decorate}] (C) -- (D);
+      \draw[postaction={decorate}] (D) -- (A);
+    \end{scope}
+    \draw (A) node [below left] {A};
+    \draw (B) node [above left] {B};
+    \draw (C) node [above right] {C};
+    \draw (D) node [below right] {D};
+    \draw[dashed] (A) -- (1, 0) node [below] {$V_0$};
+    \draw[dashed] (C) -- (2, 0) node [below] {$2V_0$};
+    \draw[dashed] (D) -- (4, 0) node [below] {$4V_0$};
+    \draw[dashed] (A) -- (0, 1) node [left] {$P_0$};
+    \draw[dashed] (B) -- (0, 3) node [left] {$3P_0$};
+  \end{tikzpicture}
+  ```
+
 - レンズ
   ```LaTeX
   \begin{tikzpicture}
