@@ -76,13 +76,13 @@ LaTeXのマクロは`latex.ltx`，jsarticleは`jsarticle.cls`で検索．
 ```
 として，以下のマクロの展開を考える．
 ```LaTeX
-\A\B\C % -> \B is \C -> \BB\BB is bar -> foofoo is bar
+\A\B\C % -> \B is \C -> \BB\BB is \C -> foofoo is \C -> foofoo is bar
 
-\expandafter\A\B\C % -> \A\BB\BBbar -> \BB is \BBbar -> foo is foobar
+\expandafter\A\B\C % -> \A\BB\BB\C -> \BB is \BB\C -> foo is \BB\C -> foof is foo\C -> foo is foobar
 
-\expandafter\expandafter\A\B\C % -> \expandafter\B is \C -> \B is bar -> \BB\BB is bar -> foofoo is bar
+\expandafter\expandafter\A\B\C % -> \expandafter\B is \C -> \B is \C -> \BB\BB is \C -> foo\BB is \C -> foofoo is \C -> foofoo is bar
 
-\expandafter\expandafter\expandafter\A\B\C % -> \expandafter\A\BB\BBbar -> \Afoofoobar -> f is oofoobar
+\expandafter\expandafter\expandafter\A\B\C % -> \expandafter\A\BB\BB\C -> \Afoo\BB\C -> f is oofoobar
 
 \def\hoge{\B\C}
 \A\hoge % -> error
@@ -92,9 +92,9 @@ LaTeXのマクロは`latex.ltx`，jsarticleは`jsarticle.cls`で検索．
 \A\hoge % -> error
 \expandafter\A\hoge % -> \Afoofoobar -> f is oofoobar
 
-\edef\hoge{\noexpand\B\C} % -> \def\hoge{\Bfoo}
+\edef\hoge{\noexpand\B\C} % -> \def\hoge{\Bbar}
 \A\hoge % -> error
-\expandafter\A\hoge % -> \A\Bfoo -> \B is foo -> \BB\BB is bar -> foofoo is bar
+\expandafter\A\hoge % -> \A\Bbar -> \B is bar -> \BB\BB is bar -> foofoo is bar
 
 \def\twice#1{#1#1}
 \twice\twice hoge % -> error
