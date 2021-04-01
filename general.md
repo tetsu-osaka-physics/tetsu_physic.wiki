@@ -83,7 +83,7 @@ cd [directory]
 ### pdfjam
 - `asheet.pdf`を90°回転したやつを`asheet_rotated.pdf`として保存（同じ名前にしたら上書きになる）：
   ```sh
-  pdfjam --angle 90 --landscape asheet.pdf --outfile asheet_rotated.pdf
+  pdfjam --angle 90 --landscape --paper b4paper asheet.pdf --outfile asheet_rotated.pdf
   ```
   （`--landscape`で長辺が横，`--no-landscape`で長辺が縦になる）
 
@@ -110,12 +110,11 @@ cd [directory]
   pdfjam cover_q.pdf question.pdf --outfile question_comb.pdf
   ```
 
-### gs
-サイズが違うpdfの場合は`pdfjam`だと変な感じになったりするので，`gs`使う．
+<!-- ### gs
 - `cover_q.pdf`と`question.pdf`を結合して，`question_comb.pdf`とする：
   ```sh
   gs -q -dNOPAUSE -dBATCH -sDEVICE=pdfwrite -dAutoRotatePages=/None -sOutputFile=question_comb.pdf cover_q.pdf question.pdf
-  ```
+  ``` -->
 
 ### mutool
 まずは`mutool`のインストール：
