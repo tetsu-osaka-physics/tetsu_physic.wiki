@@ -135,8 +135,10 @@
 ```LaTeX
 \score{<int>}
 \score*{<int>}
+\inscore{<int>}
 ```
 `\score*`は`\vfill`しない．
+`\inscore`は`tikzpicture`環境中で使える．
 
 ## デフォルト値
 いくつかのデフォルト値はユーザー変更が可能．
