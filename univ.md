@@ -34,12 +34,12 @@
 絶賛作ってる
 
 ## 解答用紙
-作ってすらいない
+`kyodai_a.sty`です．
 
 # 大阪大学
 ## 問題
 `handai_p.sty`です．
 
 ## 解答用紙
-`h3_kosyu_test_a.sty`を作った．
-そのうち名前を変える．
+`handi_a.sty`です．
+春夏用の`h3_kosyu_test_a.sty`もある．
