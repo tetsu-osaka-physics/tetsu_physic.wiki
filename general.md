@@ -12,7 +12,7 @@ cd [directory]
 
 - 年度変える：
   ```sh
-  find . -type f -name '*.tex' -exec sed -i '' -e's/2019年度/2020年度/g' {} \;
+  find . -type f -name '*.tex' -exec sed -i '' -e's/2020年度/2021年度/g' {} \;
   ```
 
 - 全ての`tex`ファイルをコンパイル：
@@ -20,6 +20,7 @@ cd [directory]
   find . -type f -name '*.tex' -exec latexmk -cd -latex=platex {} \;
   ```
 
+### ターミナル印刷
 - 全ての（`tex`ファイルと名前が一致する）pdfファイルを印刷：
   ```sh
   find . -type f -name '*.tex' | sed 's/tex/pdf/g' | sort | while read line; do; lpr -o sides=one-sided $line; done
@@ -29,31 +30,18 @@ cd [directory]
   ```sh
   find . -type f -name '*.tex' | sed 's/tex/pdf/g' | sort | while read line; do; if [ `echo $line | grep 'asheet'` ]; then; lpr -o sides=one-sided -o media=B4 $line; else; lpr -o sides=one-sided -o media=B5 $line; fi; done
   ```
+- **プリンターをipアドレスから登録しないと，lprコマンドのオプションが通らないので注意！**
 
-- サブディレクトリにある`3_asheet`を`4_scoring`にコピペする：
+- `problem.pdf`を冊子印刷する場合：
   ```sh
-  ls | sort | while read line; do; cp -r $line/3_asheet $line/4_scoring; done
+  pdfbook2 problem.pdf --paper=b4paper && lpr -o sides=two-sided-long-edge -o fit-to-page -o media=B4 -o Booklet=True problem-book.pdf
+  ```
+- `handout.pdf`を左上ホチキス止めする場合：
+  ```sh
+  lpr -o sides=one-sided -o fit-to-page -o media=B4 -o staplelocation=SingleRevLandscape handout.pdf
   ```
 
-- `4_scoring`にある`asheet_*.tex`を`scr_*.tex`に変える：
-  ```sh
-  brew install rename
-  find . -type d -name "4_scoring" | sort | while read line; do; rename 's/asheet/scr/g' $line/*.tex; done
-  ```
-
-- `4_scoring`にある`asheet_*.pdf`を削除：
-  ```sh
-  find . -type d -name "4_scoring" | sort | while read line; do; rm $line/asheet_*.pdf; done
-  ```
-
-- `scr_*.tex`で置換：
-  ```sh
-  find . -name "scr_*.tex" -exec sed -i '' -e's/putlabel/putscorelabel/g' {} \;
-  find . -name "scr_*.tex" -exec sed -i '' -e's/singleframe/singlescoreframe/g' {} \;
-  find . -name "scr_*.tex" -exec sed -i '' -e's/el\*/el/g' {} \;
-  find . -name "scr_*.tex" -exec sed -i '' -e's/me\*/me/g' {} \;
-  ```
-
+### プリンター設定
 - プリンター名の取得：
   ```sh
   lpstat -e
@@ -64,11 +52,7 @@ cd [directory]
   lpoptions -p DocuCentre_V_7080__OsakaKoushiR_ -l
   ```
 
-- 両面デフォルトの解除（DocuCentre_V_7080__OsakaKoushiR_の場合）：
-  ```sh
-  lpadmin -p DocuCentre_V_7080__OsakaKoushiR_ -o sides=one-sided
-  ```
-  一気にやりたければ：
+- 両面デフォルトの解除：
   ```sh
   lpstat -e | while read line; do; lpadmin -p $line -o sides=one-sided; done
   ```
@@ -99,11 +83,11 @@ cd [directory]
   ```
   （1〜5, 7枚目の場合は`'1-5, 7'`にする）
 
-- `question.pdf`を２枚ずつ並べたレイアウト（２アップ）にする：
+- `question.pdf`を2枚ずつ並べたレイアウト（2アップ）にする：
   ```sh
   pdfjam --landscape --nup 2x1 question.pdf --outfile question.pdf
   ```
-  １枚だけのpdfを２アップすると，２枚目に白紙が入る
+  １枚だけのpdfを2アップすると，2枚目に白紙が入る
 
 - `cover_q.pdf`と`question.pdf`を結合して，`question_comb.pdf`とする：
   ```sh
@@ -119,7 +103,7 @@ cd [directory]
 ### mutool
 まずは`mutool`のインストール：
 ```sh
-brew  install mupdf-tools
+brew install mupdf-tools
 ```
 - B4サイズの`comb_b4.pdf`を裁断して，B5サイズの`comb_b5.pdf`にする：
   ```sh
@@ -165,7 +149,7 @@ Install-Package sed
 
 <!-- # グローバルオプションとか
 
-## 高２
+## 高2
 ### 演習冊子問題
 （h2_ensyu_p.sty）
 `\section{hoge}`とすると，目次が作られます．
@@ -196,11 +180,11 @@ Install-Package sed
 `\section`と`\subsection`で大問と小問構成．`align`環境，`table`環境なら`\choice`で選択肢を出す．`enumerate`環境の場合は`label=\Carabic*`．`\item`に移行中...． -->
 
 # その他細かい話
-`,\,`（これはクソローカルルール），`\,[]` `\ ()`，とか．
+<!-- `,\,`（これはクソローカルルール），`\,[]` `\ ()`，とか．
 積分も．
 `operatorname`と`\mid`は使うことある？
-絶対値は||はダメ．`\mathopen` `\left`にするか`\lvert`．
-
+絶対値は||はダメ．`\mathopen` `\left`にするか`\lvert`． -->
+## 数式中の文字
 [参考](http://www.math.kobe-u.ac.jp/HOME/kodama/tips-latex-math-margin.html)
 
 普通の文字：`\mathord{}`
@@ -217,4 +201,5 @@ $A{=}B$
 $A\mathord{=}B$
 $A\mathrel{=}B$
 ```
-例えば，p-V図．$p-V$だと，pからVを引く演算だと解釈されるので，p, -, Vの間に空白が入る．-は演算子ではなく，ただの文字なので，`$p\mathord{-}V$`にすると見栄えが良い．
+例えばp-V図は$p-V$だと，pからVを引く演算だと解釈されるので，p, -, Vの間に空白が入る．
+-は演算子ではなく，ただの文字なので，`$p\mathord{-}V$`にすると見栄えが良い．
