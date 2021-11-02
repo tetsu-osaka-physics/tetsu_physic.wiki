@@ -41,6 +41,11 @@ cd [directory]
   lpr -o sides=one-sided -o fit-to-page -o media=B4 -o staplelocation=SingleRevLandscape handout.pdf
   ```
 
+- `exercise.pdf`の10〜15ページを片面・2アップ・折りで10部印刷する：
+  ```sh
+  lpr -# 10 -o sides=one-sided -o number-up=2 -o fit-to-page -o media=B4 -o Foldtype=Auto -o page-ranges=10-15 exercise.pdf
+  ```
+
 ### プリンター設定
 - プリンター名の取得：
   ```sh
