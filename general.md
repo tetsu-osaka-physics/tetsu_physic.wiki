@@ -34,7 +34,7 @@ cd [directory]
 
 - `problem.pdf`を冊子印刷する場合：
   ```sh
-  pdfbook2 problem.pdf --paper=b4paper && lpr -o sides=two-sided-long-edge -o fit-to-page -o media=B4 -o Booklet=True problem-book.pdf
+  pdfbook2 --paper=b4paper -n problem.pdf && lpr -o sides=two-sided-long-edge -o fit-to-page -o media=B4 -o Booklet=True problem-book.pdf
   ```
 - `handout.pdf`を左上ホチキス止めする場合：
   ```sh
