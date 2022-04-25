@@ -26,9 +26,9 @@ cd [directory]
   find . -type f -name '*.tex' | sed 's/tex/pdf/g' | sort | while read line; do; lpr -o sides=one-sided $line; done
   ```
 
-- 解答用紙だけB4で印刷する：
+- 解答用紙だけB4折りで印刷する：
   ```sh
-  find . -type f -name '*.tex' | sed 's/tex/pdf/g' | sort | while read line; do; if [ `echo $line | grep 'asheet'` ]; then; lpr -o sides=one-sided -o media=B4 $line; else; lpr -o sides=one-sided -o media=B5 $line; fi; done
+  find . -type f -name '*.tex' | sed 's/tex/pdf/g' | sort | while read line; do; if [ `echo $line | grep 'asheet'` ]; then; lpr -o sides=one-sided -o media=B4 -o Foldtype=Auto $line; else; lpr -o sides=one-sided -o media=B5 $line; fi; done
   ```
 - **プリンターをipアドレスから登録しないと，lprコマンドのオプションが通らないので注意！**
 
