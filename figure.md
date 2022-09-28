@@ -438,4 +438,13 @@ TeXソースの中にコードを書くだけで図が描ける．
   ```
   省略の形をしたコンデンサーを作った．
 
+- バネ・コイル
+  ```LaTeX
+  \begin{tikzpicture}
+    \drawcoil[R]{(0, 0)}{(4, 0)}{0.3cm}{0.4}{10}
+    \drawcoil[L]{(0, -1)}{(4, 0)}{0.3cm}{0.4}{10}
+  \end{tikzpicture}
+  ```
+  巻き方，始点，終点の相対座標，振幅，アスペクト比，巻数を指定
+
 - circuitikzのサンプルは[入門的な何か](https://github.com/tetsu-osaka-physics/samples/tree/master/circuitikz)の最後を見て．
