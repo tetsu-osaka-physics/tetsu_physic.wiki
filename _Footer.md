@@ -1,1 +1,1 @@
-2021年度　開発責任者：[河村](https://github.com/Hogemura)
+2023年度　開発責任者：[和田](https://github.com/yushiwada)
