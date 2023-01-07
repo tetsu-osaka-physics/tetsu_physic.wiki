@@ -42,6 +42,12 @@
 \defstyle{qCombarabic}{問\Combarabic*}
 ```
 
+問（太字）を書く場合は
+```LaTeX
+\fstyle{\endcsname\bfseries 問\csname Combarabic}
+```
+とする．
+
 # f
 `\f{}`と打てば`fstyle`の形式で自動的に番号が出ます．今回は`fstyle`を`Maru`にしているので，
 ```LaTeX
