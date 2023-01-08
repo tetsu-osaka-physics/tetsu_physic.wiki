@@ -65,6 +65,12 @@
    git commit -m "<commit-name>"
    git push
    ```
+atom上からも反映できる．
+1. styファイル等をatomで編集，動作確認をした後，右下のGit(?)をクリック（?は変更の数）
+2. `Stage All`をクリック
+3. `<Commit message>` に修正の名前を書き，`commit to master`をクリック
+4. 一番下の段の`push`をクリック
+
 
 ## その他
 ### Branch
